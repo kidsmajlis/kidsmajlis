@@ -180,6 +180,16 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 .apitem>span:first-child{font-weight:700;min-width:150px}.apstate{flex:1;color:#a0661a;font-size:14px}.apstate.ok{color:#2e8b3d}
 .apitem .btn{min-height:40px;padding:6px 14px;font-size:15px}.aprow{display:flex;gap:10px;align-items:baseline}</style>
 <style>.apletter{margin-top:14px;padding-top:12px;border-top:1px solid #eef0f5}.apletter input{width:100%;min-height:44px}</style>
+<style>
+#creators{background:#f7f8fb!important;color:#1d2a44}
+#creators h2{color:#1d2a44!important;font-size:32px}#creators h2::after{display:none}
+#creators .cst>div{background:#fff;border:1px solid #dfe3ec;border-radius:12px;box-shadow:none;color:#1d2a44}
+#creators .box{border:1px solid #dfe3ec;border-radius:16px;box-shadow:none}
+#creators .btn{border-radius:12px;box-shadow:none;border:0;background:#1f55b3;color:#fff}
+#creators .btn.alt{background:#fff;color:#1f55b3;border:1.5px solid #1f55b3}
+#creators input,#creators select,#creators textarea{border:1px solid #cfd6e4;border-radius:10px}
+#creators .note{color:#5a667d}
+</style>
 </head>
 <body>
 
@@ -727,10 +737,25 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <div><b>٣. ننشره</b>في قسم العمر المناسب، مع أنشطة نصنعها حوله.</div>
 <div><b>٤. نتقاسم الأرباح</b>٣٠٪ من أرباح عملك لك، وترتفع إلى ٤٠٪ عندما ينجح عملك ويحبه الأطفال.</div>
 </div>
+<form class="box" id="crsign" style="max-width:760px">
+<h3>١. سجل كمبدع</h3>
+<p class="note">قبل أن ترسل عملك، عرفنا بنفسك. التسجيل لمن عمره ١٨ سنة أو أكثر، وبياناتك لا تظهر للأطفال ولا لأي أحد غيرنا.</p>
+<label for="csn">الاسم الكامل</label><input id="csn" required autocomplete="name">
+<label for="cse">البريد الإلكتروني</label><input id="cse" type="email" required autocomplete="email">
+<label for="csp">رقم الهاتف</label><input id="csp" type="tel" inputmode="tel" required autocomplete="tel">
+<label for="csc">البلد</label><input id="csc" required>
+<label for="csy">سنة الميلاد</label><input id="csy" type="number" inputmode="numeric" required min="1920">
+<label for="csr">أنت</label><select id="csr"><option>كاتب أو كاتبة</option><option>رسام أو رسامة</option><option>صانع فيديو</option><option>ملحن أو منشد</option><option>معلم أو معلمة</option><option>أخرى</option></select>
+<label for="csb">نبذة عنك وعن أعمالك السابقة</label><textarea id="csb" required></textarea>
+<label for="csl">رابط أعمالك (اختياري)</label><input id="csl" type="url" inputmode="url" placeholder="https://">
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px"><input type="checkbox" id="csok" required style="width:28px;height:28px;flex:none">أوافق على شروط المبدعين: ٣٠٪ من أرباح عملي لي، ترتفع إلى ٤٠٪ للأعمال الناجحة.</label>
+<button class="btn" style="margin-top:12px">سجل</button>
+<p id="csmsg" role="status"></p>
+</form>
+<div id="crwho" class="box" style="max-width:760px;margin-bottom:12px" hidden><b id="crwhon"></b> <button type="button" class="btn alt" id="crout" style="min-height:40px;padding:4px 14px;font-size:15px">ليس أنا</button></div>
 <form class="box" id="crf" style="max-width:760px">
-<h3>أرسل عملك</h3>
-<label for="crn">الاسم</label><input id="crn" required>
-<label for="cre">البريد الإلكتروني</label><input id="cre" type="email" required>
+<h3>٢. أرسل عملك</h3>
+<input id="crn" type="hidden"><input id="cre" type="hidden">
 <label for="crt">عنوان العمل</label><input id="crt" required>
 <label for="crk">نوع العمل</label><select id="crk"><option>حكاية مكتوبة</option><option>فيديو</option><option>أغنية أو نشيد</option><option>رسومات أو صفحات تلوين</option><option>نشاط أو لعبة</option></select>
 <label for="cra">لأي عمر؟</label><select id="cra"></select>
@@ -1046,6 +1071,16 @@ async function oreqUI(){const el=document.getElementById('oreq');if(!el)return;l
   if(a._li!=null){const L=JSON.parse(localStorage.getItem('hk-schoolreq')||'[]');L[a._li].status='ok';localStorage.setItem('hk-schoolreq',JSON.stringify(L))}
   oreqUI()}}
 oreqUI();
+
+function crUI(){const c=store.get('hk-creator',null);$('crsign').hidden=!!c;$('crf').hidden=!c;$('crwho').hidden=!c;
+ if(c){$('crwhon').textContent='مسجل باسم: '+c.n+' ('+c.r+'، '+c.c+')';$('crn').value=c.n;$('cre').value=c.e}}
+$('crsign').addEventListener('submit',async e=>{e.preventDefault();const y=+$('csy').value,age=new Date().getFullYear()-y;
+ if(!y||age<18){$('csmsg').textContent='التسجيل لمن عمره ١٨ سنة أو أكثر.';return}
+ const c={n:$('csn').value.trim(),e:$('cse').value.trim(),p:$('csp').value.trim(),c:$('csc').value.trim(),y,r:$('csr').value,b:$('csb').value.trim(),l:$('csl').value.trim(),at:Date.now()};
+ store.set('hk-creator',c);try{const db=await dbP,u=await userP;if(db&&u)await db.doc('creators/'+await u.id()).set({profile:c},{merge:true})}catch(_){}
+ crUI();$('crf').scrollIntoView({behavior:'smooth'})});
+$('crout').onclick=()=>{try{localStorage.removeItem('hk-creator')}catch(_){}crUI()};
+crUI();
 let planPick='found';
 function emailUI(){const p=store.get('hk-parent',null);if(!p)return;const paid=p.plan==='year'||p.plan==='month'||p.plan==='family';$('paemail').checked=paid&&p.mail!==false;$('paemail').disabled=!paid;
  $('paemmsg').textContent=paid?(p.mail===false?'أوقفت الرسائل. لن يصلك منا شيء.':''):'أنت على خطة مجانية، فلن تصلك أي رسائل منا.'}
@@ -1416,7 +1451,7 @@ memStart();
 
 /* views: visitor / parent / kid / admin */
 const VIEWS={visitor:['top','library','schools','creators','proof','parent'],parent:['parent','library','mybook','schools'],kid:['kidhome','story','colour','quiz','games','challenge','kitchen','phrases','penpal'],admin:[]};
-const NAV={visitor:[['#top','الرئيسية'],['#library','الحكايات'],['#schools','عروض للمدارس'],['#creators','قدم قصتك'],['#parent','سجل هنا']],
+const NAV={visitor:[['#top','الرئيسية'],['#library','الحكايات'],['#creators','قدم قصتك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
  parent:[['#parent','حسابي وأطفالي'],['#library','المكتبة'],['#mybook','كتابي أنا'],['#schools','عروض للمدارس']],kid:[],
  admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم قصتك'],['#proof','المدققون']]};
 const TILES=[['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff']];
