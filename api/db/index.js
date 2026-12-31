@@ -44,10 +44,16 @@ async function readDoc(coll, id) {
   catch (e) { if (e.statusCode === 404) return null; throw e; }
 }
 
+let tableReady = null;
+function ensureTable() {
+  if (!tableReady) tableReady = client().createTable().catch(e => { if (e.statusCode === 409) return; tableReady = null; throw e; });
+  return tableReady;
+}
 module.exports = async function (context, req) {
   const send = (status, body) => { context.res = { status, headers: { "content-type": "application/json", "cache-control": "no-store" }, body }; };
   try {
     if (!process.env.STORAGE_CONNECTION) return send(503, { error: "storage not configured" });
+    await ensureTable();
     const op = context.bindingData.op;
     if (op === "whoami") { const r = principal(req)?.userRoles || []; return send(200, { owner: r.includes("owner"), viewer: r.includes("viewer"), name: principal(req)?.userDetails || "" }); }
 
@@ -248,6 +254,6 @@ module.exports = async function (context, req) {
     return send(404, { error: "unknown" });
   } catch (e) {
     context.log.error(e);
-    return send(e.status || 500, { error: e.status ? e.message : "server error" });
+    return send(e.status || 500, { error: e.status ? e.message : "server error", code: String(e.code || e.statusCode || "").slice(0, 40) });
   }
 };
