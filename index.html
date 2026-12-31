@@ -232,6 +232,38 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
  .apitem>span:first-child{min-width:0;flex-basis:100%}
 }
 </style>
+<style id="khstyle">
+#kidhome{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% 0%,#7cc4ff,transparent),linear-gradient(160deg,#3b8cf0,#2563c9 70%);padding:30px 0 80px}
+#kidhome::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(3px 3px at 40% 10%,#ffd23f,transparent),radial-gradient(2px 2px at 65% 25%,#fff,transparent),radial-gradient(2px 2px at 88% 60%,#fff9,transparent),radial-gradient(3px 3px at 25% 55%,#ffd23f99,transparent)}
+#kidhome::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:#fff8ec;clip-path:path("M0 30 Q 120 0 240 30 T 480 30 T 720 30 T 960 30 T 1200 30 T 1440 30 T 1680 30 T 1920 30 T 2160 30 V 46 H 0 Z")}
+#kidhome .wrap{position:relative;z-index:1}
+.khtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:10px}
+.khtag{display:inline-block;background:var(--red,#e8483b);color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;transform:rotate(-2deg)}
+#kidhome h2{color:var(--gold2,#ffd23f);font-size:clamp(34px,5vw,54px);margin:8px 0 4px;text-shadow:0 4px 0 #0003}
+.khlead{color:#eaf3ff;font-size:19px;margin:0 0 12px}
+.khpic{position:relative;border:6px solid var(--gold2,#ffd23f);border-radius:28px;padding:0;overflow:hidden;background:#fff;box-shadow:0 14px 30px #0003;cursor:pointer;animation:bob 6s ease-in-out infinite;aspect-ratio:16/9}
+.khpic img{width:100%;height:100%;object-fit:cover;display:block}
+.khplay{position:absolute;top:12px;left:12px;background:#ff8a3d;color:#fff;font-weight:800;font-size:19px;border-radius:999px;padding:8px 22px;box-shadow:0 5px 0 #0003;white-space:nowrap}
+.khg{color:#fff;font-size:22px;margin:22px 0 4px}
+#tiles .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:8px}
+#tiles .tile{background:linear-gradient(180deg,#fff 0,var(--tc) 85%);min-height:150px;padding:14px 10px;border:3px solid #fff;box-shadow:0 8px 0 #0002,0 12px 24px #0002}
+#tiles .tile:hover{transform:translateY(-4px) rotate(-1deg)}
+#tiles .tile .ti{font-size:46px;line-height:1;filter:drop-shadow(0 3px 0 #0002)}
+#tiles .tile .tl{font-size:21px}
+#tiles .tile small{font-size:13px;font-weight:600;color:#3a4a66}
+@media(max-width:760px){.khtop{grid-template-columns:1fr}.khpic{order:-1}#tiles .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#tiles .tile{min-height:130px}}
+/* creators: colourful */
+#creators{background:radial-gradient(800px 360px at 85% 0%,#ffb4c2,transparent),linear-gradient(180deg,#7b4fd6 0,#5b3bb8 360px,#fff8ec 360px)!important;padding-top:34px}
+#creators>.wrap>h2{color:#ffd23f!important;font-size:clamp(34px,5vw,50px);text-shadow:0 4px 0 #0003}
+#creators>.wrap>p{color:#fff;font-size:18px;max-width:760px}
+#crtabs button{background:#fff;border:3px solid #ffd23f;font-weight:800}
+#crtabs button[aria-pressed="true"]{background:#ffd23f;color:#22304a}
+#creators .cst>div{border:0!important;border-radius:20px!important;box-shadow:0 6px 0 #0001,0 10px 20px #0001!important;padding:16px!important;color:#22304a!important}
+#creators .cst>div:nth-child(1){background:#fff3c4!important}#creators .cst>div:nth-child(2){background:#d9f0ff!important}#creators .cst>div:nth-child(3){background:#d6f5e3!important}#creators .cst>div:nth-child(4){background:#ffe0e6!important}
+#creators .cst b{color:#5b3bb8!important;display:block;font-size:18px;margin-bottom:4px}
+#creators .box{border-top:6px solid #ff8a3d!important;border-radius:18px}
+#creators .box:nth-of-type(2n){border-top-color:#7b4fd6!important}
+</style>
 </head>
 <body>
 <div id="signbox" class="vbox" hidden role="dialog" aria-modal="true" aria-label="الدخول والملف الشخصي"><div class="vin" style="text-align:right"><button type="button" class="vx" id="signx" aria-label="إغلاق">✕</button>
@@ -441,10 +473,13 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 </style>
 <div class="kidbar" id="kidbar"><div class="wrap"><b id="kbname"></b><button class="btn alt" id="kbmenu">📚 فعاليات الحكاية</button><button class="btn alt" id="kbhome">🏠 الرئيسية</button><button class="btn alt" id="kbback">رجوع لحساب الأهل</button></div></div>
 <section id="kidhome"><div class="wrap">
+<div class="khtop"><div class="khtext"><span class="khtag">فعاليات الحكاية</span>
 <h2 id="khhi">أهلا يا بطل!</h2>
+<p class="khlead">اختر الحكاية، ثم شاهد واقرأ، والعب، ولون، وتحدى أصدقاءك.</p>
 <div class="curstory"><img src="p01.jpg" alt="" id="csimg"><div><small>فعاليات الحكاية</small><label for="cssel" class="sr">اختر الحكاية</label><select id="cssel"></select></div></div>
-<p id="khsub">ماذا تريد أن تفعل اليوم؟</p>
-<div class="tiles" id="tiles"></div>
+</div><button type="button" class="khpic" data-go="story" aria-label="شاهد الحكاية"><img src="p01.jpg" alt="" id="khcover"><span class="khplay">▶ شاهد الحكاية</span></button></div>
+<p id="khsub" class="sr">ماذا تريد أن تفعل اليوم؟</p>
+<div id="tiles"></div>
 </div></section>
 
 <section id="story"><div class="wrap">
@@ -1621,7 +1656,7 @@ const BOOKS=[
 let ageSel=store.get('hk-age','7-10');
 const STORIES=BOOKS.filter(b=>b.href==='#story'||(/أبطال|حكاية/.test(b.d)&&b.soon));
 (()=>{const sel=document.getElementById('cssel');sel.innerHTML=STORIES.map((b,i)=>`<option value="${i}" ${b.soon?'disabled':''}>${b.t}${b.soon?' (قريبا)':''}</option>`).join('');
- sel.onchange=()=>{const b=STORIES[+sel.value];if(b.img)document.getElementById('csimg').src=b.img}})();
+ sel.onchange=()=>{const b=STORIES[+sel.value];if(b.img){document.getElementById('csimg').src=b.img;const kc=document.getElementById('khcover');if(kc)kc.src=b.img}}})();
 const ageOf=d=>{if(!d)return null;const b=new Date(d+'T00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a};
 const bandOf=a=>a==null?null:a<7?'3-6':a<=10?'7-10':'11+';
 $('cra').innerHTML=AGES.map(x=>`<option value="${x.id}">${x.l}</option>`).join('');
@@ -2253,7 +2288,10 @@ const NAV={visitor:[['#top','الرئيسية'],['#library','الحكايات'],
  parent:[['#parent','حسابي وأطفالي'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#mybook','كتابي أنا'],['#creators','قدم إبداعك'],['#schools','عروض للمدارس']],kid:[],
  admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#friends','تحدى أصدقاءك'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
 const TILES=[['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3']];
-$('tiles').innerHTML=TILES.map(([k,i,l,c])=>`<button class="tile" data-go="${k}" style="background:${c}"><span aria-hidden="true">${i}</span>${l}</button>`).join('');
+{const TD={story:'شاهد واستمع واقرأ',colour:'لون وارسم وأبدع',quiz:'هل فهمت الحكاية؟',games:'ألعاب ممتعة',challenge:'عمل طيب كل يوم',kitchen:'وصفات من الحكاية',phrases:'كلمات وردود حلوة',penpal:'اكتب لصديق بعيد',vote:'صوت لأجمل عمل',friends:'تحد ورابط للأصدقاء'};
+const TG=[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['friends','vote','penpal']]];
+const TM=Object.fromEntries(TILES.map(t=>[t[0],t]));
+$('tiles').innerHTML=TG.map(([h,ks])=>`<h3 class="khg">${h}</h3><div class="tiles">`+ks.filter(k=>TM[k]).map(k=>{const[,i,l,c]=TM[k];return `<button class="tile" data-go="${k}" style="--tc:${c}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${l}</span><small>${TD[k]||''}</small></button>`}).join('')+'</div>').join('')}
 let view='visitor',kscreen=null,isAdmin=false;
 const allSecs=[...document.querySelectorAll('section[id],div.hero#top')];
 allSecs.forEach(el=>el.dataset.v='1');
