@@ -1741,18 +1741,18 @@ const ageOf=d=>{if(!d)return null;const b=new Date(d+'T00:00'),n=new Date();let 
 const bandOf=a=>a==null?null:a<7?'3-6':a<=10?'7-10':'11+';
 $('cra').innerHTML=AGES.map(x=>`<option value="${x.id}">${x.l}</option>`).join('');
 function goSignup(){view=view==='admin'?'admin':'visitor';location.hash='#parent';show();setTimeout(()=>$('parent')?.scrollIntoView(),50)}
-document.addEventListener('click',e=>{const c=e.target.closest('#shelf .bk[data-bi]');if(!c)return;const b=BOOKS[+c.dataset.bi];const guest=!store.get('hk-parent',null)&&!window.__admin;
- if(b.href==='#story'&&guest){$('tryBtn').click();return}
- const lim=!guest&&['free','writer','teen'].includes((store.get('hk-parent',null)||{}).plan)&&b.href!=='#story';
- if(guest||b.soon||lim){if(guest||lim)goSignup();return}
- location.hash=b.href});
+document.addEventListener('click',e=>{const c=e.target.closest('#shelf .bk[data-bi]');if(!c)return;const b=BOOKS[+c.dataset.bi];if(b.soon)return;
+ const guest=!store.get('hk-parent',null)&&!window.__admin;const lim=!guest&&!window.__admin&&['free','writer','teen'].includes((store.get('hk-parent',null)||{}).plan);
+ const FREE=['#story','#colour','#phrases'];
+ if((guest||lim)&&!FREE.includes(b.href)){goSignup();return}
+ goKid(b.href.slice(1));scrollTo({top:0})});
 let libAll=false;
 function shelf(){
  $('ages').innerHTML=`<button aria-pressed="${libAll}" data-a="all">الكل</button>`+AGES.map(x=>`<button aria-pressed="${!libAll&&x.id===ageSel}" data-a="${x.id}">${x.l}</button>`).join('');
  const list=libAll?BOOKS.slice():BOOKS.filter(b=>b.a.includes(ageSel));
  const guest=!store.get('hk-parent',null)&&!window.__admin;const lim=!guest&&!window.__admin&&['free','writer','teen'].includes((store.get('hk-parent',null)||{}).plan);
  try{$('shelfnote').hidden=!guest}catch(_){}
- $('shelf').innerHTML=list.map((b,i)=>{const free=b.href==='#story';const tag=b.soon?'قريبا':guest?(free?'🎁 جربها مجانا':'🔒 سجل هنا لتفتحها'):lim?(free?'متاح لك مجانا':'🔒 اشترك لتفتحها'):'متاح الآن';
+ $('shelf').innerHTML=list.map((b,i)=>{const free=['#story','#colour','#phrases'].includes(b.href);const tag=b.soon?'قريبا':guest?(free?'🎁 جربها مجانا':'🔒 سجل هنا لتفتحها'):lim?(free?'متاح لك مجانا':'🔒 اشترك لتفتحها'):'متاح الآن';
   return `<button class="bk${b.soon?' soon':''}${(guest||lim)&&!free?' locked':''}${(guest||lim)&&free?' freebk':''}" data-bi="${BOOKS.indexOf(b)}" style="font:inherit;text-align:inherit;border:0;cursor:pointer"><div class="cv" ${b.img?`style="background-image:url(${b.img})"`:''}>${b.img?'':'قريبا'}</div><div class="t"><b>${b.t}</b>${b.d}<br><span class="tag">${tag}</span></div></button>`}).join('');
 }
 $('ages').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='all'){libAll=true;shelf();return}libAll=false;ageSel=b.dataset.a;store.set('hk-age',ageSel);shelf()};
