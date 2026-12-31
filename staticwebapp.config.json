@@ -1,0 +1,7 @@
+{
+  "platform": { "apiRuntime": "node:18" },
+  "routes": [
+    { "route": "/owner-login", "redirect": "/.auth/login/aad?post_login_redirect_uri=/#admin" }
+  ],
+  "globalHeaders": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" }
+}
