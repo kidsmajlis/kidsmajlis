@@ -49,7 +49,7 @@ module.exports = async function (context, req) {
   try {
     if (!process.env.STORAGE_CONNECTION) return send(503, { error: "storage not configured" });
     const op = context.bindingData.op;
-    if (op === "whoami") return send(200, { owner: isOwner(req) });
+    if (op === "whoami") { const r = principal(req)?.userRoles || []; return send(200, { owner: r.includes("owner"), viewer: r.includes("viewer"), name: principal(req)?.userDetails || "" }); }
 
     if (op === "doc" && req.method === "GET") {
       const p = split(req.query.path); if (!p) return send(400, { error: "bad path" });
@@ -71,6 +71,76 @@ module.exports = async function (context, req) {
       const out = [];
       for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq '${coll}'` } })) out.push({ id: e.rowKey, data: fromEntity(e) });
       return send(200, { docs: out });
+    }
+    // friends' drawing challenges: an 11+ child (with one-time parent permission) shares a link;
+    // friends draw without an account and send a first name + picture; only the creator's device can see entries.
+    if (op === "chnew" && req.method === "POST") {
+      const dev = deviceOf(req); if (dev.length < 16) return send(400, { error: "no device" });
+      const b = req.body || {}; const task = String(b.task || "").slice(0, 120).trim(); if (!task) return send(400, { error: "no task" });
+      const id = require("crypto").randomBytes(6).toString("hex");
+      await client().upsertEntity(toEntity("challenges", id, { by: dev, task, kid: String(b.kid || "").slice(0, 20), at: Date.now() }), "Replace");
+      return send(200, { id });
+    }
+    if (op === "chget" && req.method === "GET") {
+      const id = String(req.query.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
+      const c = await readDoc("challenges", id); if (!c) return send(404, { error: "not found" });
+      return send(200, { task: c.task, kid: c.kid, at: c.at });
+    }
+    if (op === "chsubmit" && req.method === "POST") {
+      const b = req.body || {}; const id = String(b.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
+      const c = await readDoc("challenges", id); if (!c) return send(404, { error: "not found" });
+      const name = String(b.name || "").replace(/[<>]/g, "").slice(0, 20).trim(); const img = String(b.img || "");
+      if (!name || !/^data:image\/jpeg;base64,/.test(img) || img.length > 400000) return send(400, { error: "bad entry" });
+      let n = 0; for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'chentries' and RowKey ge '${id}_' and RowKey lt '${id}~'` } })) { n++; if (n >= 60) return send(429, { error: "full" }); }
+      const rid = id + "_" + require("crypto").randomBytes(4).toString("hex");
+      await client().upsertEntity(toEntity("chentries", rid, { name, img, at: Date.now() }), "Replace");
+      return send(200, { ok: true });
+    }
+    if (op === "chentries" && req.method === "GET") {
+      const id = String(req.query.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
+      const c = await readDoc("challenges", id); if (!c) return send(404, { error: "not found" });
+      if (!isOwner(req) && c.by !== deviceOf(req)) return send(403, { error: "forbidden" });
+      const out = []; for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'chentries' and RowKey ge '${id}_' and RowKey lt '${id}~'` } })) out.push(fromEntity(e));
+      return send(200, { task: c.task, entries: out.sort((a, b) => b.at - a.at) });
+    }
+    // chain stories: one shared link; each friend adds the next line to what they see.
+    // If someone added a line first, the save is refused with the latest story (409) so they continue from it.
+    if (op === "chainnew" && req.method === "POST") {
+      const dev = deviceOf(req); if (dev.length < 16) return send(400, { error: "no device" });
+      const b = req.body || {}; const opening = String(b.opening || "").replace(/[<>]/g, "").slice(0, 300).trim(); if (!opening) return send(400, { error: "no opening" });
+      const id = require("crypto").randomBytes(6).toString("hex");
+      const n = Math.max(2, Math.min(20, parseInt(b.n, 10) || 5)), R = Math.max(1, Math.min(3, parseInt(b.rounds, 10) || 1));
+      await client().upsertEntity(toEntity("chains", id, { by: dev, opening, kid: String(b.kid || "").slice(0, 20), n, R, round: 1, start: 0, lines: [], devs: [], v: 0, at: Date.now() }), "Replace");
+      return send(200, { id });
+    }
+    const chainView = (c, req) => { const n = c.n || 10, lines = c.lines || [], inRound = lines.length - (c.start || 0), R = c.R || 1, round = c.round || 1, roundDone = inRound >= n;
+      return { opening: c.opening, kid: c.kid, lines, v: c.v || 0, n, R, round, inRound, roundDone, done: roundDone && round >= R, mine: (c.devs || []).includes(deviceOf(req)), owner: c.by === deviceOf(req) }; };
+    if (op === "chainget" && req.method === "GET") {
+      const id = String(req.query.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
+      const c = await readDoc("chains", id); if (!c) return send(404, { error: "not found" });
+      return send(200, chainView(c, req));
+    }
+    if ((op === "chainadd" || op === "chainnext") && req.method === "POST") {
+      const b = req.body || {}; const id = String(b.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
+      let ent; try { ent = await client().getEntity("chains", id); } catch (e) { if (e.statusCode === 404) return send(404, { error: "not found" }); throw e; }
+      const c = fromEntity(ent); const view = chainView(c, req); const dev = deviceOf(req);
+      if (op === "chainnext") {
+        if (c.by !== dev && !isOwner(req)) return send(403, { error: "forbidden" });
+        if (!view.roundDone || view.round >= view.R) return send(400, { error: "not ready" });
+        c.round = view.round + 1; c.start = (c.lines || []).length; c.devs = []; c.v = (c.v || 0) + 1;
+      } else {
+        const name = String(b.name || "").replace(/[<>]/g, "").slice(0, 20).trim(), text = String(b.text || "").replace(/[<>]/g, "").slice(0, 300).trim();
+        if (!name || !text) return send(400, { error: "bad entry" });
+        if (b.r && +b.r !== view.round) return send(410, { error: "round", ...view });
+        if (view.roundDone) return send(429, { error: view.done ? "done" : "round done", ...view });
+        if (dev && (c.devs || []).includes(dev)) return send(403, { error: "already" });
+        if (+b.v !== view.v) return send(409, { error: "updated", ...view });
+        c.lines = [...(c.lines || []), { name, text, at: Date.now(), r: view.round }]; c.devs = [...(c.devs || []), dev || "x"]; c.v = view.v + 1;
+      }
+      const next = toEntity("chains", id, c);
+      try { if (ent.etag && client().updateEntity) await client().updateEntity(next, "Replace", { etag: ent.etag }); else await client().upsertEntity(next, "Replace"); }
+      catch (e) { if (e.statusCode === 412) return send(409, { error: "updated", ...chainView(fromEntity(await client().getEntity("chains", id)), req) }); throw e; }
+      return send(200, chainView(c, req));
     }
     return send(404, { error: "unknown" });
   } catch (e) {
