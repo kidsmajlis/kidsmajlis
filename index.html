@@ -190,6 +190,13 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 #creators input,#creators select,#creators textarea{border:1px solid #cfd6e4;border-radius:10px}
 #creators .note{color:#5a667d}
 </style>
+<style>.atools{margin-top:14px;padding:14px;border-radius:18px;background:#fff;border:2px solid #e6dcff}
+.arow{display:flex;gap:10px;align-items:center;margin:8px 0}.arow input[type=color]{width:56px;height:44px;border:0;background:none}.arow input[type=range]{flex:1}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.gallery figure{margin:0;background:#faf7ff;border-radius:12px;padding:6px;text-align:center}
+.gallery img{width:100%;border-radius:8px}.gallery figcaption{font-size:12px;opacity:.7}.gallery .btn{min-height:36px;padding:4px 8px;font-size:13px;width:100%}
+.comp{margin-top:12px;background:#fff8e1}</style>
+<style>#creators .kidcomp{background:#fff8e1!important;border-color:#f0d48a!important}#creators textarea{width:100%}</style>
+<style>.kcrec{background:#fff;border:1px dashed #d9b85c;border-radius:12px;padding:10px 12px;margin:8px 0}.kcrec select{width:100%;min-height:44px}</style>
 </head>
 <body>
 
@@ -420,6 +427,20 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 </div>
 <h3 style="margin-top:18px">الألوان</h3>
 <div class="pal" id="pal"></div>
+<div id="atools" class="atools" hidden>
+<h3>مرسم الفنان (١١+)</h3>
+<p class="note" style="margin:0 0 6px">ورقة بيضاء لك: ارسم ما تحب، سم عملك، واحفظه لتشارك به في المسابقة السنوية.</p>
+<div class="arow"><label for="acol">أي لون تريده</label><input type="color" id="acol" value="#1f55b3"></div>
+<div class="pick" id="atype"><button data-t="pen" aria-pressed="true">قلم</button><button data-t="soft" aria-pressed="false">فرشاة ناعمة</button><button data-t="marker" aria-pressed="false">ألوان مائية</button><button data-t="spray" aria-pressed="false">بخاخ</button></div>
+<div class="arow"><label for="aop">شفافية اللون</label><input type="range" id="aop" min="10" max="100" value="100"></div>
+<div class="arow"><label for="atitle">اسم عملك</label><input id="atitle" placeholder="مثال: ليلة في المجلس" style="flex:1;min-height:44px"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn alt" id="aundo" type="button">تراجع خطوة</button><button class="btn alt" id="ablank" type="button">ورقة بيضاء</button><button class="btn" id="asave" type="button">احفظ في معرضي</button></div>
+<p id="amsg" class="note" role="status"></p>
+<h3 style="margin-top:14px">معرضي</h3>
+<div class="gallery" id="agal"></div>
+<div class="box comp"><b>مسابقة مجلس الصغار السنوية: جائزة أفضل رسمة في السنة</b><p class="note" style="margin:4px 0">اختر من معرضك أجمل عمل وشارك به. يوافق ولي الأمر أولا، ثم تراه لجنة التحكيم، وتعلن النتائج في نهاية السنة. للفائزين جوائز نقدية تحول إلى حساب ولي الأمر، وقد ننشر العمل الفائز في مجلس الصغار مع نصيب من أرباحه للفنان يصل إلى ولي أمره. يحتفظ الفنان بحقه في عمله.</p></div>
+</div>
+
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="clr">امسح الألوان</button><button class="btn dl" id="dlPng" hidden>نزل للطباعة</button></div>
 </div>
 </div>
@@ -762,10 +783,41 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <label for="crd">نبذة قصيرة</label><textarea id="crd" required></textarea>
 <label for="crf1">الملف (حتى ٣٢ ميغابايت)</label><input id="crf1" type="file" accept="video/*,image/*,application/pdf,audio/*,.txt,.doc,.docx">
 <label for="crl">أو رابط العمل (يوتيوب، جوجل درايف...)</label><input id="crl" type="url" inputmode="url" placeholder="https://">
-<label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px"><input type="checkbox" id="crok" required style="width:28px;height:28px;min-height:28px;flex:none">أؤكد أن هذا العمل من صنعي، وأن لي حق نشره.</label>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px"><input type="checkbox" id="crok" required style="width:28px;height:28px;min-height:28px;flex:none">أؤكد أن هذا العمل من صنعي وأن لي حق نشره، وأمنح مجلس الصغار حقا حصريا لنشره وتحويله إلى فيديو وصوت وكتاب وأنشطة، مقابل نصيبي من الأرباح. يبقى اسمي على العمل.</label>
 <button class="btn" style="margin-top:14px">أرسل للمراجعة</button>
 <p id="crmsg" role="status"></p>
 </form>
+
+<div class="box" style="max-width:760px;margin-top:16px">
+<h3>كيف نحسب أرباحك؟</h3>
+<p>نخصص للمبدعين والجوائز معا ٥٪ من دخل مجلس الصغار في السنة، ولا يزيد المبلغ عن ذلك أبدا: ١٪ لجائزة أفضل حكاية في السنة، و١٪ لجائزة أفضل رسمة في السنة، و١٪ لجائزة أفضل قصيدة في السنة، و٢٪ لأرباح المبدعين. نقسم نصيب الأعمال حسب عدد العائلات التي أكملت كل عمل في ذلك الشهر: شاهدت الفيديو أو قرأت الكتاب حتى النهاية. مثال: إذا أكملت ١٠٠ عائلة حكايتك، وكان مجموع ما أكملته العائلات ١٠٠٠، فلعملك ١٠٪ من نصيب الأعمال. تأخذ أنت ٣٠٪ منه (أو ٤٠٪ للأعمال الناجحة)، وتحول الأرباح كل ثلاثة أشهر.</p>
+<p class="note">نحسب الإكمال لا الفتح، والعائلة مرة واحدة في الشهر لكل عمل، حتى لا يزيد العدد بتكرار الضغط.</p>
+</div>
+<div class="box kidcomp" style="max-width:760px;margin-top:16px">
+<h3>مسابقة الحكايات والشعر للصغار</h3>
+<p>اكتب حكايتك أو قصيدتك وشارك بها! ثلاث جولات في السنة: رمضان، والصيف، واليوم الوطني، ولكل عمر فائزه (٦–٨، ٩–١٠، ١١+). الحكاية الفائزة نرسمها ونسجلها وننشرها في مجلس الصغار باسم كاتبها الأول وعمره، مع جائزة ونصيب ١٥٪ من أرباحها، يحول إلى حساب ولي الأمر. الجوائز والأرباح كلها تأتي من نصيب ٥٪ من دخل مجلس الصغار في السنة.</p>
+<form id="kcf">
+<label for="kck">ماذا كتبت؟</label><select id="kck"><option>حكاية</option><option>قصيدة</option></select>
+<label for="kcs">ابدأ من هنا إذا أحببت</label><select id="kcs"><option value="">اكتب من عندك</option><option>في يوم من الأيام، وجدت دانة في الشنطة...</option><option>سمع عبدالله صوتا غريبا في المجلس...</option><option>وصلت رسالة من صديق في بلد بعيد...</option></select>
+<div id="kcrec" class="kcrec" hidden>
+<b>قلها بصوتك (اختياري)</b>
+<p class="note" style="margin:2px 0 6px">سجل قصيدتك بصوتك. يحتاج التسجيل موافقة ولي الأمر.</p>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px"><input type="checkbox" id="kcrok" style="width:24px;height:24px;flex:none">أنا ولي الأمر: أوافق على تسجيل صوت طفلي لهذه القصيدة.</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="kcrbtn" disabled>🎙️ ابدأ التسجيل</button><audio id="kcrplay" controls hidden></audio></div>
+<label for="kcv" style="margin-top:8px">إذا فازت القصيدة، ننشرها:</label>
+<select id="kcv"><option value="own">بصوت طفلي كما هو</option><option value="changed">بصوت معدل لا يعرف منه طفلي</option><option value="none">لا تستخدموا صوته، اقرؤوها بصوت آخر</option></select>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px"><input type="checkbox" id="kcvok" style="width:24px;height:24px;flex:none">أنا ولي الأمر: أوافق على نشر الصوت بالطريقة التي اخترتها.</label>
+<p id="kcrmsg" class="note" role="status"></p>
+</div>
+<label for="kct">العنوان</label><input id="kct" required>
+<label for="kcb">حكايتك</label><textarea id="kcb" required rows="8"></textarea>
+<label for="kcn">اسمك الأول</label><input id="kcn" required>
+<label for="kca">عمرك</label><select id="kca"><option>٦–٨</option><option selected>٩–١٠</option><option>١١+</option></select>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px"><input type="checkbox" id="kcok" required style="width:28px;height:28px;flex:none">أنا ولي الأمر: أؤكد أن طفلي كتب الحكاية أو القصيدة، وأوافق على مشاركتها، وأمنح مجلس الصغار حق نشرها إذا فازت مقابل ١٥٪ من أرباحها تحول إلى حسابي.</label>
+<button class="btn" style="margin-top:12px">شارك في المسابقة</button>
+<p id="kcmsg" role="status"></p>
+</form>
+</div>
 </div></section>
 
 
@@ -1081,6 +1133,28 @@ $('crsign').addEventListener('submit',async e=>{e.preventDefault();const y=+$('c
  crUI();$('crf').scrollIntoView({behavior:'smooth'})});
 $('crout').onclick=()=>{try{localStorage.removeItem('hk-creator')}catch(_){}crUI()};
 crUI();
+
+
+(()=>{let mr=null,chunks=[],blob=null;
+ const sync=()=>{const poem=$('kck').value==='قصيدة';$('kcrec').hidden=!poem};
+ $('kck').addEventListener('change',sync);sync();
+ $('kcrok').onchange=e=>{$('kcrbtn').disabled=!e.target.checked};
+ $('kcrbtn').onclick=async()=>{const m=$('kcrmsg');
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);chunks=[];
+   mr.ondataavailable=e=>chunks.push(e.data);
+   mr.onstop=()=>{blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});$('kcrplay').src=URL.createObjectURL(blob);$('kcrplay').hidden=false;$('kcrbtn').textContent='🎙️ سجل من جديد';m.textContent='تم التسجيل. استمع إليه قبل الإرسال.';st.getTracks().forEach(t=>t.stop());window.__kcrec=blob};
+   mr.start();$('kcrbtn').textContent='⏹️ أوقف التسجيل';m.textContent='جار التسجيل...'}
+  catch(_){m.textContent='لم نستطع الوصول إلى الميكروفون. اسمحوا للمتصفح باستخدامه وحاولوا مرة أخرى.'}};
+})();
+$('kcs').onchange=e=>{if(e.target.value&&!$('kcb').value)$('kcb').value=e.target.value+' '};
+$('kcf').addEventListener('submit',async e=>{e.preventDefault();const m=$('kcmsg');
+ if(!store.get('hk-parent',null)){m.textContent='المشاركة تحتاج حساب ولي الأمر. سجلوا من «سجل هنا» أولا.';return}
+ const poem=$('kck').value==='قصيدة';if($('kcb').value.trim().split(/\s+/).length<(poem?12:40)){m.textContent=poem?'القصيدة قصيرة. اكتب ١٢ كلمة على الأقل.':'الحكاية قصيرة. اكتب ٤٠ كلمة على الأقل.';return}
+ if(window.__kcrec&&$('kcv').value!=='none'&&!$('kcvok').checked){m.textContent='يحتاج نشر الصوت موافقة ولي الأمر.';return}
+ const ent={voice:(window.__kcrec&&$('kcrok').checked)?$('kcv').value:null,kind:$('kck').value,title:$('kct').value.trim(),text:$('kcb').value.trim(),kid:$('kcn').value.trim(),age:$('kca').value,share:15,at:Date.now()};
+ try{const db=await dbP,u=await userP;if(db&&u){const ref=db.doc('reviews/'+await u.id());const sn=await ref.get();const L=sn.exists?[...(sn.data().stories||[])]:[];L.push(ent);await ref.set({stories:L},{merge:true})}}catch(_){}
+ m.textContent=(ent.kind==='قصيدة'?'وصلت قصيدتك!':'وصلت حكايتك!')+' بالتوفيق، وسنعلن الفائزين في نهاية الجولة.';e.target.reset();window.__kcrec=null;$('kcrplay').hidden=true;$('kcrbtn').disabled=true;$('kcrbtn').textContent='🎙️ ابدأ التسجيل';$('kck').dispatchEvent(new Event('change'))});
 let planPick='found';
 function emailUI(){const p=store.get('hk-parent',null);if(!p)return;const paid=p.plan==='year'||p.plan==='month'||p.plan==='family';$('paemail').checked=paid&&p.mail!==false;$('paemail').disabled=!paid;
  $('paemmsg').textContent=paid?(p.mail===false?'أوقفت الرسائل. لن يصلك منا شيء.':''):'أنت على خطة مجانية، فلن تصلك أي رسائل منا.'}
@@ -1371,11 +1445,11 @@ kidsUI();
 
 
 /* colouring modes: tap / assisted brush / free brush */
-let cmode=null,bsize=14,erasing=false,paintC,lineC,regions=[];
+let cmode=null,bsize=14,erasing=false,paintC,lineC,regions=[],btype='pen',balpha=1,blank=false,undoStack=[];
 const modeFor=a=>a==='3-6'?'tap':a==='7-10'?'assist':'free';
 function setMode(m,manual){cmode=m;
  $('cmode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
- $('btools').hidden=m==='tap';$('clr').textContent=m==='tap'?'امسح الألوان':'امسح الرسم';
+ $('btools').hidden=m==='tap';$('atools').hidden=m!=='free';blank=m==='free';try{$('ablank').textContent=blank?'استخدم صور الحكاية':'ورقة بيضاء';$('pics').style.opacity=blank?.5:1}catch(_){}$('clr').textContent=m==='tap'?'امسح الألوان':'امسح الرسم';
  m==='tap'?drawPic():drawBrush()}
 function buildRegions(){const doc=new DOMParser().parseFromString(PICS[picName],'text/html');
  regions=[...doc.querySelectorAll('[data-f]')].map(el=>{const t=el.tagName,p=new Path2D(),g=a=>+el.getAttribute(a)||0;
@@ -1383,7 +1457,7 @@ function buildRegions(){const doc=new DOMParser().parseFromString(PICS[picName],
   else if(t==='rect'){p.rect(g('x'),g('y'),g('width'),g('height'))}
   else if(t==='circle'){p.arc(g('cx'),g('cy'),g('r'),0,7)}
   return p})}
-function drawBrush(){buildRegions();
+function drawBrush(){buildRegions();if(blank)regions=[];undoStack=[];
  $('cv').innerHTML='<div class="cvwrap"><canvas class="paint" width="800" height="960"></canvas><canvas class="lines" width="800" height="960"></canvas></div>';
  paintC=$('cv').querySelector('.paint');lineC=$('cv').querySelector('.lines');
  const pc=paintC.getContext('2d');pc.fillStyle='#fff';pc.fillRect(0,0,800,960);
@@ -1397,8 +1471,13 @@ function drawBrush(){buildRegions();
   let clip=false;
   if(cmode==="assist"&&rid>=0&&!erasing){const T=18;const near=idAt(b[0],b[1])===rid||[[T,0],[-T,0],[0,T],[0,-T],[T,T],[-T,-T],[T,-T],[-T,T]].some(([dx,dy])=>idAt(b[0]+dx,b[1]+dy)===rid);clip=near}
   if(clip)c.clip(regions[rid]);
+  const free=cmode==='free'&&!erasing;
+  if(free){c.globalAlpha=balpha;
+   if(btype==='soft'){c.shadowColor=cur;c.shadowBlur=bsize;c.globalAlpha=balpha*.45}
+   if(btype==='marker'){c.globalAlpha=balpha*.35;c.lineCap='butt'}
+   if(btype==='spray'){c.fillStyle=cur;const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(6,d*bsize*.25);for(let i=0;i<n;i++){const t=Math.random(),r=Math.random()*bsize*1.4,q=Math.random()*6.283;c.fillRect(a[0]+(b[0]-a[0])*t+Math.cos(q)*r,a[1]+(b[1]-a[1])*t+Math.sin(q)*r,1.2,1.2)}c.restore();return}}
   c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.restore()};
- paintC.addEventListener('pointerdown',e=>{down=true;paintC.setPointerCapture(e.pointerId);last=pt(e);rid=idAt(last[0],last[1]);seg(last,[last[0]+.01,last[1]])});
+ paintC.addEventListener('pointerdown',e=>{try{undoStack.push(pc.getImageData(0,0,800,960));if(undoStack.length>20)undoStack.shift()}catch(_){}down=true;paintC.setPointerCapture(e.pointerId);last=pt(e);rid=idAt(last[0],last[1]);seg(last,[last[0]+.01,last[1]])});
  paintC.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);seg(last,p);last=p});
  const up=()=>{down=false};paintC.addEventListener('pointerup',up);paintC.addEventListener('pointercancel',up);
 }
@@ -1408,6 +1487,25 @@ $('eraser').onclick=()=>{erasing=!erasing;$('eraser').setAttribute('aria-pressed
 $('pal').addEventListener('click',()=>{if(erasing){erasing=false;$('eraser').setAttribute('aria-pressed',false)}});
 $('clr').addEventListener('click',e=>{if(cmode!=='tap'){e.stopImmediatePropagation();drawBrush()}},true);
 try{localStorage.removeItem('hk-cmode')}catch(e){}
+(()=>{const gk=()=>'hk-gal-'+(localStorage.getItem('hk-kida')||'x');
+ const gal=()=>{try{return JSON.parse(localStorage.getItem(gk())||'[]')}catch(_){return []}};
+ const galUI=()=>{const g=gal();$('agal').innerHTML=g.length?g.map((x,i)=>`<figure><img src="${x.img}" alt="عمل ${i+1}"><figcaption><b>${(x.t||'').replace(/[<>&]/g,'')}</b><br>${x.d}</figcaption><button type="button" class="btn alt" data-comp="${i}">${x.comp?'✓ مشارك في المسابقة':'شارك في المسابقة'}</button></figure>`).join(''):'<p class="note">احفظ رسمتك لتظهر هنا.</p>'};
+ $('acol').oninput=e=>{cur=e.target.value;$('pal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));if(erasing){erasing=false;$('eraser').setAttribute('aria-pressed',false)}};
+ $('atype').onclick=e=>{const b=e.target.closest('button');if(!b)return;btype=b.dataset.t;$('atype').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ $('aop').oninput=e=>{balpha=+e.target.value/100};
+ $('aundo').onclick=()=>{const im=undoStack.pop();if(im&&paintC)paintC.getContext('2d').putImageData(im,0,0)};
+ $('ablank').onclick=()=>{blank=!blank;$('ablank').textContent=blank?'استخدم صور الحكاية':'ورقة بيضاء';$('pics').style.opacity=blank?.5:1;drawBrush()};
+ $('asave').onclick=()=>{if(!paintC)return;const title=$('atitle').value.trim();if(!title){$('amsg').textContent='اكتب اسما لعملك أولا.';$('atitle').focus();return}const c=document.createElement('canvas');c.width=400;c.height=480;const x=c.getContext('2d');x.drawImage(paintC,0,0,400,480);x.drawImage(lineC,0,0,400,480);
+  const g=gal();g.unshift({img:c.toDataURL('image/jpeg',.8),t:title,d:new Date().toLocaleDateString('ar-BH'),comp:false});$('atitle').value='';
+  try{localStorage.setItem(gk(),JSON.stringify(g.slice(0,8)));$('amsg').textContent='حفظت رسمتك في معرضك.'}catch(_){$('amsg').textContent='المعرض ممتلئ. احذف عملا قديما أولا.'}galUI()};
+ $('agal').onclick=async e=>{const b=e.target.closest('[data-comp]');if(!b)return;const g=gal(),it=g[+b.dataset.comp];if(it.comp)return;
+  if(!store.get('hk-parent',null)){$('amsg').textContent='المشاركة في المسابقة تحتاج حساب ولي الأمر. اطلب من والدك أو والدتك التسجيل.';return}
+  if(!confirm('سؤال لولي الأمر: هل توافق على مشاركة هذا العمل في مسابقة مجلس الصغار السنوية؟'))return;
+  it.comp=true;localStorage.setItem(gk(),JSON.stringify(g));
+  try{const db=await dbP,u=await userP;if(db&&u){const ref=db.doc('reviews/'+await u.id());const sn=await ref.get();const L=sn.exists?[...(sn.data().competition||[])]:[];L.push({img:it.img,title:it.t||'',kid:(st.kid||''),at:Date.now()});await ref.set({competition:L},{merge:true})}}catch(_){}
+  $('amsg').textContent='تمت المشاركة! بالتوفيق، والنتائج في نهاية السنة.';galUI()};
+ galUI()})();
+
 setMode(modeFor(ageSel));
 
 
