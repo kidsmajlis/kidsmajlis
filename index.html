@@ -288,6 +288,7 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 #colour.studio #aundo,#colour.studio #aredo{width:auto;border-radius:16px!important}
 </style>
 <style id="frstyle">
+#pals{background:radial-gradient(900px 360px at 85% 0%,#ffb4c2,transparent),linear-gradient(180deg,#e8487a 0,#c2356a 300px,#fff8ec 300px);padding:30px 0 50px}#pals [hidden]{display:none!important}.palsph{display:flex;flex-wrap:wrap;gap:6px}.palsph .chip{border:2px solid #e4dcff;background:#fff;border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer;font-weight:700}.palsm{background:#fff3f6;border-radius:14px;padding:8px 12px;margin:6px 0}.palsm img{display:block;max-width:100%;border-radius:10px;margin-top:6px}.palsr{margin:6px 0}
 #friends,#contests{background:radial-gradient(900px 360px at 85% 0%,#7cc4ff,transparent),linear-gradient(180deg,#3b8cf0 0,#2563c9 300px,#fff8ec 300px);padding:30px 0 50px}
 .frhead h2{color:#ffd23f;font-size:clamp(32px,5vw,48px);margin:8px 0 4px;text-shadow:0 4px 0 #0003}
 .frhead .khlead{color:#eaf3ff;max-width:760px}
@@ -669,6 +670,18 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 .qbar{height:10px;background:#fff2;border-radius:9px;overflow:hidden;margin-bottom:16px}
 .qbar i{display:block;height:100%;background:var(--gold2);width:0;transition:width .3s}
 </style>
+<section id="pals"><div class="wrap">
+<div class="frhead"><span class="khtag">مع أصدقاء تعرفهم</span><h2>👫 أصدقائي</h2><p class="khlead" id="palslead">أرسل لأصدقائك كلمات حلوة ورسوماتك. لا محادثة مفتوحة، فقط كلمات جاهزة ورسومات.</p></div>
+<div class="frgrid"><div>
+<div class="box"><h3>📬 وصلك من أصدقائك</h3><div id="palsinbox" class="palsinbox"><p class="note">لا رسائل بعد.</p></div></div>
+<div class="box" style="margin-top:14px"><h3>💌 أرسل لصديق</h3><div id="palsfriends"><p class="note">لا أصدقاء بعد.</p></div><div id="palssend" hidden><p><b id="palsto"></b></p><div class="palsph" id="palsph"></div><button type="button" class="btn alt" id="palsdraw" style="margin-top:10px">🎨 أرسل آخر رسمة من معرضي</button><p class="note" id="palsmsg" aria-live="polite"></p></div></div>
+</div><div>
+<div class="box"><h3>➕ أضف صديقا</h3><p class="note" id="palsaddnote"></p><label for="palsemail">بريد عائلة صديقك</label><input id="palsemail" type="email" dir="ltr" placeholder="friend@email.com"><label for="palsname" style="margin-top:8px">اسم صديقك الأول</label><input id="palsname" maxlength="20"><div id="palspinrow" hidden style="margin-top:8px"><label for="palspin">رمز ولي الأمر</label><input id="palspin" inputmode="numeric" maxlength="4" type="password"></div><button type="button" class="btn" id="palsadd" style="margin-top:10px">أرسل طلب صداقة</button><p class="note" id="palsaddmsg" aria-live="polite"></p></div>
+<div class="box" style="margin-top:14px"><h3>🔔 طلبات صداقة</h3><div id="palsreq"><p class="note">لا طلبات.</p></div></div>
+</div></div>
+<p class="note" id="palsout" hidden style="margin-top:14px;color:#fff">سجل الدخول بحساب العائلة أولا من زر «دخول» في الأعلى، حتى نحفظ أصدقاءك عندنا.</p>
+</div></section>
+
 <section id="friends"><div class="wrap">
 <div class="frhead"><span class="khtag">للأعمار ١١ سنة فأكثر</span><h2>🤝 تحدى أصدقاءك</h2><p class="khlead">اختر تحدي رسم أو حكاية متسلسلة، ثم انسخ الرابط وأرسله لأصدقائك على واتساب. يشاركون بأسمائهم الأولى فقط، بلا تسجيل.</p></div>
 <div class="frgrid"><div class="box" id="fcbox" style="background:#fff"><b>🎨 تحديات الأصدقاء (١١+)</b><span class="note" style="font-size:12px"> من ١٣ سنة يمكنك التسجيل بنفسك مجانا.</span><p class="note" style="margin:4px 0">اختر نوع التحدي وأرسل الرابط لأصدقائك. يشاركون بلا تسجيل وبأسمائهم الأولى فقط.</p>
@@ -1920,7 +1933,7 @@ let PAR=store.get('hk-parent',null);
 
 /* weekly progress note for parents: what each child did in the last 7 days */
 function weeklyUI(){const el=$('weekly');if(!el)return;const since=new Date(Date.now()-6*864e5).toLocaleDateString('en-CA');
- const NM={story:'شاهد الحكاية',quiz:'اختبر نفسه',colour:'لون ورسم',games:'لعب',phrases:'تعلم كلمات من حبايبنا',kitchen:'زار المطبخ',challenge:'لؤلؤتي',penpal:'كتب رسالة لصديق',friends:'تحدى أصدقاءه',vote:'زار المعرض'};
+ const NM={pals:'راسل أصدقاءه',story:'شاهد الحكاية',quiz:'اختبر نفسه',colour:'لون ورسم',games:'لعب',phrases:'تعلم كلمات من حبايبنا',kitchen:'زار المطبخ',challenge:'لؤلؤتي',penpal:'كتب رسالة لصديق',friends:'تحدى أصدقاءه',vote:'زار المعرض'};
  const rows=K.map((k,i)=>{const n=k.n||('طفل '+ar(i+1));const pearls=(k.log||[]).filter(x=>x.day>=since);const act=(k.act||[]).filter(x=>x.day>=since);
   const cnt={};act.forEach(a=>cnt[a.k]=(cnt[a.k]||0)+1);let gal=0;try{gal=(JSON.parse(localStorage.getItem('hk-gal-'+i)||'[]')||[]).filter(g=>(g.at||0)>Date.now()-7*864e5).length}catch(_){}
   const items=Object.entries(cnt).map(([kk,c])=>`<li>${NM[kk]||kk}: ${c===2?'مرتان':ar(c)+' '+(c>2&&c<11?'مرات':'مرة')}</li>`);
@@ -2391,13 +2404,13 @@ function gamesForAge(){const little=ageSel==='3-6';
 memStart();
 
 /* views: visitor / parent / kid / admin */
-const VIEWS={visitor:['top','library','vote','contests','schools','creators','proof','parent'],parent:['parent','library','mybook','creators','schools','contests','vote'],kid:['kidhome','story','colour','quiz','games','challenge','kitchen','phrases','penpal','vote','friends'],admin:[]};
+const VIEWS={visitor:['top','library','vote','contests','schools','creators','proof','parent'],parent:['parent','library','mybook','creators','schools','contests','vote'],kid:['kidhome','story','colour','quiz','games','challenge','kitchen','phrases','penpal','vote','friends','pals'],admin:[]};
 const NAV={visitor:[['#top','الرئيسية'],['#library','الحكايات'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#vote','صوت معنا'],['#contests','المسابقات'],['#creators','قدم إبداعك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
  parent:[['#parent','حسابي وأطفالي'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#mybook','كتابي أنا'],['#creators','قدم إبداعك'],['#schools','عروض للمدارس']],kid:[],
  admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
-const TILES=[['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3']];
-{const TD={story:'شاهد واستمع واقرأ',colour:'لون وارسم وأبدع',quiz:'هل فهمت الحكاية؟',games:'ألعاب ممتعة',challenge:'عمل طيب كل يوم',kitchen:'وصفات من الحكاية',phrases:'كلمات وردود حلوة',penpal:'اكتب لصديق بعيد',vote:'صوت لأجمل عمل',friends:'تحد ورابط للأصدقاء'};
-const TGS={'3-6':[['',['story','colour','games','phrases']]],'7-10':[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['✉️ شارك',['penpal']]],'11+':[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['friends','vote','penpal']]]};
+const TILES=[['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3'],['pals','👫','أصدقائي','#ffe0e6']];
+{const TD={story:'شاهد واستمع واقرأ',colour:'لون وارسم وأبدع',quiz:'هل فهمت الحكاية؟',games:'ألعاب ممتعة',challenge:'عمل طيب كل يوم',kitchen:'وصفات من الحكاية',phrases:'كلمات وردود حلوة',penpal:'اكتب لصديق بعيد',vote:'صوت لأجمل عمل',friends:'تحد ورابط للأصدقاء',pals:'رسائل ورسومات لأصدقائك'};
+const TGS={'3-6':[['',['story','colour','games','phrases']]],'7-10':[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['✉️ شارك',['pals','penpal']]],'11+':[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['pals','friends','vote','penpal']]]};
 const TM=Object.fromEntries(TILES.map(t=>[t[0],t]));
 window.renderTiles=()=>{const g=TGS[ageSel]||TGS['7-10'];const small=ageSel==='3-6';const kh=$('kidhome');kh.classList.toggle('kh36',small);kh.classList.toggle('kh11',ageSel==='11+');
  try{$('khsub').textContent=small?'اضغط على صورة':'ماذا تريد أن تفعل اليوم؟';document.querySelector('#kidhome .khlead').textContent=small?'اضغط على الصورة لتبدأ.':ageSel==='11+'?'الحكاية، والمرسم، وتحديات الأصدقاء، والمسابقات: كله لك.':'اختر الحكاية، ثم شاهد واقرأ، والعب، ولون.'}catch(_){}
@@ -2426,8 +2439,44 @@ function show(){document.body.className='v-'+view;
  $('owner').hidden=!(view==='admin'&&ownerOK)&&!(view==='admin'&&isAdmin&&cur==='owner');
  try{$('viewsw').value=(persona&&persona!=='admin'&&view!=='admin')?persona:view}catch(e){}try{signUI()}catch(_){}try{const sg=$('stguest');if(sg){const g=!store.get('hk-parent',null)&&!window.__admin;sg.hidden=!g;sg.style.display=g?'flex':'none'}}catch(_){}}
 addEventListener('hashchange',()=>{if(view!=='kid'){show();scrollTo({top:0})}});
+
+/* friends area: 7-10 with a parent's PIN, 11+ on their own; only fixed phrases and drawings */
+let palsData={friends:[],requests:[],phrases:[]},palsSel=null;
+const palsNeedPin=()=>ageSel!=='11+';
+const palsPinOK=()=>{if(!palsNeedPin())return true;const p=store.get('hk-parent',null);if(!p||!p.pin)return true;return $('palspin').value===p.pin};
+async function palsUI(){const tok=localStorage.getItem('hk-token');$('palsout').hidden=!!tok;
+ $('palsaddnote').textContent=palsNeedPin()?'إضافة الأصدقاء مع ولي الأمر: يكتب رمزه ليوافق.':'أضف صديقا تعرفه ببريده الإلكتروني.';
+ const p=store.get('hk-parent',null);$('palspinrow').hidden=!(palsNeedPin()&&p&&p.pin);
+ if(!tok||!onWeb)return;
+ try{palsData=await acApi('frlist','GET');const ib=await acApi('frinbox','GET');
+  const kid=st.kid||'';const mine=palsData.friends.filter(f=>!f.myKid||!kid||f.myKid===kid);
+  $('palsfriends').innerHTML=mine.length?mine.map(f=>`<button type="button" class="btn alt palsf" data-fid="${f.fid}" style="margin:4px"></button>`).join(''):'<p class="note">لا أصدقاء بعد.</p>';
+  $('palsfriends').querySelectorAll('.palsf').forEach((b,i)=>b.textContent='💌 '+mine[i].name);
+  const msgs=(ib.messages||[]).filter(m=>!m.to||!kid||m.to===kid);
+  $('palsinbox').innerHTML=msgs.length?msgs.map((m,i)=>`<div class="palsm" data-i="${i}"><b></b>${m.img?`<img alt="رسمة من صديق" src="${m.img}">`:'<span></span>'}</div>`).join(''):'<p class="note">لا رسائل بعد.</p>';
+  $('palsinbox').querySelectorAll('.palsm').forEach((d,i)=>{d.querySelector('b').textContent=(msgs[i].from||'صديق')+':';const sp=d.querySelector('span');if(sp)sp.textContent=msgs[i].text});
+  $('palsreq').innerHTML=palsData.requests.length?palsData.requests.map(r=>`<div class="palsr"><span></span> <button type="button" class="btn" data-acc="${r.rid}">قبول</button> <button type="button" class="btn alt" data-no="${r.rid}">لا</button></div>`).join(''):'<p class="note">لا طلبات.</p>';
+  $('palsreq').querySelectorAll('.palsr span').forEach((sp,i)=>sp.textContent='👋 '+(palsData.requests[i].name||'صديق')+' يريد أن يكون صديقك');
+  $('palsph').innerHTML=palsData.phrases.map((t,i)=>`<button type="button" class="chip" data-ph="${i}"></button>`).join('');$('palsph').querySelectorAll('[data-ph]').forEach((b,i)=>b.textContent=palsData.phrases[i]);
+ }catch(e){if(e.status===401){localStorage.removeItem('hk-token');$('palsout').hidden=false}}}
+document.addEventListener('click',async e=>{
+ const f=e.target.closest('.palsf');if(f){palsSel=f.dataset.fid;$('palssend').hidden=false;$('palsto').textContent='إلى: '+f.textContent.replace('💌 ','');$('palsmsg').textContent='';return}
+ const ph=e.target.closest('[data-ph]');if(ph&&palsSel){try{await acApi('frsend','POST',{fid:palsSel,type:'phrase',i:+ph.dataset.ph});$('palsmsg').textContent='✓ أرسلنا: '+ph.textContent}catch(_){$('palsmsg').textContent='لم نستطع الإرسال الآن.'}return}
+ const ac=e.target.closest('[data-acc]');if(ac){if(!palsPinOK()){$('palsaddmsg').textContent='اكتب رمز ولي الأمر أولا.';$('palspin').focus();return}try{await acApi('fracc','POST',{rid:ac.dataset.acc,kid:st.kid||'',myName:st.kid||''});palsUI()}catch(_){}return}
+ const no=e.target.closest('[data-no]');if(no){try{await acApi('frno','POST',{rid:no.dataset.no});palsUI()}catch(_){}return}
+});
+$('palsadd').onclick=async()=>{const m=$('palsaddmsg');const em=$('palsemail').value.trim(),nm=$('palsname').value.trim();
+ if(!localStorage.getItem('hk-token')){m.textContent='سجل الدخول أولا.';return}
+ if(!/^\S+@\S+\.\S+$/.test(em)){m.textContent='اكتب بريدا صحيحا.';return}
+ if(!palsPinOK()){m.textContent='رمز ولي الأمر غير صحيح.';return}
+ try{await acApi('frreq','POST',{email:em,kid:st.kid||'',name:st.kid||''});m.textContent='✓ أرسلنا الطلب. يظهر صديقك هنا عندما يقبل.';$('palsemail').value='';$('palsname').value='';$('palspin').value=''}
+ catch(x){m.textContent=x.status===404?'لا يوجد حساب بهذا البريد في مجلس الصغار.':'لم نستطع الإرسال الآن.'}};
+$('palsdraw').onclick=async()=>{if(!palsSel)return;let G=[];try{G=JSON.parse(localStorage.getItem('hk-gal-'+KA)||'[]')}catch(_){}const g=G[0];if(!g||!(g.img||g.src)){$('palsmsg').textContent='احفظ رسمة في معرضك أولا.';return}
+ const src=g.img||g.src;const im=new Image();im.onload=async()=>{const c=document.createElement('canvas');const sc=Math.min(1,640/im.width);c.width=im.width*sc;c.height=im.height*sc;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  try{await acApi('frsend','POST',{fid:palsSel,type:'drawing',img:c.toDataURL('image/jpeg',.8)});$('palsmsg').textContent='✓ أرسلنا رسمتك.'}catch(_){$('palsmsg').textContent='لم نستطع الإرسال الآن.'}};im.src=src};
+
 function goFriends(){store.set('hk-age','11+');ageSel='11+';goKid('friends');try{window.fcUI&&window.fcUI()}catch(_){}}
-function goKid(screen){view='kid';kscreen=screen||null;if(screen)try{const k=K[KA];k.act=[...(k.act||[]),{k:screen,day:today()}].slice(-300);saveKids()}catch(_){}if(!screen)try{renderTiles()}catch(_){}if(screen==='games')gamesForAge();if(screen==='colour')setMode(modeFor(ageSel));if(screen==='kitchen')drawKitchen();show();scrollTo({top:0,behavior:'smooth'})}
+function goKid(screen){view='kid';kscreen=screen||null;if(screen==='pals')setTimeout(()=>{try{palsUI()}catch(_){}},50);if(screen)try{const k=K[KA];k.act=[...(k.act||[]),{k:screen,day:today()}].slice(-300);saveKids()}catch(_){}if(!screen)try{renderTiles()}catch(_){}if(screen==='games')gamesForAge();if(screen==='colour')setMode(modeFor(ageSel));if(screen==='kitchen')drawKitchen();show();scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
  if(g==='bed'){$('bedBtn').click();return}
  if(g==='friends'){goFriends();return}
