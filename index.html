@@ -302,6 +302,17 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 @media(max-width:820px){.frgrid{grid-template-columns:1fr}}
 @media(min-width:900px){#colour .wrap{max-width:none!important;padding:0 14px}#colour .cgrid{grid-template-columns:minmax(230px,280px) minmax(0,1fr) minmax(300px,380px)!important}#colour #atool,#colour #atype{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
+<style id="agestyle">
+.wkbox{background:linear-gradient(180deg,#fff,#f1ecff);border:0;border-radius:22px}.wkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.wkkid{background:#fff;border-radius:16px;padding:12px;box-shadow:0 4px 12px #0001}.wkkid ul{margin:6px 0;padding-inline-start:20px;line-height:1.9}.wkkid .btn{margin-top:6px}
+.khages{display:flex;gap:8px;align-items:center;justify-content:flex-start;margin-top:22px;color:#eaf3ff;font-size:14px;flex-wrap:wrap}.khages button{border:2px solid #fff8;background:transparent;color:#fff;border-radius:999px;padding:4px 16px;min-height:44px;min-width:56px;font-weight:700;cursor:pointer}.khages button[aria-pressed="true"]{background:#ffd23f;color:#22304a;border-color:#ffd23f}
+#kidhome.kh36 #tiles .tiles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#kidhome.kh36 #tiles .tile{min-height:210px}
+#kidhome.kh36 #tiles .tile .ti{font-size:86px}
+#kidhome.kh36 #tiles .tile .tl{font-size:28px}
+#kidhome.kh36 .curstory{display:none}
+#kidhome.kh11{background:radial-gradient(900px 420px at 85% 0%,#5b3bb8,transparent),linear-gradient(160deg,#1c2550,#2b2f6a 70%)}
+#kidhome.kh11 #tiles .tile{background:linear-gradient(180deg,#ffffff 0,var(--tc) 120%);border-color:#ffffff55}
+</style>
 </head>
 <body>
 <div id="signbox" class="vbox" hidden role="dialog" aria-modal="true" aria-label="الدخول والملف الشخصي"><div class="vin" style="text-align:right"><button type="button" class="vx" id="signx" aria-label="إغلاق">✕</button>
@@ -453,6 +464,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <div id="pain" hidden>
 <h3 id="pahi"></h3>
 <div class="planbox" id="paplan"></div>
+<div id="weekly" class="box wkbox" style="margin-top:14px"></div>
 <h3 style="margin-top:18px">أطفالي</h3>
 <div class="kidtabs" id="kidtabs"></div>
 <div class="box" style="margin-top:6px">
@@ -1736,7 +1748,7 @@ $('kpn').value=prof.n;$('kpd').value=prof.d;
 $('kpd').max=new Date(Date.now()-864e5*365*2).toLocaleDateString('en-CA');
 function hello(){const a=ageOf(prof.d),n=prof.n.trim();
  if(a==null||a<0){$('kph').textContent=n?`أهلا ${n}! أدخل تاريخ الميلاد لنعرض ما يناسب عمرك.`:'أضف الاسم الأول وتاريخ الميلاد لنعرض ما يناسب عمره.';return}
- const band=bandOf(a);ageSel=band;store.set('hk-age',band);shelf();if(typeof setMode==='function'&&cmode)setMode(modeFor(band));
+ const band=bandOf(a);ageSel=band;store.set('hk-age',band);shelf();try{if(typeof setMode==='function'&&cmode)setMode(modeFor(band))}catch(_){}
  $('kph').textContent=`أهلا ${n||'يا بطل'}! عمرك ${ar(a)} ${a>=11||a<3?'سنة':'سنوات'}، وهذه حكاياتك: ${AGES.find(x=>x.id===band).l}.`;
 }
 const saveProf=()=>{prof.n=$('kpn').value;prof.d=$('kpd').value;saveKids();$('kid').value=prof.n;hello();kidsUI()};
@@ -1905,10 +1917,24 @@ const SEC={story:'الحكاية',library:'المكتبة',colour:'التلوي�
 
 /* parent account and children */
 let PAR=store.get('hk-parent',null);
+
+/* weekly progress note for parents: what each child did in the last 7 days */
+function weeklyUI(){const el=$('weekly');if(!el)return;const since=new Date(Date.now()-6*864e5).toLocaleDateString('en-CA');
+ const NM={story:'شاهد الحكاية',quiz:'اختبر نفسه',colour:'لون ورسم',games:'لعب',phrases:'تعلم كلمات من حبايبنا',kitchen:'زار المطبخ',challenge:'لؤلؤتي',penpal:'كتب رسالة لصديق',friends:'تحدى أصدقاءه',vote:'زار المعرض'};
+ const rows=K.map((k,i)=>{const n=k.n||('طفل '+ar(i+1));const pearls=(k.log||[]).filter(x=>x.day>=since);const act=(k.act||[]).filter(x=>x.day>=since);
+  const cnt={};act.forEach(a=>cnt[a.k]=(cnt[a.k]||0)+1);let gal=0;try{gal=(JSON.parse(localStorage.getItem('hk-gal-'+i)||'[]')||[]).filter(g=>(g.at||0)>Date.now()-7*864e5).length}catch(_){}
+  const items=Object.entries(cnt).map(([kk,c])=>`<li>${NM[kk]||kk}: ${c===2?'مرتان':ar(c)+' '+(c>2&&c<11?'مرات':'مرة')}</li>`);
+  if(gal)items.push(`<li>حفظ ${ar(gal)} ${gal>2&&gal<11?'رسومات':'رسمة'} في معرضه</li>`);
+  const pl=pearls.map(x=>x.t).filter(Boolean);
+  const txt=`${n} هذا الأسبوع في مجلس الصغار:\n`+(pl.length?`🦪 ${ar(pl.length)} من أعمال السنع: ${pl.join('، ')}\n`:'')+Object.entries(cnt).map(([kk,c])=>`• ${NM[kk]||kk}: ${ar(c)}`).join('\n');
+  return `<div class="wkkid"><b>${n}</b>${pl.length?`<p>🦪 ${ar(pl.length)} ${pl.length>2&&pl.length<11?'أعمال':'عمل'} من السنع: <span class="wkp"></span></p>`:''}${items.length?`<ul>${items.join('')}</ul>`:'<p class="note">لا نشاط هذا الأسبوع بعد.</p>'}<button type="button" class="btn alt wkshare" data-txt="${encodeURIComponent(txt)}">📤 شارك ملخص الأسبوع</button></div>`});
+ el.innerHTML='<h3>📬 ماذا تعلم أطفالك هذا الأسبوع؟</h3><p class="note">ملخص آخر ٧ أيام. قريبا يصلك كل أسبوع على بريدك.</p><div class="wkgrid">'+rows.join('')+'</div>';
+ el.querySelectorAll('.wkkid').forEach((d,i)=>{const sp=d.querySelector('.wkp');if(sp)sp.textContent=(K[i].log||[]).filter(x=>x.day>=since).map(x=>x.t).join('، ')})}
+document.addEventListener('click',async e=>{const b=e.target.closest('.wkshare');if(!b)return;const t=decodeURIComponent(b.dataset.txt);try{if(navigator.share){await navigator.share({text:t});return}}catch(_){}try{await navigator.clipboard.writeText(t);b.textContent='✓ نسخنا الملخص'}catch(_){}});
 function kidsUI(){
  $('paf').hidden=!!PAR;$('pain').hidden=!PAR;try{emailUI()}catch(_){}$('joinwrap').style.display=PAR?'none':'';
  if(!PAR)return;
- $('pahi').textContent='أهلا '+PAR.n;
+ $('pahi').textContent='أهلا '+PAR.n;try{weeklyUI()}catch(_){}
  const f=store.get('hk-founder',0);
  $('paplan').textContent=(f?'عائلة مؤسسة: كل شيء مجانا للأبد.':'الاشتراك العائلي: سعر واحد للعائلة.')+' يشمل حتى ٤ أطفال، وكل طفل إضافي بنصف دينار شهريا.';
  $('kidtabs').innerHTML=K.map((k,i)=>`<button aria-pressed="${i===KA}" data-k="${i}"></button>`).join('')+(K.length<6?'<button class="add" data-add="1">+ أضف طفلا</button>':'');
@@ -2234,14 +2260,33 @@ $('signgo').onclick=async()=>{const id=$('signe').value.trim().toLowerCase(),pw=
   else if(OH!==h){m.textContent='كلمة المرور غير صحيحة.';return}
   try{sessionStorage.setItem('hk-owner','1')}catch(_){}
   enableAdmin();view='admin';$('signp').value='';$('signbox').hidden=true;location.hash='#owner';show();return}
+ if(onWeb){if(!pw){m.textContent='اكتب كلمة المرور.';$('signp').focus();return}m.textContent='جار الدخول...';
+  try{const r=await acApi('aclogin','POST',{id,ph:await netPh(pw)});localStorage.setItem('hk-token',r.token);await cloudPull().catch(()=>false);
+   let A2=store.get('hk-account',null);if(!A2||(A2.e||'').toLowerCase()!==r.email){A2={e:r.email,u:r.user,plan:r.plan,n:''};store.set('hk-account',A2)}
+   store.set('hk-parent',A2);PAR=A2;try{K.splice(0,K.length,...(store.get('hk-kids',K)||K))}catch(_){}if(view==='visitor')view='parent';$('signp').value='';$('signbox').hidden=true;kidsUI();show();avUI();signUI();m.textContent='';return}
+  catch(x){if(x.status===401){m.textContent='البريد أو اسم المستخدم أو كلمة المرور غير صحيحة.';return}}}
  const A=store.get('hk-account',null);const match=A&&((A.e||'').toLowerCase()===id||(A.u||'').toLowerCase()===id);
  if(!match){m.textContent='لا يوجد حساب بهذا البريد أو الاسم على هذا الجهاز. سجل هنا أولا.';return}
  if(A.ph){if(!pw){m.textContent='اكتب كلمة المرور.';$('signp').focus();return}if(await pwHash(pw,A.e)!==A.ph){m.textContent='كلمة المرور غير صحيحة.';return}}
  store.set('hk-parent',A);PAR=A;if(view==='visitor')view='parent';$('signp').value='';kidsUI();show();avUI();signUI();m.textContent=''};
-$('paf').addEventListener('submit',async()=>{const e=$('pae').value.trim(),pw=$('pap').value,u=$('pau').value.trim();setTimeout(async()=>{const A=store.get('hk-account',null);if(!A||A.e!==e)return;A.u=u||A.u||'';if(pw)A.ph=await pwHash(pw,e);store.set('hk-account',A);const P=store.get('hk-parent',null);if(P&&P.e===e){P.u=A.u;P.ph=A.ph;store.set('hk-parent',P)}},50)});
+/* cloud accounts: everything is stored with us (server), so a family can sign in on any device */
+const netPh=async pw=>{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('majlis-net|'+pw));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const acApi=async(op,method,data)=>{const q=method==='GET'&&data?'?'+new URLSearchParams(data):'';const r=await fetch('/api/db/'+op+q,{method,headers:{'content-type':'application/json','x-hk-token':localStorage.getItem('hk-token')||''},body:method==='GET'?undefined:JSON.stringify(data||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'err'),{status:r.status});return j};
+const CL_SKIP=/^hk-(device|tdev|token|owner|ownerph|ch-|che-|chain-|votes-|voter|real-|cmode)/,CL_BIG=/^hk-(gal-|draft-)/,CL_PART=400000;let clT=null,clSent={},clBusy=false;
+async function cloudPush(){if(!onWeb||!localStorage.getItem('hk-token')||clBusy)return;clBusy=true;try{const core={},big={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('hk-')||CL_SKIP.test(k))continue;(CL_BIG.test(k)?big:core)[k]=localStorage.getItem(k)}
+ const bs=JSON.stringify(big),parts=[];for(let i=0;i<bs.length;i+=CL_PART)parts.push(bs.slice(i,i+CL_PART));core.__parts=parts.length;
+ const put=async(key,v)=>{const sv=typeof v==='string'?v:JSON.stringify(v);if(clSent[key]===sv)return;await acApi('acput','POST',{key,data:v});clSent[key]=sv};
+ for(let i=0;i<parts.length;i++)await put('big-'+i,parts[i]);await put('core',core)}catch(e){if(e.status===401)localStorage.removeItem('hk-token')}finally{clBusy=false}}
+window.cloudSoon=()=>{clearTimeout(clT);clT=setTimeout(cloudPush,3000)};
+async function cloudPull(){const c=await acApi('acget','GET',{key:'core'});if(!c.exists||!c.data)return false;const d=c.data,n=+d.__parts||0;delete d.__parts;for(const[k,v]of Object.entries(d))if(typeof v==='string')localStorage.setItem(k,v);
+ if(n){let bs='';for(let i=0;i<n;i++){const b=await acApi('acget','GET',{key:'big-'+i});bs+=b.data||''}try{for(const[k,v]of Object.entries(JSON.parse(bs)))localStorage.setItem(k,v)}catch(_){}}return true}
+{const _ss=store.set;store.set=(k,v)=>{_ss(k,v);try{window.cloudSoon()}catch(_){}}}
+setInterval(()=>{if(localStorage.getItem('hk-token'))cloudPush()},30000);document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()});
+$('paf').addEventListener('submit',async()=>{const e=$('pae').value.trim(),pw=$('pap').value,u=$('pau').value.trim();setTimeout(async()=>{const A=store.get('hk-account',null);if(!A||A.e!==e)return;A.u=u||A.u||'';if(pw)A.ph=await pwHash(pw,e);store.set('hk-account',A);const P=store.get('hk-parent',null);if(P&&P.e===e){P.u=A.u;P.ph=A.ph;store.set('hk-parent',P)}
+ if(onWeb&&pw){try{const age=new Date().getFullYear()-(+$('pay').value||0);const r=await acApi('acsignup','POST',{email:e,user:u,ph:await netPh(pw),plan:planPick,kind:planPick==='teen'?'teen':planPick==='writer'?'writer':'parent',age});localStorage.setItem('hk-token',r.token);cloudPush()}catch(x){try{$('pamsg').textContent=x.status===409?'هذا البريد أو اسم المستخدم مسجل من قبل. استخدم «دخول».':'تم التسجيل على هذا الجهاز، وسنحفظه عندنا عند عودة الاتصال.'}catch(_){}}}},50)});
 document.querySelector('header nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||view!=='kid')return;kscreen=null;view=PAR?'parent':'visitor';if(a.getAttribute('href')===location.hash){e.preventDefault();show();scrollTo({top:0})}});
 
-$('pOut').onclick=()=>{const P=store.get('hk-parent',null);if(P)store.set('hk-account',P);try{$('paout').click()}catch(_){localStorage.removeItem('hk-parent')}PAR=null;view=view==='admin'?'admin':'visitor';show();$('signbox').hidden=true;signUI()};
+$('pOut').onclick=()=>{try{if(localStorage.getItem('hk-token')){cloudPush().finally(()=>{acApi('acout','POST').catch(()=>{});localStorage.removeItem('hk-token')})}}catch(_){}const P=store.get('hk-parent',null);if(P)store.set('hk-account',P);try{$('paout').click()}catch(_){localStorage.removeItem('hk-parent')}PAR=null;view=view==='admin'?'admin':'visitor';show();$('signbox').hidden=true;signUI()};
 $('avwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;avWho=b.dataset.w;avUI()};
 $('avcats').onclick=e=>{const b=e.target.closest('button');if(!b)return;avCat=b.dataset.c;avUI()};
 $('avgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(avWho==='p'){const P=store.get('hk-parent',null);if(!P)return;P.av=a;store.set('hk-parent',P);PAR=P;const A=store.get('hk-account',null);if(A&&A.e===P.e){A.av=a;store.set('hk-account',A)}}else{K[+avWho].av=a;saveKids();try{kidsUI()}catch(_){}}avUI();signUI()};
@@ -2352,9 +2397,12 @@ const NAV={visitor:[['#top','الرئيسية'],['#library','الحكايات'],
  admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
 const TILES=[['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3']];
 {const TD={story:'شاهد واستمع واقرأ',colour:'لون وارسم وأبدع',quiz:'هل فهمت الحكاية؟',games:'ألعاب ممتعة',challenge:'عمل طيب كل يوم',kitchen:'وصفات من الحكاية',phrases:'كلمات وردود حلوة',penpal:'اكتب لصديق بعيد',vote:'صوت لأجمل عمل',friends:'تحد ورابط للأصدقاء'};
-const TG=[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['friends','vote','penpal']]];
+const TGS={'3-6':[['',['story','colour','games','phrases']]],'7-10':[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['✉️ شارك',['penpal']]],'11+':[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['friends','vote','penpal']]]};
 const TM=Object.fromEntries(TILES.map(t=>[t[0],t]));
-$('tiles').innerHTML=TG.map(([h,ks])=>`<h3 class="khg">${h}</h3><div class="tiles">`+ks.filter(k=>TM[k]).map(k=>{const[,i,l,c]=TM[k];return `<button class="tile" data-go="${k}" style="--tc:${c}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${l}</span><small>${TD[k]||''}</small></button>`}).join('')+'</div>').join('')}
+window.renderTiles=()=>{const g=TGS[ageSel]||TGS['7-10'];const small=ageSel==='3-6';const kh=$('kidhome');kh.classList.toggle('kh36',small);kh.classList.toggle('kh11',ageSel==='11+');
+ try{$('khsub').textContent=small?'اضغط على صورة':'ماذا تريد أن تفعل اليوم؟';document.querySelector('#kidhome .khlead').textContent=small?'اضغط على الصورة لتبدأ.':ageSel==='11+'?'الحكاية، والمرسم، وتحديات الأصدقاء، والمسابقات: كله لك.':'اختر الحكاية، ثم شاهد واقرأ، والعب، ولون.'}catch(_){}
+ $('tiles').innerHTML=g.map(([h,ks])=>(h?`<h3 class="khg">${h}</h3>`:'')+`<div class="tiles">`+ks.filter(k=>TM[k]).map(k=>{const[,i,l,c]=TM[k];return `<button class="tile" data-go="${k}" style="--tc:${c}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${l}</span>${small?'':`<small>${TD[k]||''}</small>`}</button>`}).join('')+'</div>').join('')+`<div class="khages"><span>أنشطة الأعمار الأخرى:</span>${[['3-6','٣–٦'],['7-10','٧–١٠'],['11+','١١+']].map(([k,l])=>`<button type="button" data-kha="${k}" aria-pressed="${k===ageSel}">${l}</button>`).join('')}</div>`};
+renderTiles();document.addEventListener('click',e=>{const b=e.target.closest('[data-kha]');if(!b)return;ageSel=b.dataset.kha;renderTiles()})}
 let view='visitor',kscreen=null,isAdmin=false;
 const allSecs=[...document.querySelectorAll('section[id],div.hero#top')];
 allSecs.forEach(el=>el.dataset.v='1');
@@ -2379,7 +2427,7 @@ function show(){document.body.className='v-'+view;
  try{$('viewsw').value=(persona&&persona!=='admin'&&view!=='admin')?persona:view}catch(e){}try{signUI()}catch(_){}try{const sg=$('stguest');if(sg){const g=!store.get('hk-parent',null)&&!window.__admin;sg.hidden=!g;sg.style.display=g?'flex':'none'}}catch(_){}}
 addEventListener('hashchange',()=>{if(view!=='kid'){show();scrollTo({top:0})}});
 function goFriends(){store.set('hk-age','11+');ageSel='11+';goKid('friends');try{window.fcUI&&window.fcUI()}catch(_){}}
-function goKid(screen){view='kid';kscreen=screen||null;if(screen==='games')gamesForAge();if(screen==='colour')setMode(modeFor(ageSel));if(screen==='kitchen')drawKitchen();show();scrollTo({top:0,behavior:'smooth'})}
+function goKid(screen){view='kid';kscreen=screen||null;if(screen)try{const k=K[KA];k.act=[...(k.act||[]),{k:screen,day:today()}].slice(-300);saveKids()}catch(_){}if(!screen)try{renderTiles()}catch(_){}if(screen==='games')gamesForAge();if(screen==='colour')setMode(modeFor(ageSel));if(screen==='kitchen')drawKitchen();show();scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
  if(g==='bed'){$('bedBtn').click();return}
  if(g==='friends'){goFriends();return}
