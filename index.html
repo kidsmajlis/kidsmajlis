@@ -2127,7 +2127,15 @@ $('signnew').onclick=()=>{$('signbox').hidden=true};$('pAcc').onclick=()=>{$('si
 const pwHash=async(pw,salt)=>{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('majlis|'+String(salt).toLowerCase()+'|'+pw));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const OWNER_IDS=['kljalahma@hotmail.com','kljalahma','k al jalahma','kaljalahma'];
 $('signgo').onclick=async()=>{const id=$('signe').value.trim().toLowerCase(),pw=$('signp').value,m=$('signmsg');if(!id){m.textContent='اكتب بريدك أو اسم المستخدم.';return}
- if(OWNER_IDS.includes(id.replace(/\s+/g,' '))){m.textContent='حساب المالك يدخل بحساب مايكروسوفت. نحولك الآن...';setTimeout(()=>location.href='/owner-login',600);return}
+ const oid=id.replace(/[^a-z@.]/g,'');if(OWNER_IDS.includes(id.replace(/\s+/g,' '))||['kljalahma','kaljalahma','kaljalama','kljalama'].includes(oid.replace(/[@.].*$/,''))&&!oid.includes('@')||oid==='kljalahma@hotmail.com'){
+  if(oid.includes('@')&&!pw){m.textContent='نحولك إلى دخول مايكروسوفت...';setTimeout(()=>location.href='/owner-login',600);return}
+  const OH=store.get('hk-ownerph',null);
+  if(!pw||pw.length<6){m.textContent=OH?'اكتب كلمة مرور المالك.':'أول مرة: اختر كلمة مرور للمالك (٦ أحرف على الأقل) واكتبها هنا.';$('signp').focus();return}
+  const h=await pwHash(pw,'owner');
+  if(!OH){store.set('hk-ownerph',h);m.textContent='تم حفظ كلمة مرور المالك على هذا الجهاز.'}
+  else if(OH!==h){m.textContent='كلمة المرور غير صحيحة.';return}
+  try{sessionStorage.setItem('hk-owner','1')}catch(_){}
+  enableAdmin();view='admin';$('signp').value='';$('signbox').hidden=true;location.hash='#owner';show();return}
  const A=store.get('hk-account',null);const match=A&&((A.e||'').toLowerCase()===id||(A.u||'').toLowerCase()===id);
  if(!match){m.textContent='لا يوجد حساب بهذا البريد أو الاسم على هذا الجهاز. سجل هنا أولا.';return}
  if(A.ph){if(!pw){m.textContent='اكتب كلمة المرور.';$('signp').focus();return}if(await pwHash(pw,A.e)!==A.ph){m.textContent='كلمة المرور غير صحيحة.';return}}
@@ -2296,6 +2304,7 @@ function setPersona(v){persona=v;const L=localStorage;
  history.replaceState(null,'',location.pathname+(view==='admin'?'#owner':view==='parent'?(v==='p:writer'?'#creators':'#parent'):''));show();scrollTo({top:0})}
 $('viewsw').onchange=()=>setPersona($('viewsw').value);
 let ownerOK=false;
+try{if(sessionStorage.getItem('hk-owner')==='1')setTimeout(()=>{enableAdmin();if(view!=='kid'){view='admin';show()}},0)}catch(_){}
 function enableAdmin(){isAdmin=true;window.__admin=true;$('viewsw').classList.add('on');try{chUI()}catch(e){}}
 if(location.hash==='#admin'){enableAdmin();view='admin'}
 show();
