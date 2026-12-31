@@ -219,7 +219,6 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
  header nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--night);flex-direction:column;padding:8px 12px 14px;box-shadow:0 10px 20px #0004}
  header.menu-open nav{display:flex}
  header nav a{padding:12px 14px;font-size:18px}
- body.v-kid .menuBtn{display:none}
  .kidbar{top:56px;padding:6px 0}.kidbar .wrap{gap:6px;flex-wrap:nowrap;overflow-x:auto}
  .kidbar b{display:none}
  #pal button{width:40px;height:40px}
@@ -237,8 +236,8 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 <body>
 <div id="signbox" class="vbox" hidden role="dialog" aria-modal="true" aria-label="الدخول والملف الشخصي"><div class="vin" style="text-align:right"><button type="button" class="vx" id="signx" aria-label="إغلاق">✕</button>
 <div id="signout_pane"><h3 style="margin-top:0">الدخول</h3>
-<div class="box" style="margin:8px 0"><b>العائلات والكتاب والشباب</b><label for="signe" style="display:block;margin-top:6px">بريدك الإلكتروني</label><input id="signe" type="email" style="width:100%;min-height:44px"><button type="button" class="btn" id="signgo" style="width:100%;margin-top:8px">دخول</button><p id="signmsg" class="note" role="status"></p><p class="note" style="margin:0">ليس لديك حساب؟ <a href="#parent" id="signnew">سجل هنا</a></p></div>
-<div class="box" style="margin:8px 0"><b>المالك والفريق</b><p class="note" style="margin:4px 0">الدخول بحساب مايكروسوفت.</p><a class="btn alt" href="/owner-login" style="display:block;text-align:center">دخول المالك والفريق</a></div></div>
+<div class="box" style="margin:8px 0"><b>العائلات والكتاب والشباب</b><label for="signe" style="display:block;margin-top:6px">البريد الإلكتروني أو اسم المستخدم</label><input id="signe" autocomplete="username" style="width:100%;min-height:44px"><label for="signp" style="display:block;margin-top:6px">كلمة المرور</label><input id="signp" type="password" autocomplete="current-password" style="width:100%;min-height:44px"><button type="button" class="btn" id="signgo" style="width:100%;margin-top:8px">دخول</button><p id="signmsg" class="note" role="status"></p><p class="note" style="margin:0">ليس لديك حساب؟ <a href="#parent" id="signnew">سجل هنا</a></p></div>
+<div class="box" style="margin:8px 0"><b>المالك والفريق</b><p class="note" style="margin:4px 0">الدخول بحساب مايكروسوفت وكلمة مروره. يمكنك أيضا كتابة بريد المالك في المربع أعلاه.</p><a class="btn alt" href="/owner-login" style="display:block;text-align:center">دخول المالك والفريق</a></div></div>
 <div id="signin_pane" hidden><div style="display:flex;gap:12px;align-items:center"><span class="av avbig" id="pAv">👤</span><div><h3 style="margin:0" id="pName"></h3><small id="pPlan" class="note"></small></div></div>
 <h4 style="margin:14px 0 4px">اختر صورة الملف</h4><div id="avwho"></div><div id="avcats"></div><div id="avgrid"></div>
 <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn alt" href="#parent" id="pAcc">حسابي</a><button type="button" class="btn alt" id="pOut">خروج</button></div></div>
@@ -371,6 +370,8 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <p class="note">الحساب لولي الأمر فقط، ويجب أن يكون عمره ١٨ سنة أو أكثر. الأطفال لا ينشئون حسابات بأنفسهم.</p>
 <label for="pan">اسمك</label><input id="pan" required autocomplete="name">
 <label for="pae">بريدك الإلكتروني</label><input id="pae" type="email" required autocomplete="email">
+<label for="pau">اسم المستخدم (اختياري، للدخول به بدل البريد)</label><input id="pau" autocomplete="username" maxlength="30">
+<label for="pap">كلمة المرور (٦ أحرف على الأقل)</label><input id="pap" type="password" required minlength="6" autocomplete="new-password">
 <label for="pay">سنة ميلادك</label><input id="pay" type="number" inputmode="numeric" required min="1920">
 <label>خطتك</label><div class="chips" id="paplanpick" role="radiogroup"><button type="button" data-p="found" aria-pressed="true">عائلة مؤسسة (أول ١٠٠ مجانا)</button><button type="button" data-p="free" aria-pressed="false">مجاني: الحكاية الأولى</button><button type="button" data-p="writer" aria-pressed="false">كاتب أو مبدع فقط (مجاني)</button><button type="button" data-p="teen" aria-pressed="false">عمري ١٣ سنة فأكثر (مجاني)</button><button type="button" data-p="year" aria-pressed="false">العائلة: ١٢ د.ب سنويا</button><button type="button" data-p="month" aria-pressed="false">العائلة: ١٫٥ د.ب شهريا</button></div>
 <div id="pawriter" hidden><h3 style="margin-top:14px">بياناتك كمبدع</h3><p class="note" style="margin:0">لا تظهر للأطفال ولا لأي أحد غيرنا. بعد التسجيل تنتقل مباشرة إلى «قدم قصتك» لترسل عملك.</p></div>
@@ -2119,9 +2120,17 @@ function avUI(){const P=store.get('hk-parent',null);$('signout_pane').hidden=!!P
 $('signBtn').onclick=()=>{if(window.__admin&&!store.get('hk-parent',null)){location.hash='#owner';return}avWho='p';avUI();$('signbox').hidden=false};
 $('signx').onclick=()=>{$('signbox').hidden=true};$('signbox').onclick=e=>{if(e.target.id==='signbox')$('signbox').hidden=true};
 $('signnew').onclick=()=>{$('signbox').hidden=true};$('pAcc').onclick=()=>{$('signbox').hidden=true};
-$('signgo').onclick=()=>{const e=$('signe').value.trim().toLowerCase();const m=$('signmsg');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.textContent='اكتب بريدا صحيحا.';return}
- const saved=store.get('hk-account',null);if(saved&&saved.e&&saved.e.toLowerCase()===e){store.set('hk-parent',saved);PAR=saved;if(view==='visitor')view='parent';kidsUI();show();avUI();signUI();m.textContent=''}
- else m.textContent='لا يوجد حساب بهذا البريد على هذا الجهاز. سجل هنا أولا.'};
+const pwHash=async(pw,salt)=>{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('majlis|'+String(salt).toLowerCase()+'|'+pw));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const OWNER_IDS=['kljalahma@hotmail.com','kljalahma','k al jalahma','kaljalahma'];
+$('signgo').onclick=async()=>{const id=$('signe').value.trim().toLowerCase(),pw=$('signp').value,m=$('signmsg');if(!id){m.textContent='اكتب بريدك أو اسم المستخدم.';return}
+ if(OWNER_IDS.includes(id.replace(/\s+/g,' '))){m.textContent='حساب المالك يدخل بحساب مايكروسوفت. نحولك الآن...';setTimeout(()=>location.href='/owner-login',600);return}
+ const A=store.get('hk-account',null);const match=A&&((A.e||'').toLowerCase()===id||(A.u||'').toLowerCase()===id);
+ if(!match){m.textContent='لا يوجد حساب بهذا البريد أو الاسم على هذا الجهاز. سجل هنا أولا.';return}
+ if(A.ph){if(!pw){m.textContent='اكتب كلمة المرور.';$('signp').focus();return}if(await pwHash(pw,A.e)!==A.ph){m.textContent='كلمة المرور غير صحيحة.';return}}
+ store.set('hk-parent',A);PAR=A;if(view==='visitor')view='parent';$('signp').value='';kidsUI();show();avUI();signUI();m.textContent=''};
+$('paf').addEventListener('submit',async()=>{const e=$('pae').value.trim(),pw=$('pap').value,u=$('pau').value.trim();setTimeout(async()=>{const A=store.get('hk-account',null);if(!A||A.e!==e)return;A.u=u||A.u||'';if(pw)A.ph=await pwHash(pw,e);store.set('hk-account',A);const P=store.get('hk-parent',null);if(P&&P.e===e){P.u=A.u;P.ph=A.ph;store.set('hk-parent',P)}},50)});
+document.querySelector('header nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||view!=='kid')return;kscreen=null;view=PAR?'parent':'visitor';if(a.getAttribute('href')===location.hash){e.preventDefault();show();scrollTo({top:0})}});
+
 $('pOut').onclick=()=>{const P=store.get('hk-parent',null);if(P)store.set('hk-account',P);try{$('paout').click()}catch(_){localStorage.removeItem('hk-parent')}PAR=null;view=view==='admin'?'admin':'visitor';show();$('signbox').hidden=true;signUI()};
 $('avwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;avWho=b.dataset.w;avUI()};
 $('avcats').onclick=e=>{const b=e.target.closest('button');if(!b)return;avCat=b.dataset.c;avUI()};
@@ -2247,7 +2256,7 @@ function show(){document.body.className='v-'+view;
  allSecs.forEach(el=>el.classList.toggle('show',list.includes(el.id)));
  document.body.classList.toggle('v-admin',view==='admin'&&list.length>1);
  const nav=document.querySelector('header nav');const cur=list.length===1?list[0]:'';
- nav.innerHTML=(NAV[view]||[]).map(([hh,l])=>`<a href="${hh}"${hh==='#'+cur?' aria-current="page"':''}>${l}</a>`).join('');
+ nav.innerHTML=(NAV[view==='kid'?(window.__admin?'visitor':(PAR?'parent':'visitor')):view]||[]).map(([hh,l])=>`<a href="${hh}"${hh==='#'+cur?' aria-current="page"':''}>${l}</a>`).join('');
  if(view==='kid'){$('kbmenu').hidden=!kscreen;const n=st.kid||'يا بطل';$('kbname').textContent='👋 '+n;$('khhi').textContent='أهلا '+n+'!';$('kbback').style.display=PAR?'none':'';$('kbback').textContent='✍️ سجل هنا'}
  $('tryBtn').style.display=PAR?'none':'';try{shelf()}catch(_){}
  if(view==='admin'){try{compUI();oreqUI()}catch(_){}}
