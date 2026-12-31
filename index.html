@@ -111,11 +111,12 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 .chnext{margin-top:14px;background:#eef3ff;border-radius:14px;padding:10px 14px;font-size:15px}
 </style>
 <style>
-.ord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
+.ord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1200px}@media(max-width:700px){.ord{grid-template-columns:1fr}}
 .ord button{position:relative;border:4px solid #fff;border-radius:18px;padding:0;overflow:hidden;box-shadow:0 5px 0 #0002;background:#fff}
-.ord button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ord button img{display:block;width:100%;height:auto;image-rendering:auto}
 .ord button i{position:absolute;top:8px;inset-inline-start:8px;width:44px;height:44px;border-radius:50%;background:var(--gold2);font-style:normal;font-weight:800;font-size:24px;display:grid;place-items:center}
 .ord button.ok{border-color:#4cc38a}
+#sho button{font-size:72px;width:120px;height:120px;border-radius:24px;border:4px solid #fff;background:#fff;box-shadow:0 5px 0 #0002;cursor:pointer}#sho button.bad{border-color:#e8483b}#sho button.ok{border-color:#4cc38a}
 </style>
 <style>.preg{grid-column:1/-1;margin:14px 0 0;color:var(--grape)}</style>
 <style>
@@ -194,13 +195,18 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 .arow{display:flex;gap:10px;align-items:center;margin:8px 0}.arow input[type=color]{width:56px;height:44px;border:0;background:none}.arow input[type=range]{flex:1}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.gallery figure{margin:0;background:#faf7ff;border-radius:12px;padding:6px;text-align:center}
 .gallery img{width:100%;border-radius:8px}.gallery figcaption{font-size:12px;opacity:.7}.gallery .btn{min-height:36px;padding:4px 8px;font-size:13px;width:100%}
-.comp{margin-top:12px;background:#fff8e1}</style>
+.comp{margin-top:12px;background:#fff8e1}
+.drafts{margin-top:8px}.dlist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dlist figure{margin:0;text-align:center;font-size:11px}.dlist img{width:100%;border-radius:6px;border:1px solid #ddd}.dlist button{width:100%;min-height:32px;font-size:12px;padding:2px;border-radius:8px;border:1px solid #8a4fbf;background:#fff;cursor:pointer;font-family:inherit}</style>
 <style>#creators .kidcomp{background:#fff8e1!important;border-color:#f0d48a!important}#creators textarea{width:100%}</style>
 <style>.kcrec{background:#fff;border:1px dashed #d9b85c;border-radius:12px;padding:10px 12px;margin:8px 0}.kcrec select{width:100%;min-height:44px}</style>
 <style>.apstate.no{color:#b3262e}.apnote{flex-basis:100%;min-height:60px;border:1px solid #cfd6e4;border-radius:10px;padding:6px}</style>
 <style>.pingate{display:flex;justify-content:center;padding:60px 16px}.pingate[hidden]{display:none}.pingate .box{text-align:center;max-width:360px}</style>
 <style>#vote{background:#fff8e1}.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:12px}
 .vcard{margin:0;background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 0 #0001;display:flex;flex-direction:column;gap:6px}.vcard img{width:100%;border-radius:12px}
+.vgh{margin:18px 0 4px;font-size:20px}
+.bk.locked .cv{position:relative;filter:grayscale(.55) brightness(.85)}.bk.locked .cv::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px;filter:none;text-shadow:0 2px 8px #0006}.bk.freebk{outline:4px solid var(--gold,#f2c46b);outline-offset:2px}
+.vcard .vtext{cursor:zoom-in}.vcard img{cursor:zoom-in}.vtag{display:inline-block;background:#eee;border-radius:8px;padding:0 6px;font-size:11px;margin-inline-start:4px}
+.vbox{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}.vbox[hidden]{display:none}.vin{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:94vh;overflow:auto;padding:14px;position:relative;text-align:center}.vin img{max-width:100%;max-height:60vh;border-radius:14px}.vx{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:#f2f2f2;font-size:20px;cursor:pointer}.vbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .vtext{white-space:pre-wrap;max-height:180px;overflow:auto;font-size:15px;background:#fffdf5;border-radius:10px;padding:8px}.vcard figcaption small{display:block;opacity:.7}</style>
 <style>
 </style>
@@ -229,18 +235,37 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 </style>
 </head>
 <body>
+<div id="signbox" class="vbox" hidden role="dialog" aria-modal="true" aria-label="الدخول والملف الشخصي"><div class="vin" style="text-align:right"><button type="button" class="vx" id="signx" aria-label="إغلاق">✕</button>
+<div id="signout_pane"><h3 style="margin-top:0">الدخول</h3>
+<div class="box" style="margin:8px 0"><b>العائلات والكتاب والشباب</b><label for="signe" style="display:block;margin-top:6px">بريدك الإلكتروني</label><input id="signe" type="email" style="width:100%;min-height:44px"><button type="button" class="btn" id="signgo" style="width:100%;margin-top:8px">دخول</button><p id="signmsg" class="note" role="status"></p><p class="note" style="margin:0">ليس لديك حساب؟ <a href="#parent" id="signnew">سجل هنا</a></p></div>
+<div class="box" style="margin:8px 0"><b>المالك والفريق</b><p class="note" style="margin:4px 0">الدخول بحساب مايكروسوفت.</p><a class="btn alt" href="/owner-login" style="display:block;text-align:center">دخول المالك والفريق</a></div></div>
+<div id="signin_pane" hidden><div style="display:flex;gap:12px;align-items:center"><span class="av avbig" id="pAv">👤</span><div><h3 style="margin:0" id="pName"></h3><small id="pPlan" class="note"></small></div></div>
+<h4 style="margin:14px 0 4px">اختر صورة الملف</h4><div id="avwho"></div><div id="avcats"></div><div id="avgrid"></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn alt" href="#parent" id="pAcc">حسابي</a><button type="button" class="btn alt" id="pOut">خروج</button></div></div>
+</div></div>
+<div id="chainbox" class="vbox" hidden role="dialog" aria-modal="true" aria-label="حكاية متسلسلة"><div class="vin" style="text-align:right"><button type="button" class="vx" id="chainx" aria-label="إغلاق">✕</button><h3 style="margin:0 0 6px">📖 حكاية متسلسلة من <span id="chaink"></span></h3><p class="note" style="margin:0 0 8px">اقرأ الحكاية حتى آخر سطر، ثم أضف السطر التالي. كل صديق يكتب سطرا واحدا، ولا نطلب إلا اسمك الأول.</p><div id="chainstory" style="background:#fffdf5;border-radius:12px;padding:10px 12px;line-height:2;font-size:18px"></div><input id="chainn" placeholder="اسمك الأول" maxlength="20" style="width:100%;min-height:44px;margin-top:10px"><textarea id="chaint" placeholder="أكمل الحكاية بسطر أو سطرين" maxlength="300" rows="3" style="width:100%;margin-top:6px"></textarea><button type="button" class="btn" id="chainsend" style="width:100%;margin-top:6px">أضف سطري</button><button type="button" class="btn" id="chainnext" hidden style="width:100%;margin-top:6px"></button><p id="chainmsg" class="note" role="status"></p><p class="note" style="margin:4px 0">عند الإضافة يصبح سطرك جزءا من حكاية صاحب التحدي.</p></div></div>
+
 
 <style>
 header{background:var(--night);color:#fff;position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.signBtn{order:99;margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:#fff2;border:2px solid #fff6;color:#fff;border-radius:999px;padding:4px 14px 4px 6px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.av{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;font-size:22px;line-height:1;flex:none}
+.avbig{width:64px;height:64px;font-size:40px}
+#avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;max-height:40vh;overflow:auto;padding:4px}
+#avgrid button{width:52px;height:52px;border-radius:50%;border:3px solid transparent;font-size:30px;cursor:pointer}
+#avgrid button[aria-pressed=true]{border-color:#1f55b3}
+#avcats,#avwho{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#avcats button,#avwho button{border-radius:999px;border:2px solid #d8deea;background:#fff;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer;min-height:38px}#avcats button[aria-pressed=true],#avwho button[aria-pressed=true]{background:#1f55b3;color:#fff;border-color:#1f55b3}
+@media(max-width:720px){.signBtn #signTx{display:none}.signBtn{padding:4px}}
 .logo{font-size:30px;font-weight:800;color:var(--gold2);text-decoration:none}
 nav{display:flex;gap:4px;overflow-x:auto;flex:1}
 nav a{flex:none;color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;font-weight:600}
 nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 </style>
 <header><div class="wrap">
-<a class="logo" href="#top">مجلس الصغار</a><select id="viewsw" aria-label="عرض الموقع كـ"><option value="visitor">عرض: زائر</option><option value="parent">عرض: ولي أمر</option><option value="kid">عرض: طفل</option><option value="admin">عرض: المالك (كل شيء)</option></select>
+<a class="logo" href="#top">مجلس الصغار</a><select id="viewsw" aria-label="عرض الموقع كـ"><option value="admin">أنا: المالك (كل شيء)</option><option value="p:month">كأني: مشترك يدفع شهريا</option><option value="p:free">كأني: مسجل مجانا</option><option value="p:writer">كأني: كاتب أو مبدع</option><option value="p:teen">كأني: شاب ١٣+ (مجاني)</option><option value="visitor">كأني: زائر غير مسجل</option><option value="kid">كأني: طفل</option></select>
 <button type="button" id="menuBtn" class="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+<button type="button" id="signBtn" class="signBtn"><span class="av" id="signAv">👤</span><span id="signTx">دخول</span></button>
 <nav>
 <a href="#parent">حسابي</a><a href="#story">الحكاية</a><a href="#colour">لون</a><a href="#challenge">تحدي السنع</a><a href="#kitchen">المطبخ</a><a href="#penpal">رسالة لصديق</a><a href="#parent">الاشتراك</a><a href="#schools">للمدارس</a>
 </nav>
@@ -332,9 +357,9 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <p id="ffmsg" role="status" style="color:#fff"></p>
 </div>
 <div class="plans">
-<div class="plan"><h3>مجانا دائما</h3><div class="pr">٠ د.ب</div><ul><li>الحكاية الأولى كاملة: فيديو وصوت وكتاب</li><li>تلوين واختبار الحكاية الأولى</li><li>لؤلؤتي: أعمال طيبة كل يوم</li></ul><a class="btn alt" href="#paf" data-pick="free">اختر هذه الخطة</a></div>
+<div class="plan"><h3>مجانا دائما</h3><div class="pr">مجانا</div><ul><li>الحكاية الأولى كاملة: فيديو وصوت وكتاب</li><li>تلوين واختبار الحكاية الأولى</li><li>لؤلؤتي: أعمال طيبة كل يوم</li></ul><a class="btn alt" href="#paf" data-pick="free">اختر هذه الخطة</a></div>
 <div class="plan top"><h3>العائلة</h3><div class="pr">١٫٥ د.ب <span style="font-size:18px">/ شهريا</span></div><p style="margin:0;font-weight:700">أو ١٢ د.ب للسنة كاملة إذا دفعتم مرة واحدة <span class="save">وفروا الثلث</span></p><ul><li>كل الحكايات كاملة مع كل الأنشطة</li><li>حكاية جديدة كل شهر</li><li>حتى ٤ أطفال، ولكل طفل لؤلؤته وشهادته</li><li>كل طفل إضافي بعد الرابع: نصف دينار شهريا، أو ٤ د.ب للسنة</li><li>يمكنكم الإلغاء في أي وقت</li></ul><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#paf" data-pick="year">١٢ د.ب سنويا</a><a class="btn alt" href="#paf" data-pick="month">١٫٥ د.ب شهريا</a></div></div>
-<div class="plan"><h3>للكتاب والمبدعين</h3><div class="pr">٠ د.ب</div><ul><li>سجل بلا دفع</li><li>أرسل حكاياتك وقصائدك ورسوماتك</li><li>نصيب من أرباح أعمالك إذا نشرناها</li><li>لا يشمل فتح الحكايات المقفلة</li></ul><a class="btn alt" href="#paf" data-pick="writer">اختر هذه الخطة</a></div>
+<div class="plan"><h3>للكتاب والمبدعين</h3><div class="pr">مجانا</div><ul><li>سجل بلا دفع</li><li>أرسل حكاياتك وقصائدك ورسوماتك</li><li>نصيب من أرباح أعمالك إذا نشرناها</li><li>لا يشمل فتح الحكايات المقفلة</li></ul><a class="btn alt" href="#paf" data-pick="writer">اختر هذه الخطة</a></div>
 </div>
 <p class="note" style="margin-top:14px">الأسعار مقترحة للتجربة، والدفع لم يربط بعد. للمدارس والمعاهد: <a href="#schools">عروض للمدارس</a>.</p>
 <p id="subnote" class="note" role="status"></p>
@@ -347,8 +372,9 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <label for="pan">اسمك</label><input id="pan" required autocomplete="name">
 <label for="pae">بريدك الإلكتروني</label><input id="pae" type="email" required autocomplete="email">
 <label for="pay">سنة ميلادك</label><input id="pay" type="number" inputmode="numeric" required min="1920">
-<label>خطتك</label><div class="chips" id="paplanpick" role="radiogroup"><button type="button" data-p="found" aria-pressed="true">عائلة مؤسسة (أول ١٠٠ مجانا)</button><button type="button" data-p="free" aria-pressed="false">مجاني: الحكاية الأولى</button><button type="button" data-p="writer" aria-pressed="false">كاتب أو مبدع فقط (مجاني)</button><button type="button" data-p="year" aria-pressed="false">العائلة: ١٢ د.ب سنويا</button><button type="button" data-p="month" aria-pressed="false">العائلة: ١٫٥ د.ب شهريا</button></div>
-<label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px"><input type="checkbox" id="paok" required style="width:28px;height:28px;flex:none">أؤكد أنني ولي أمر الطفل، وأوافق على شروط الاستخدام وسياسة الخصوصية.</label>
+<label>خطتك</label><div class="chips" id="paplanpick" role="radiogroup"><button type="button" data-p="found" aria-pressed="true">عائلة مؤسسة (أول ١٠٠ مجانا)</button><button type="button" data-p="free" aria-pressed="false">مجاني: الحكاية الأولى</button><button type="button" data-p="writer" aria-pressed="false">كاتب أو مبدع فقط (مجاني)</button><button type="button" data-p="teen" aria-pressed="false">عمري ١٣ سنة فأكثر (مجاني)</button><button type="button" data-p="year" aria-pressed="false">العائلة: ١٢ د.ب سنويا</button><button type="button" data-p="month" aria-pressed="false">العائلة: ١٫٥ د.ب شهريا</button></div>
+<div id="pawriter" hidden><h3 style="margin-top:14px">بياناتك كمبدع</h3><p class="note" style="margin:0">لا تظهر للأطفال ولا لأي أحد غيرنا. بعد التسجيل تنتقل مباشرة إلى «قدم قصتك» لترسل عملك.</p></div>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px"><input type="checkbox" id="paok" required style="width:28px;height:28px;flex:none"><span id="paoktx">أؤكد أنني ولي أمر الطفل، وأوافق على شروط الاستخدام وسياسة الخصوصية.</span></label>
 <button class="btn">أنشئ الحساب</button>
 <p id="pamsg" role="status"></p>
 <p class="note">في الموقع الكامل، يكون الدخول بكلمة مرور آمنة عبر خدمة دخول موثوقة، ولا تحفظ كلمات المرور في الموقع نفسه.</p>
@@ -362,8 +388,10 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <label for="kpn">الاسم الأول للطفل (مطلوب)</label><input id="kpn" autocomplete="off" required>
 <label for="kpd">تاريخ الميلاد (اختياري، لنعرض ما يناسب عمره)</label><input id="kpd" type="date">
 <p id="kph" role="status" style="font-weight:800;color:var(--grape);margin:10px 0 0"></p>
+<button type="button" class="btn alt" id="kdel" style="margin-top:10px;min-height:40px;padding:4px 14px;font-size:15px">🗑 احذف هذا الطفل</button>
 </div>
 <p class="note">كل طفل له ملفه ولؤلؤته. يكفي الاسم الأول، ولا نطلب صورته أو اسم عائلته.</p>
+<div class="box" id="papbox" style="margin-bottom:12px"><h3>موافقات ولي الأمر <span id="papcount" class="vtag" style="background:#ffd23f;font-size:14px"></span></h3><p class="note" style="margin:0 0 6px">كل ما يحتاج موافقتكم في مكان واحد. يمكنكم تغييره في أي وقت.</p><div id="papl"></div></div>
 <div class="box" id="pinbox"><h3>رمز ولي الأمر</h3><p class="note">رمز من ٤ أرقام يحمي صفحة الأهل، حتى لا يدخلها الأطفال من جهازهم. يطلب كلما خرج الطفل من صفحته إلى صفحة الأهل.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="pinset" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" style="width:120px;min-height:44px;text-align:center;letter-spacing:6px"><button type="button" class="btn" id="pinsave">احفظ الرمز</button></div><p id="pinmsg" class="note" role="status"></p></div>
 <div class="box emailpref" id="emailpref"><h3>رسائل البريد</h3><p class="note">لا نرسل أي رسائل للعائلات المجانية. للعائلات المشتركة نرسل فقط ما يخص الاشتراك والحكايات الجديدة، وكل رسالة فيها رابط «أوقفوا الرسائل».</p>
@@ -420,6 +448,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 
 <section id="story"><div class="wrap">
 <h2>شنطة الحبايب</h2>
+<div id="stguest" class="box" hidden style="background:#fff8e1;border:2px dashed var(--gold,#f2c46b);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><span style="flex:1;min-width:220px">🎁 هذه الحكاية الأولى مجانا لك. <b>الحكايات القادمة 🔒</b> تراها في المكتبة، وتفتحها عندما تسجل.</span><button type="button" class="btn" id="stgo">سجل هنا لتشاهد الباقي</button></div>
 <p>حكاية حب من الخليج إلى المحيط. في ليلة ممطرة تنطفئ الكهرباء في بيت ماما نجمة وبابا إبراهيم، فتجد دانة شنطة قديمة مليئة بالذكريات. <span class="note">(الصفحات ١ إلى ١٠)</span></p>
 <div class="tabs" role="tablist">
 <button role="tab" aria-selected="true" data-p="watch">▶ شاهد</button>
@@ -488,6 +517,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 </style>
 <section id="colour"><div class="wrap">
 <h2>لون مع دانة</h2>
+<div id="fcfriend" class="box" hidden style="background:#fff8e1;border:3px solid var(--gold,#f2c46b)"><b style="font-size:20px">🎨 تحدي من <span id="fcfk"></span></b><p id="fcft" style="font-size:20px;font-weight:800;margin:6px 0"></p><input id="fcfn" placeholder="اسمك الأول" maxlength="20" style="width:100%;min-height:44px"><p class="note" style="margin:0 0 6px">اكتب اسمك الأول، ثم ارسم في المرسم واضغط «أرسل رسمتي». لا نطلب بريدك ولا هاتفك ولا صورتك. عند الإرسال تصل رسمتك إلى صاحب التحدي وتصبح له.</p><button type="button" class="btn" id="fcfsend" style="width:100%;margin-top:6px">أرسل رسمتي</button><p id="fcfmsg" class="note" role="status"></p><p class="note" style="margin:4px 0">أعجبك المرسم؟ <a href="#parent">سجل هنا</a> لتفتح الحكايات والألعاب.</p></div>
 <p>اختر صورة ولونا. الصغار يضغطون فيتلون الجزء كله، والأكبر يلونون بالفرشاة: من ٧ إلى ١٠ تساعدهم الفرشاة على البقاء داخل الخطوط، ومن ١١ فأكثر يلونون بحرية ويستخدمون الممحاة.</p>
 <div class="cgrid">
 <div class="canvas" id="cv"></div>
@@ -508,11 +538,11 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <div class="arow"><label for="acol">أي لون تريده</label><input type="color" id="acol" value="#1f55b3"></div>
 <div class="pick" id="atype"><button data-t="pen" aria-pressed="true">قلم</button><button data-t="soft" aria-pressed="false">فرشاة ناعمة</button><button data-t="marker" aria-pressed="false">ألوان مائية</button><button data-t="spray" aria-pressed="false">بخاخ</button><button data-t="crayon" aria-pressed="false">طباشير</button><button data-t="neon" aria-pressed="false">نيون مضيء</button><button data-t="callig" aria-pressed="false">قلم خط عربي</button><button data-t="stars" aria-pressed="false">نجوم</button><button data-t="hearts" aria-pressed="false">قلوب</button><button data-t="rainbow" aria-pressed="false">قوس قزح</button><button data-t="glitter" aria-pressed="false">لمعان</button><button data-t="dots" aria-pressed="false">نقاط</button><button data-t="ribbon" aria-pressed="false">شريط</button><button data-t="fur" aria-pressed="false">فرو وعشب</button><button data-t="blur" aria-pressed="false">تنعيم</button></div>
 <h4 class="ah">الأدوات</h4>
-<div class="pick atl" id="atool"><button data-a="brush" aria-pressed="true">🖌️ رسم</button><button data-a="fill" aria-pressed="false">🪣 تعبئة</button><button data-a="pick" aria-pressed="false">💧 لاقط اللون</button><button data-a="line" aria-pressed="false">📏 خط مستقيم</button><button data-a="rect" aria-pressed="false">⬛ مستطيل</button><button data-a="ellipse" aria-pressed="false">⚪ دائرة</button><button data-a="tri" aria-pressed="false">🔺 مثلث</button><button data-a="star" aria-pressed="false">⭐ نجمة</button><button data-a="text" aria-pressed="false">✍️ كتابة</button><button data-a="stamp" aria-pressed="false">🌴 ملصقات</button><button data-a="hand" aria-pressed="false">✋ تحريك</button><button data-a="erase" aria-pressed="false">🧽 ممحاة</button></div>
+<div class="pick atl" id="atool"><button data-a="brush" aria-pressed="true">🖌️ رسم</button><button data-a="fill" aria-pressed="false">🪣 تعبئة</button><button data-a="pick" aria-pressed="false" style="display:inline-flex;gap:6px;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5"/><path d="M17.5 2.5a2.1 2.1 0 0 1 3 3l-3 3-3-3z" fill="currentColor"/><path d="M15 7l-9.5 9.5L4 21l4.5-1.5L18 10"/></svg>لاقط اللون</button><button data-a="line" aria-pressed="false">📏 خط مستقيم</button><button data-a="rect" aria-pressed="false">⬛ مستطيل</button><button data-a="ellipse" aria-pressed="false">⚪ دائرة</button><button data-a="tri" aria-pressed="false">🔺 مثلث</button><button data-a="star" aria-pressed="false">⭐ نجمة</button><button data-a="text" aria-pressed="false">✍️ كتابة</button><button data-a="stamp" aria-pressed="false">🌴 ملصقات</button><button data-a="hand" aria-pressed="false">✋ تحريك</button><button data-a="erase" aria-pressed="false">🧽 ممحاة</button></div>
 <label class="arow" style="font-weight:700"><input type="checkbox" id="afillshape" style="width:22px;height:22px">أشكال مملوءة</label>
 <div id="atextbox" class="arow" hidden><input id="atext" placeholder="اكتب كلمة ثم اضغط على الورقة" style="flex:1;min-height:44px"></div>
 <div id="astamps" class="pick" hidden></div>
-<div class="arow"><label for="asize">حجم الفرشاة</label><input type="range" id="asize" min="1" max="80" value="14"><b id="asizev">١٤</b></div>
+<div class="arow"><label for="asize">حجم الفرشاة</label><input type="range" id="asize" min="0.5" max="80" step="0.5" value="14"><b id="asizev">١٤</b></div>
 <h4 class="ah">الرسم المتماثل</h4>
 <div class="pick atl" id="asym"><button data-y="0" aria-pressed="true">بدون</button><button data-y="m" aria-pressed="false">مرآة ↔</button><button data-y="4" aria-pressed="false">أربع جهات</button><button data-y="8" aria-pressed="false">زخرفة ٨</button></div>
 <input type="checkbox" id="amirror" hidden>
@@ -522,11 +552,23 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <div class="arow"><label for="aop">شفافية اللون</label><input type="range" id="aop" min="10" max="100" value="100"></div>
 <div class="arow"><label for="atitle">اسم عملك</label><input id="atitle" placeholder="مثال: ليلة في المجلس" style="flex:1;min-height:44px"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn alt" id="aundo" type="button">↶ تراجع</button><button class="btn alt" id="aredo" type="button">↷ إعادة</button><button class="btn alt" id="ablank" type="button">ورقة بيضاء</button><button class="btn" id="asave" type="button">احفظ في معرضي</button></div>
+<div class="drafts"><button class="btn alt" id="adraft" type="button">💾 احفظ مسودة</button><p class="note" style="margin:4px 0">تحفظ آخر ٣ مسودات، فتكمل رسمتك متى شئت.</p><div id="adrafts" class="dlist"></div></div>
 <p id="amsg" class="note" role="status"></p>
 </div>
 <div id="aside2" class="aside2"><h3 style="margin-top:14px">معرضي</h3>
 <div class="gallery" id="agal"></div>
-<div class="box comp"><b>مسابقة مجلس الصغار السنوية: جائزة أفضل رسمة في السنة</b><p class="note" style="margin:4px 0">اختر من معرضك أجمل عمل وشارك به. يوافق ولي الأمر أولا، ثم تراه لجنة التحكيم، وتعلن النتائج في نهاية السنة. للفائزين جوائز نقدية تحول إلى حساب ولي الأمر، وقد ننشر العمل الفائز في مجلس الصغار مع نصيب من أرباحه للفنان يصل إلى ولي أمره. يحتفظ الفنان بحقه في عمله.</p></div>
+<label class="btn alt" style="display:block;text-align:center;margin-top:8px;cursor:pointer">⬆ ارفع عملا من مجلس الصغار<input type="file" id="aup" accept="image/png" hidden></label>
+<p class="note" style="margin:4px 0;font-size:13px">احفظ ما تشاء من الرسومات، ثم اختر منها ما تشارك به في المسابقة. بعد سنة من الحفظ نرسل الأعمال إلى بريد ولي الأمر ونحذفها من مجلس الصغار، ويمكنك رفعها مرة أخرى في أي وقت. نقبل الرفع فقط للأعمال التي رسمت هنا.</p>
+<div class="box" id="fcbox" style="margin-top:12px;background:#eef7ff"><b>🎨 تحديات الأصدقاء (١١+)</b><span class="note" style="font-size:12px"> من ١٣ سنة يمكنك التسجيل بنفسك مجانا.</span><p class="note" style="margin:4px 0">اختر نوع التحدي وأرسل الرابط لأصدقائك. يشاركون بلا تسجيل وبأسمائهم الأولى فقط.</p>
+<label id="fcpermw" style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px" hidden><input type="checkbox" id="fcperm" style="width:24px;height:24px;flex:none">لولي الأمر (مرة واحدة): أسمح لطفلي بإرسال تحديات الرسم لأصدقائه.</label>
+<div class="pick" id="fctype" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button type="button" data-t="draw" aria-pressed="true">🎨 تحدي رسم</button><button type="button" data-t="chain" aria-pressed="false">📖 حكاية متسلسلة</button></div>
+<label id="fcnw" class="arow" hidden style="font-weight:700;font-size:14px">كم صديقا يشارك؟ (كل صديق يكتب سطرا واحدا)<input id="fcn" type="number" min="2" max="20" value="5" style="width:70px;min-height:40px"></label>
+<label id="fcrw" class="arow" hidden style="font-weight:700;font-size:14px">كم جولة؟<select id="fcr" style="min-height:40px"><option value="1">جولة واحدة</option><option value="2">جولتان</option><option value="3">ثلاث جولات</option></select></label>
+<textarea id="fctask" placeholder="مثال: من يرسم أجمل سفينة؟" maxlength="300" rows="2" style="width:100%;min-height:44px;margin:6px 0"></textarea>
+<button type="button" class="btn" id="fcnew" style="width:100%">أنشئ رابط التحدي</button>
+<div id="fclinkbox" hidden style="margin-top:6px"><input id="fclink" readonly style="width:100%;min-height:40px;direction:ltr;font-size:13px"><div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn alt" id="fccopy" style="flex:1">🔗 انسخ الرابط</button><button type="button" class="btn alt" id="fcshare" style="flex:1">📤 شارك</button></div></div>
+<p id="fcmsg" class="note" role="status"></p><div id="fcmine"></div><div id="fcents" class="gallery"></div></div>
+<div class="box comp"><b>مسابقة مجلس الصغار السنوية: جائزة أفضل رسمة في السنة</b><p class="note" style="margin:4px 0">أول جائزة سنوية في نهاية ٢٠٢٧: أفضل رسمة وأفضل حكاية وأفضل قصيدة. اختر من معرضك أجمل عمل وشارك به. يوافق ولي الأمر أولا، ثم تراه لجنة التحكيم، وتعلن النتائج في نهاية السنة. للفائزين جوائز نقدية تحول إلى حساب ولي الأمر، وقد ننشر العمل الفائز في مجلس الصغار مع نصيب من أرباحه للفنان يصل إلى ولي أمره. يحتفظ الفنان بحقه في عمله.</p></div>
 </div>
 </div>
 
@@ -573,10 +615,12 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 
 <section id="games"><div class="wrap">
 <h2>العب</h2>
-<div class="gtabs" id="gtabs"><button class="btn" data-g="mem">لعبة الذاكرة</button><button class="btn alt" data-g="match">وين مكانها؟</button><button class="btn alt" data-g="order">رتب الحكاية</button></div>
+<div class="gtabs" id="gtabs"><button class="btn" data-g="mem">لعبة الذاكرة</button><button class="btn alt" data-g="match">وين مكانها؟</button><button class="btn alt" data-g="order">رتب الحكاية</button><button class="btn alt" data-g="dive">غواص اللؤلؤ</button><button class="btn alt" data-g="shadow">وين ظلي؟</button></div>
 <div id="gmem"><p>اقلب بطاقتين في كل مرة، وابحث عن الأزواج المتشابهة من شنطة الحبايب.</p><div class="mem" id="mem"></div></div>
 <div id="gorder" hidden><p>هذه صور من الحكاية، لكنها اختلطت! اضغط عليها بالترتيب: ماذا حدث أولا؟</p><div class="ord" id="ord"></div></div>
 <div id="gmatch" hidden><p>اضغط على شيء من الشنطة، ثم اضغط على البلد الذي جاء منه.</p><div class="mt"><div id="mtL"></div><div id="mtR"></div></div></div>
+<div id="gdive" hidden><p>اضغط مطولا لتغوص، واترك لتصعد وتتنفس. اجمع اللؤلؤ من المحار قبل أن ينفد نفسك، وابتعد عن قناديل البحر!</p><canvas id="dive" width="800" height="500" style="width:100%;max-width:900px;border-radius:18px;touch-action:none;display:block;background:#0b4f7a"></canvas><div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="divego">ابدأ الغوص</button></div></div>
+<div id="gshadow" hidden><p>هذا ظل شيء من شنطة الحبايب. أي صورة يملك هذا الظل؟</p><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div id="shq" style="font-size:120px;line-height:1;filter:brightness(0);opacity:.85;user-select:none"></div><div id="sho" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"></div><p id="shs" class="note"></p></div></div>
 <p class="gmsg" id="gmsg" role="status"></p>
 </div></section>
 
@@ -678,9 +722,11 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 </style>
 <section id="vote"><div class="wrap">
 <h2>معرض المسابقة</h2>
-<p>شاهد أعمال الأطفال من كل مكان، وصوت لأجمل حكاية وأجمل رسمة وأجمل قصيدة. التصويت مفتوح للجميع: لكل بريد إلكتروني صوت واحد في كل فئة في كل جولة. الفائز يحدده تصويتكم (٨٠٪) ولجنة مجلس الصغار (٢٠٪).</p>
+<p>شاهد أعمال الأطفال من كل مكان، وصوت لأجمل حكاية وأجمل رسمة وأجمل قصيدة. التصويت مفتوح للجميع: لكل بريد إلكتروني صوت واحد في كل فئة في كل جولة. الفائز يحدده تصويتكم (٥٠٪) ولجنة مجلس الصغار (٥٠٪). أول جائزة سنوية تعلن في نهاية ٢٠٢٧.</p>
 <div class="pick" id="vcat"><button data-c="رسمة" aria-pressed="true">الرسومات</button><button data-c="حكاية" aria-pressed="false">الحكايات</button><button data-c="قصيدة" aria-pressed="false">القصائد</button></div>
-<div class="vgrid" id="vgrid"></div>
+<div class="pick" id="vage" style="margin-top:8px"><button data-a="" aria-pressed="true">كل الأعمار</button><button data-a="3-6" aria-pressed="false">٣–٦ سنوات</button><button data-a="7-10" aria-pressed="false">٧–١٠ سنوات</button><button data-a="11+" aria-pressed="false">١١ سنة فأكثر</button></div>
+<div id="vgroups"></div><div class="vgrid" id="vgrid" hidden></div>
+<div id="vbox" class="vbox" hidden role="dialog" aria-modal="true" aria-label="العمل المختار"><div class="vin"><button type="button" class="vx" id="vx" aria-label="إغلاق">✕</button><img id="vbimg" alt=""><div id="vbtext" class="vtext" hidden></div><h3 id="vbt"></h3><p id="vbk" class="note"></p><div class="vbtn"><button type="button" class="btn" id="vbvote"></button><button type="button" class="btn alt" id="vbcopy">🔗 انسخ الرابط</button><button type="button" class="btn alt" id="vbshare">📤 شارك</button></div><p id="vbmsg" class="note" role="status"></p></div></div>
 <div id="vmail" class="box" style="max-width:520px;margin-top:12px" hidden><b>قبل أن تصوت</b><p class="note" style="margin:4px 0">اكتب بريدك الإلكتروني مرة واحدة. لكل بريد صوت واحد في كل فئة، حتى يكون التصويت عادلا. لا نرسل لك أي رسائل.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="vemail" type="email" placeholder="example@mail.com" style="flex:1;min-height:44px"><button type="button" class="btn" id="vemailok">تم</button></div></div>
 <p id="vmsg" class="note" role="status"></p>
 <p class="note">لا نعرض إلا الاسم الأول والعمر، ولا يظهر أي عمل قبل أن يراجعه فريق مجلس الصغار.</p>
@@ -849,7 +895,8 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 .cst b{display:block;color:var(--gold2);font-size:20px}
 </style>
 <section id="creators"><div class="wrap">
-<h2 style="color:var(--gold2)">قدم قصتك</h2>
+<h2 style="color:var(--gold2)">قدم إبداعك</h2>
+<div class="pick" id="crtabs" style="margin:6px 0 14px"><button type="button" data-ct="story">✍️ قدم قصة</button><button type="button" data-ct="poem">📜 قدم قصيدة</button><button type="button" data-ct="draw">🎨 قدم رسمة</button><button type="button" data-ct="pro">للكتاب والمبدعين الكبار</button></div>
 <p>عندك حكاية، أو فيديو، أو أغنية، أو رسومات للأطفال؟ أرسلها لنا. نراجعها، وإذا قبلناها ننشرها في مجلس الصغار في قسم العمر المناسب، وتحصل على نسبة من أرباحها.</p>
 <div class="cst">
 <div><b>١. أرسل عملك</b>ارفع الملف أو ضع رابطه.</div>
@@ -857,7 +904,8 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <div><b>٣. ننشره</b>في قسم العمر المناسب، مع أنشطة نصنعها حوله.</div>
 <div><b>٤. نتقاسم الأرباح</b>٣٠٪ من أرباح عملك لك، وترتفع إلى ٤٠٪ عندما ينجح عملك ويحبه الأطفال.</div>
 </div>
-<form class="box" id="crsign" style="max-width:760px">
+<div class="box" id="crgo" style="max-width:760px"><h3>١. سجل كمبدع أولا</h3><p class="note">قبل أن ترسل عملك، سجل معنا من «سجل هنا» واختر «للكتاب والمبدعين». التسجيل مجاني ولمن عمره ١٨ سنة أو أكثر.</p><button type="button" class="btn" id="crgob">سجل هنا كمبدع</button></div>
+<form class="box" id="crsign" style="max-width:760px;display:none">
 <h3>١. سجل كمبدع</h3>
 <p class="note">قبل أن ترسل عملك، عرفنا بنفسك. التسجيل لمن عمره ١٨ سنة أو أكثر، وبياناتك لا تظهر للأطفال ولا لأي أحد غيرنا.</p>
 <label for="csn">الاسم الكامل</label><input id="csn" required autocomplete="name">
@@ -952,10 +1000,12 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 </style>
 <section id="owner" hidden><div class="wrap">
 <h2 style="color:var(--gold2)">لوحة المالك</h2>
+<details class="box" style="margin:10px 0"><summary><b>إضافة شخص للمشاهدة فقط (فريق، مراجع، شريك)</b></summary><p class="note">يرى كل الحكايات والألعاب والأنشطة مثل مشترك كامل، ولا يرى لوحة المالك. الدخول بحساب مايكروسوفت أو بريده، بلا كلمات مرور محفوظة في موقعنا.</p><ol style="line-height:1.9"><li>ادخل بوابة Azure، ثم افتح الموقع <b>majliskids</b>.</li><li>من القائمة اختر <b>Role management</b>، ثم <b>Invite</b>.</li><li>Authentication provider: <b>Microsoft (aad)</b>. اكتب بريده، واختر النطاق <b>www.kidsmajlis.com</b>.</li><li>في Role اكتب <b>viewer</b>، ثم <b>Generate</b>، وأرسل له الرابط.</li><li>يفتح الرابط ويقبل، ثم يدخل من «دخول المالك والفريق» أسفل الموقع.</li></ol></details>
 <p class="note" style="opacity:.8">تظهر لك وحدك، لأنك مالك الموقع.</p>
 <div class="due" id="odue"></div>
-<div class="box" style="margin:14px 0"><h3>المسابقات: إنهاء الجولة</h3>
-<p class="note">راجع كل عمل قبل عرضه للتصويت. النتيجة = ٨٠٪ من تصويت الأطفال + ٢٠٪ من درجة اللجنة (من ١٠). اختر المركز الأول والثاني والثالث في كل فئة. عند إنهاء الجولة نحتفظ بأعمال الفائزين فقط، ونعيد بقية الأعمال لأولياء الأمور برسالة شكر، ثم نحذفها من قاعدة البيانات حتى لا تمتلئ.</p>
+<div class="box" style="margin:14px 0"><div class="box" style="margin:10px 0;background:#eef7ff"><h3 style="margin-top:0">ملف المراجعة لـ Claude</h3><p class="note">ينزل ملفا واحدا فيه محتوى الموقع كله: الحكايات، الأسئلة، الألعاب، التحيات، الأعمال الطيبة، المطبخ، المشاركات وأعمال المبدعين (بلا صور ولا بيانات شخصية). أعطه لـ Claude ليقترح أسئلة وألعابا وأنشطة جديدة لكل حكاية.</p><button type="button" class="btn" id="oexport">⬇ نزّل ملف المراجعة</button><p id="oexmsg" class="note" role="status"></p></div>
+<h3>المسابقات: إنهاء الجولة</h3>
+<p class="note">راجع كل عمل قبل عرضه للتصويت. النتيجة = ٥٠٪ من التصويت + ٥٠٪ من درجة اللجنة (من ١٠). اختر المركز الأول والثاني والثالث في كل فئة. عند إنهاء الجولة نحتفظ بأعمال الفائزين فقط، ونعيد بقية الأعمال لأولياء الأمور برسالة شكر، ثم نحذفها من قاعدة البيانات حتى لا تمتلئ.</p>
 <div id="ocomp"></div>
 <button type="button" class="btn" id="ocompend" style="margin-top:8px">أنه الجولة وأعد الأعمال</button>
 <p id="ocompmsg" role="status" style="font-weight:800"></p></div>
@@ -985,7 +1035,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 </div></section>
 
 <footer style="background:#121838;color:#fffc;padding:30px 0;text-align:center"><div class="wrap">
-مجلس الصغار · حكايات من الخليج إلى المحيط<br><span style="font-size:13px;opacity:.7"><a href="/owner-login" rel="nofollow" style="color:inherit">دخول المالك</a> · نحسب عدد الزيارات والأقسام الأكثر استخداما لنحسن الموقع، دون أسماء الأطفال أو تواريخ ميلادهم.</span></div></footer>
+مجلس الصغار · حكايات من الخليج إلى المحيط<br><span style="font-size:13px;opacity:.7"><a href="/owner-login" rel="nofollow" style="color:inherit">دخول المالك والفريق</a> · نحسب عدد الزيارات والأقسام الأكثر استخداما لنحسن الموقع، دون أسماء الأطفال أو تواريخ ميلادهم.</span></div></footer>
 
 <script>
 {
@@ -1046,7 +1096,148 @@ const PICS={
 <path data-f d="M140 250Q70 200 40 120l20-8q30 70 90 110z" ${S}/>
 <path data-f d="M262 250q70 10 60 80t-62 50l4-22q40 10 40-30t-46-50z" ${S}/>
 <path data-f d="M170 300h60v40h-60z" ${S}/>
-<path data-f d="M300 420h70v30h-70z" ${S}/><path data-f d="M310 395h50l-5 25h-40z" ${S}/></svg>`
+<path data-f d="M300 420h70v30h-70z" ${S}/><path data-f d="M310 395h50l-5 25h-40z" ${S}/></svg>`,
+'السفينة':`<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" fill="#fff"/>
+<rect data-f x="0" y="0" width="400" height="300" ${S}/>
+<circle data-f cx="330" cy="70" r="34" ${S}/>
+<path data-f d="M40 90q10-25 35-15q15-20 35 0q25 0 20 20H40z" ${S}/>
+<path data-f d="M200 60q10-20 30-10q15-15 30 2q20 2 15 18h-80z" ${S}/>
+<path data-f d="M0 300h400v180H0z" ${S}/>
+<path data-f d="M0 330q50-15 100 0t100 0 100 0 100 0v20q-50-15-100 0t-100 0-100 0-100 0z" ${S}/>
+<path data-f d="M0 400q50-15 100 0t100 0 100 0 100 0v20q-50-15-100 0t-100 0-100 0-100 0z" ${S}/>
+<path data-f d="M60 280h290l-40 50H110z" ${S}/>
+<path data-f d="M75 280h270v-14H75z" ${S}/>
+<rect data-f x="195" y="60" width="10" height="206" ${S}/>
+<path data-f d="M205 70q90 60 110 190H205z" ${S}/>
+<path data-f d="M195 110q-60 60-80 150h80z" ${S}/>
+<path data-f d="M205 40h40l-10 10 10 10h-40z" ${S}/>
+<path data-f d="M70 150q10-10 20 0q10-10 20 0q-10 0-20 6q-10-6-20-6z" ${S}/>
+<path data-f d="M120 190q8-8 16 0q8-8 16 0q-8 0-16 5q-8-5-16-5z" ${S}/>
+<path data-f d="M300 440q20-18 45 0l15-10v26l-15-10q-25 18-45-6z" ${S}/>
+<circle data-f cx="140" cy="300" r="8" ${S}/>
+<circle data-f cx="260" cy="300" r="8" ${S}/></svg>`,
+'النخلة والجمل':`<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" fill="#fff"/>
+<rect data-f x="0" y="0" width="400" height="330" ${S}/>
+<circle data-f cx="320" cy="80" r="40" ${S}/>
+<path data-f d="M0 330q80-60 170-10t230-20v180H0z" ${S}/>
+<path data-f d="M0 400q100-40 220 0t180-10v90H0z" ${S}/>
+<path data-f d="M220 330q60-25 180-10v40q-90-25-180-30z" ${S}/>
+<path data-f d="M95 400q-5-120 10-210l16 2q-12 90-6 208z" ${S}/>
+<path data-f d="M112 190q-50-20-80 10q40-10 78 0z" ${S}/>
+<path data-f d="M114 190q50-30 90-5q-45-5-88 10z" ${S}/>
+<path data-f d="M110 188q-30-45-70-45q40 15 66 47z" ${S}/>
+<path data-f d="M116 188q20-50 65-55q-40 20-60 57z" ${S}/>
+<path data-f d="M113 186q0-45 10-65q5 30-6 66z" ${S}/>
+<circle data-f cx="100" cy="205" r="8" ${S}/>
+<circle data-f cx="118" cy="208" r="8" ${S}/>
+<circle data-f cx="108" cy="220" r="8" ${S}/>
+<path data-f d="M210 330q10-50 70-50q20-40 45-5q30 0 30 40l-10 15H215z" ${S}/>
+<path data-f d="M330 300q10-30 15-70l15 2q0 40-12 75z" ${S}/>
+<path data-f d="M345 230q5-20 25-18q10 5 5 18l-30 8z" ${S}/>
+<rect data-f x="225" y="330" width="14" height="70" ${S}/>
+<rect data-f x="250" y="330" width="14" height="70" ${S}/>
+<rect data-f x="300" y="330" width="14" height="70" ${S}/>
+<rect data-f x="325" y="330" width="14" height="70" ${S}/>
+<path data-f d="M250 295h70l-5 30h-60z" ${S}/>
+<circle data-f cx="270" cy="280" r="6" ${S}/></svg>`,
+'المسجد':`<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" fill="#fff"/>
+<rect data-f x="0" y="0" width="400" height="400" ${S}/>
+<path data-f d="M300 50a30 30 0 1 0 25 50a24 24 0 1 1-25-50z" ${S}/>
+<path data-f d="M60 50l5 12 13 0-10 8 4 13-12-8-12 8 4-13-10-8 13 0z" ${S}/>
+<path data-f d="M200 30l4 9 10 0-8 6 3 10-9-6-9 6 3-10-8-6 10 0z" ${S}/>
+<circle data-f cx="140" cy="90" r="5" ${S}/>
+<circle data-f cx="360" cy="150" r="5" ${S}/>
+<rect data-f x="0" y="400" width="400" height="80" ${S}/>
+<rect data-f x="100" y="240" width="200" height="160" ${S}/>
+<path data-f d="M120 240q0-90 80-110q80 20 80 110z" ${S}/>
+<rect data-f x="196" y="105" width="8" height="25" ${S}/>
+<path data-f d="M200 95a10 10 0 1 0 8 15a8 8 0 1 1-8-15z" ${S}/>
+<rect data-f x="40" y="170" width="36" height="230" ${S}/>
+<path data-f d="M35 170h46l-23-50z" ${S}/>
+<rect data-f x="54" y="108" width="8" height="14" ${S}/>
+<rect data-f x="324" y="170" width="36" height="230" ${S}/>
+<path data-f d="M319 170h46l-23-50z" ${S}/>
+<rect data-f x="338" y="108" width="8" height="14" ${S}/>
+<rect data-f x="36" y="250" width="44" height="12" ${S}/>
+<rect data-f x="320" y="250" width="44" height="12" ${S}/>
+<path data-f d="M170 400v-60q30-40 60 0v60z" ${S}/>
+<path data-f d="M120 300v-25q15-20 30 0v25z" ${S}/>
+<path data-f d="M250 300v-25q15-20 30 0v25z" ${S}/>
+<path data-f d="M120 360v-25q15-20 30 0v25z" ${S}/>
+<path data-f d="M250 360v-25q15-20 30 0v25z" ${S}/>
+<path data-f d="M150 440h100l20 40H130z" ${S}/></svg>`,
+'البيت':`<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" fill="#fff"/>
+<rect data-f x="0" y="0" width="400" height="340" ${S}/>
+<circle data-f cx="70" cy="70" r="30" ${S}/>
+<path data-f d="M240 60q10-20 30-10q15-15 30 2q20 2 15 18h-80z" ${S}/>
+<rect data-f x="0" y="340" width="400" height="140" ${S}/>
+<rect data-f x="80" y="170" width="240" height="190" ${S}/>
+<rect data-f x="250" y="80" width="60" height="90" ${S}/>
+<rect data-f x="260" y="95" width="10" height="60" ${S}/>
+<rect data-f x="275" y="95" width="10" height="60" ${S}/>
+<rect data-f x="290" y="95" width="10" height="60" ${S}/>
+<rect data-f x="244" y="72" width="72" height="14" ${S}/>
+<rect data-f x="72" y="160" width="256" height="16" ${S}/>
+<path data-f d="M175 360v-80q25-35 50 0v80z" ${S}/>
+<circle data-f cx="213" cy="325" r="4" ${S}/>
+<path data-f d="M105 260v-40q17-25 34 0v40z" ${S}/>
+<path data-f d="M261 260v-40q17-25 34 0v40z" ${S}/>
+<rect data-f x="100" y="300" width="40" height="30" ${S}/>
+<rect data-f x="260" y="300" width="40" height="30" ${S}/>
+<path data-f d="M175 360h50l40 120h-130z" ${S}/>
+<path data-f d="M345 360q-6-90 6-150l12 2q-8 70-4 148z" ${S}/>
+<path data-f d="M355 215q-40-15-60 8q30-8 58 0z" ${S}/>
+<path data-f d="M359 214q35-20 55 0q-30-5-54 6z" ${S}/>
+<path data-f d="M357 212q5-35 25-45q-10 25-22 46z" ${S}/>
+<rect data-f x="30" y="330" width="40" height="30" rx="4" ${S}/>
+<circle data-f cx="40" cy="320" r="10" ${S}/>
+<circle data-f cx="60" cy="318" r="10" ${S}/>
+<circle data-f cx="50" cy="305" r="10" ${S}/></svg>`,
+'تحت البحر':`<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" fill="#fff"/>
+<rect data-f x="0" y="0" width="400" height="400" ${S}/>
+<path data-f d="M0 400q100-30 200 0t200 0v80H0z" ${S}/>
+<path data-f d="M40 410q-20-60 0-120q20 60 0 120z" ${S}/>
+<path data-f d="M70 410q20-80-5-150q30 70 15 150z" ${S}/>
+<path data-f d="M350 410q-25-70 5-140q15 70-5 140z" ${S}/>
+<path data-f d="M260 410q-10-40 10-60q10 20 0 30q20-25 30 0q-15 15-10 30z" ${S}/>
+<path data-f d="M100 140a50 28 0 1 0 100 0a50 28 0 1 0 -100 0z" ${S}/>
+<path data-f d="M100 140l-30-25v50z" ${S}/>
+<circle data-f cx="178" cy="132" r="5" ${S}/>
+<path data-f d="M140 112q15-20 25 0z" ${S}/>
+<path data-f d="M240 230a40 22 0 1 0 80 0a40 22 0 1 0 -80 0z" ${S}/>
+<path data-f d="M320 230l28-20v40z" ${S}/>
+<circle data-f cx="258" cy="224" r="4" ${S}/>
+<path data-f d="M98 300a32 18 0 1 0 64 0a32 18 0 1 0 -64 0z" ${S}/>
+<path data-f d="M98 300l-24-16v32z" ${S}/>
+<circle data-f cx="150" cy="295" r="4" ${S}/>
+<path data-f d="M200 440l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z" ${S}/>
+<path data-f d="M300 450q20-40 40 0z" ${S}/>
+<circle data-f cx="210" cy="90" r="8" ${S}/>
+<circle data-f cx="225" cy="60" r="6" ${S}/>
+<circle data-f cx="215" cy="35" r="4" ${S}/>
+<circle data-f cx="330" cy="120" r="7" ${S}/>
+<circle data-f cx="345" cy="95" r="5" ${S}/></svg>`,
+'المجلس':`<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" fill="#fff"/>
+<rect data-f x="0" y="0" width="400" height="480" ${S}/>
+<rect data-f x="30" y="250" width="340" height="200" rx="10" ${S}/>
+<rect data-f x="55" y="275" width="290" height="150" rx="6" ${S}/>
+<path data-f d="M200 300l60 50-60 50-60-50z" ${S}/>
+<circle data-f cx="200" cy="350" r="15" ${S}/>
+<rect data-f x="40" y="150" width="110" height="90" rx="20" ${S}/>
+<rect data-f x="250" y="150" width="110" height="90" rx="20" ${S}/>
+<path data-f d="M110 270a90 22 0 1 0 180 0a90 22 0 1 0 -180 0z" ${S}/>
+<path data-f d="M165 175h30l10 40h-50z" ${S}/>
+<path data-f d="M160 215h50q15 25 0 50h-50q-15-25 0-50z" ${S}/>
+<path data-f d="M210 225q35-10 30 20l-28 10z" ${S}/>
+<path data-f d="M160 230q-30-15-40-40l10-5q12 22 32 32z" ${S}/>
+<rect data-f x="172" y="165" width="16" height="10" ${S}/>
+<path data-f d="M235 255h22l-3 18h-16z" ${S}/>
+<path data-f d="M265 255h22l-3 18h-16z" ${S}/>
+<path data-f d="M100 255q30 25 60 0z" ${S}/>
+<circle data-f cx="115" cy="250" r="6" ${S}/>
+<circle data-f cx="130" cy="247" r="6" ${S}/>
+<circle data-f cx="145" cy="250" r="6" ${S}/>
+<path data-f d="M20 120h360v20H20z" ${S}/></svg>`
 };
 const COLS=['#b3262e','#e8742c','#f2c46b','#2f8f5b','#3b7dd8','#1c2550','#8a4fbf','#f08fb4','#8b5a2b','#c48c46','#9e9e9e','#ffffff'];
 let cur=COLS[0],picName=Object.keys(PICS)[0];
@@ -1165,7 +1356,14 @@ const PREG=[...new Set(P.map(x=>x[0]))];
 $('pg2').innerHTML=PREG.map(r=>`<h3 class="preg">${r}</h3>`+P.filter(x=>x[0]===r).map(([_r,c,f,ph,re,m])=>`<button class="pc" aria-expanded="false"><div class="fl">${f.split(',').map(x=>`<i style="background:${x}"></i>`).join('')}</div><span class="c">${c}</span><b>${ph}</b><span class="say" data-say="${P.indexOf(P.find(x=>x[1]===c))}" role="button" aria-label="اسمعها" hidden>🔊</span><span class="tap">👆 اضغط لتعرف المعنى</span><div class="m">${re?'الرد: <strong>'+re+'</strong><br>':''}${m}</div></button>`).join('')).join('');
 (()=>{const t=new Audio();P.forEach((_,i)=>{const a=new Audio();a.preload='none';a.src='audio/phrases/'+String(i+1).padStart(2,'0')+'.mp3';a.addEventListener('canplaythrough',()=>{document.querySelectorAll(`[data-say="${i}"]`).forEach(x=>x.hidden=false)},{once:true});a.load()})})();
 $('pg2').addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(!sb)return;e.stopPropagation();const a=new Audio('audio/phrases/'+String(+sb.dataset.say+1).padStart(2,'0')+'.mp3');a.play().catch(()=>{})},true);
-$('pg2').onclick=e=>{const b=e.target.closest('.pc');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
+const sayArr=(()=>{const has={};P.forEach((_,i)=>{const a=new Audio();a.preload='none';a.src='audio/phrases/'+String(i+1).padStart(2,'0')+'.mp3';a.addEventListener('canplaythrough',()=>{has[i]=1},{once:true})});return has})();
+function sayPhrase(i){const x=P[i];if(!x)return;try{speechSynthesis.cancel()}catch(_){}
+ if(sayArr[i]){new Audio('audio/phrases/'+String(i+1).padStart(2,'0')+'.mp3').play().catch(()=>{});return}
+ if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^ar(-|_)?(SA|AE|BH|KW|QA)/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang));
+ const u=t=>{const m=new SpeechSynthesisUtterance(t);m.lang=v?v.lang:'ar-SA';if(v)m.voice=v;m.rate=.9;return m};
+ speechSynthesis.speak(u(x[3]));if(x[4]){speechSynthesis.speak(u('والرد'));speechSynthesis.speak(u(x[4]))}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(_){}
+$('pg2').onclick=e=>{const b=e.target.closest('.pc');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);if(open){const c=b.querySelector('.say');const i=c?+c.dataset.say:-1;const ix=P.findIndex(x=>x[3]===b.querySelector('b').textContent);sayPhrase(ix>=0?ix:i)}};
 
 /* join */
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-sct]');if(!b)return;$('sct').value=b.dataset.sct;$('scf').scrollIntoView({behavior:'smooth'})});
@@ -1229,13 +1427,18 @@ async function oreqUI(){const el=document.getElementById('oreq');if(!el)return;l
   oreqUI()}}
 oreqUI();
 
-function crUI(){const c=store.get('hk-creator',null);$('crsign').hidden=!!c;$('crf').hidden=!c;$('crwho').hidden=!c;
+function crUI(){const c=store.get('hk-creator',null);$('crsign').hidden=true;$('crgo').hidden=!!c;$('crf').hidden=!c;$('crwho').hidden=!c;
  if(c){$('crwhon').textContent='مسجل باسم: '+c.n+' ('+c.r+'، '+c.c+')';$('crn').value=c.n;$('cre').value=c.e}}
 $('crsign').addEventListener('submit',async e=>{e.preventDefault();const y=+$('csy').value,age=new Date().getFullYear()-y;
  if(!y||age<18){$('csmsg').textContent='التسجيل لمن عمره ١٨ سنة أو أكثر.';return}
  const c={n:$('csn').value.trim(),e:$('cse').value.trim(),p:$('csp').value.trim(),c:$('csc').value.trim(),y,r:$('csr').value,b:$('csb').value.trim(),l:$('csl').value.trim(),at:Date.now()};
  store.set('hk-creator',c);try{const db=await dbP,u=await userP;if(db&&u)await db.doc('creators/'+await u.id()).set({profile:c},{merge:true})}catch(_){}
  crUI();$('crf').scrollIntoView({behavior:'smooth'})});
+(()=>{const w=$('pawriter');['csp','csc','csy','csr','csb','csl'].forEach(id=>{const el=$(id),lb=document.querySelector(`label[for="${id}"]`);if(id==='csy'){if(lb)lb.remove();el.remove();return}if(lb)w.append(lb);w.append(el)});const ok=$('csok').closest('label');w.append(ok);['csp','csc','csb','csok','csy'].forEach(id=>{const el=$(id);if(el)el.required=false})})();
+$('crgob').onclick=()=>{goSignup();setPlan('writer');setTimeout(()=>{$('paf').scrollIntoView({behavior:'smooth'});$('pan').focus({preventScroll:true})},120)};
+$('paf').addEventListener('submit',async e=>{if(planPick!=='writer')return;const y=+$('pay').value;if(!y||new Date().getFullYear()-y<18)return;
+ const c={n:$('pan').value.trim(),e:$('pae').value.trim(),p:$('csp').value.trim(),c:$('csc').value.trim(),y,r:$('csr').value,b:$('csb').value.trim(),l:$('csl').value.trim(),at:Date.now()};
+ store.set('hk-creator',c);try{const db=await dbP,u=await userP;if(db&&u)await db.doc('creators/'+await u.id()).set({profile:c},{merge:true})}catch(_){}crUI()},true);
 $('crout').onclick=()=>{try{localStorage.removeItem('hk-creator')}catch(_){}crUI()};
 crUI();
 
@@ -1258,7 +1461,7 @@ async function compLoad(){let L=[];
 let COMP=[];
 async function compUI(){const el=document.getElementById('ocomp');if(!el)return;COMP=await compLoad();
  if(!COMP.length){el.innerHTML='<p class="note">لا توجد مشاركات في هذه الجولة بعد.</p>';return}
- const mx=Math.max(1,...COMP.map(e=>e.votes||0));COMP.forEach(e=>{e._score=Math.round(80*(e.votes||0)/mx+2*(+e.judge||0))});
+ const mx=Math.max(1,...COMP.map(e=>e.votes||0));COMP.forEach(e=>{e._score=Math.round(50*(e.votes||0)/mx+5*(+e.judge||0))});
  el.innerHTML=COMP.map((e,i)=>`<div class="apitem"><span></span><label style="font-size:14px"><input type="checkbox" data-show="${i}" ${e.shown?'checked':''}> اعرضه للتصويت</label><span class="note">أصوات: ${ar(e.votes||0)}</span><label style="font-size:14px">اللجنة <select data-judge="${i}">${[...Array(11)].map((_,n)=>`<option ${(+e.judge||0)===n?'selected':''}>${n}</option>`).join('')}</select></label><b class="note">النتيجة: ${ar(e._score)} / ١٠٠</b><select data-place="${i}" style="min-height:40px"><option value="0">لم يفز</option><option value="1">الأول</option><option value="2">الثاني</option><option value="3">الثالث</option></select></div>`).join('');
  el.onchange=ev=>{const t=ev.target;const i=+(t.dataset.show??t.dataset.judge??-1);if(i<0||isNaN(i))return;const e=COMP[i];if(e._li==null)return;const C=JSON.parse(localStorage.getItem('hk-compentries')||'[]');if(t.dataset.show!=null)C[e._li].shown=t.checked;else C[e._li].judge=+t.value;localStorage.setItem('hk-compentries',JSON.stringify(C));compUI();try{voteUI()}catch(_){}};
  [...el.children].forEach((r,i)=>{const e=COMP[i];r.firstElementChild.textContent=e.type+' · '+(e.title||'')+' · '+(e.kid||'')+(e.age?' ('+e.age+')':'')})}
@@ -1286,14 +1489,44 @@ let vcat='رسمة';
 const voterMail=()=>((store.get('hk-parent',null)||{}).e||localStorage.getItem('hk-voter')||'').toLowerCase().trim();
 const voteKey=()=>'hk-votes-'+voterMail();
 function comps(){try{return JSON.parse(localStorage.getItem('hk-compentries')||'[]')}catch(_){return []}}
-function voteUI(){const el=document.getElementById('vgrid');if(!el)return;const my=JSON.parse(localStorage.getItem(voteKey())||'{}');
- const L=comps().map((e,i)=>({...e,_i:i})).filter(e=>e.shown&&!e.won&&e.type===vcat);
- if(!L.length){el.innerHTML='<p class="note">لا توجد أعمال معروضة في هذه الفئة بعد.</p>';return}
- el.innerHTML=L.map(e=>`<figure class="vcard">${e.img?`<img src="${e.img}" alt="">`:`<div class="vtext"></div>`}<figcaption><b></b><small></small></figcaption><button type="button" class="btn ${my[vcat]===e.at?'':'alt'}" data-vote="${e._i}">${my[vcat]===e.at?'❤️ صوتك هنا':'🤍 صوت'}</button></figure>`).join('');
- [...el.children].forEach((f,k)=>{const e=L[k];f.querySelector('b').textContent=e.title||'';f.querySelector('small').textContent=(e.kid||'')+(e.age?' · '+e.age:'');const t=f.querySelector('.vtext');if(t)t.textContent=(e.text||'').slice(0,400)})}
+const VSAMPLES=[{"id": "s1", "type": "رسمة", "title": "شمس وبيتي", "kid": "مريم", "age": "٥ سنوات", "ag": "3-6", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%23fffdf6%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%2280%22%20r%3D%2245%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M320%2080l80%200%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23f0a500%22/%3E%3Cpath%20d%3D%22M320%2080l-80%200%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23f0a500%22/%3E%3Cpath%20d%3D%22M320%2080l0%2080%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23f0a500%22/%3E%3Cpath%20d%3D%22M320%2080l0%20-75%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23f0a500%22/%3E%3Cpath%20d%3D%22M320%2080l60%2060%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23f0a500%22/%3E%3Cpath%20d%3D%22M320%2080l-60%20-55%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23f0a500%22/%3E%3Cpath%20d%3D%22M320%2080l58%20-55%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23f0a500%22/%3E%3Cpath%20d%3D%22M320%2080l-60%2058%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23f0a500%22/%3E%3Cpath%20d%3D%22M90%20260l90-80%2090%2080z%22%20fill%3D%22%23e8483b%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M105%20260h150v150H105z%22%20fill%3D%22%23ffb84d%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M160%20410v-70h40v70%22%20fill%3D%22%237a4a24%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M120%20290h30v30h-30zM210%20290h30v30h-30z%22%20fill%3D%22%237fd0ff%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20410q100-20%20200%200t200%200v70H0z%22%20fill%3D%22%2358c26b%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M310%20410v-60%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%22310%22%20cy%3D%22340%22%20r%3D%2216%22%20fill%3D%22%23ff7fb0%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E", "sample": true}, {"id": "s2", "type": "رسمة", "title": "سمكة كبيرة", "kid": "علي", "age": "٦ سنوات", "ag": "3-6", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%239fdcff%22/%3E%3Cpath%20d%3D%22M0%200h400v480H0z%22%20fill%3D%22%239fdcff%22/%3E%3Cpath%20d%3D%22M70%20240q90-110%20200%200q-110%20110-200%200z%22%20fill%3D%22%23ff9a3c%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M270%20240l70-60v120z%22%20fill%3D%22%23ff6b3c%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22225%22%20r%3D%2210%22%20fill%3D%22%232b2b2b%22/%3E%3Cpath%20d%3D%22M150%20200q15%2040%200%2080M190%20195q15%2045%200%2090%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22120%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2280%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20430q100-30%20200%200t200%200v50H0z%22%20fill%3D%22%23f2d48a%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M330%20430q-20-70%2010-120M350%20430q20-60-5-100%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%20stroke%3D%22%232f8f5b%22/%3E%3C/svg%3E", "sample": true}, {"id": "s3", "type": "رسمة", "title": "قوس قزح", "kid": "نورة", "age": "٤ سنوات", "ag": "3-6", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%23fffdf6%22/%3E%3Cpath%20d%3D%22M40%20330a160%20160%200%200%201%20320%200%22%20fill%3D%22none%22%20stroke%3D%22%23e8483b%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%200%29%22%20/%3E%3Cpath%20d%3D%22M62%20330a138%20138%200%200%201%20276%200%22%20fill%3D%22none%22%20stroke%3D%22%23ff9a3c%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%200%29%22%20/%3E%3Cpath%20d%3D%22M84%20330a116%20116%200%200%201%20232%200%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%200%29%22%20/%3E%3Cpath%20d%3D%22M106%20330a94%2094%200%200%201%20188%200%22%20fill%3D%22none%22%20stroke%3D%22%2358c26b%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%200%29%22%20/%3E%3Cpath%20d%3D%22M128%20330a72%2072%200%200%201%20144%200%22%20fill%3D%22none%22%20stroke%3D%22%233b7dd8%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%200%29%22%20/%3E%3Cpath%20d%3D%22M150%20330a50%2050%200%200%201%20100%200%22%20fill%3D%22none%22%20stroke%3D%22%238a4fbf%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%200%29%22%20/%3E%3Cpath%20d%3D%22M30%20330q30-40%2070-10q30-30%2060%200q20%2030-10%2040H40q-30-5-10-30z%22%20fill%3D%22%23fff%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M250%20330q30-40%2070-10q30-30%2060%200q20%2030-10%2040h-110q-30-5-10-30z%22%20fill%3D%22%23fff%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E", "sample": true}, {"id": "s4", "type": "رسمة", "title": "سفينة في البحر", "kid": "يوسف", "age": "٨ سنوات", "ag": "7-10", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%23cfeeff%22/%3E%3Cpath%20d%3D%22M0%200h400v290H0z%22%20fill%3D%22%23cfeeff%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2270%22%20r%3D%2235%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20290h400v190H0z%22%20fill%3D%22%232f7fd1%22/%3E%3Cpath%20d%3D%22M0%20320q50-15%20100%200t100%200%20100%200%20100%200%22%20stroke%3D%22%23bfe6ff%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M60%20280h280l-40%2055H105z%22%20fill%3D%22%238b5a2b%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M195%2070v210%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M200%2080q95%2070%20110%20195H200z%22%20fill%3D%22%23fff%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M195%20120q-60%2060-75%20155h75z%22%20fill%3D%22%23ffe7b3%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M200%2060h40l-10%2010%2010%2010h-40z%22%20fill%3D%22%23e8483b%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M290%20150q10-10%2020%200q10-10%2020%200M320%20110q8-8%2016%200q8-8%2016%200%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E", "sample": true}, {"id": "s5", "type": "رسمة", "title": "النخلة والجمل", "kid": "سارة", "age": "٩ سنوات", "ag": "7-10", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%23ffe9c2%22/%3E%3Cpath%20d%3D%22M0%200h400v320H0z%22%20fill%3D%22%23ffe9c2%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%2280%22%20r%3D%2240%22%20fill%3D%22%23ff9a3c%22/%3E%3Cpath%20d%3D%22M0%20320q90-50%20200-10t200-10v180H0z%22%20fill%3D%22%23f2c46b%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M95%20400q-5-120%2012-210l16%203q-14%2090-8%20207z%22%20fill%3D%22%238b5a2b%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M112%20190q-55-25-85%208q45-12%2083%200zM114%20190q55-30%2092-2q-48-6-90%2010zM110%20188q-30-50-72-48q40%2018%2066%2048zM116%20188q22-55%2068-58q-42%2022-62%2058z%22%20fill%3D%22%232f8f5b%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22206%22%20r%3D%228%22%20fill%3D%22%238b2b2b%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22210%22%20r%3D%228%22%20fill%3D%22%238b2b2b%22/%3E%3Cpath%20d%3D%22M220%20340q10-50%2065-50q20-40%2045-5q30%200%2030%2040l-10%2015H225z%22%20fill%3D%22%23c48c46%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M335%20300q10-30%2015-70l14%202q0%2040-12%2074z%22%20fill%3D%22%23c48c46%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M348%20232q5-20%2025-18q10%205%205%2018l-30%208z%22%20fill%3D%22%23c48c46%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M235%20340v60M260%20340v60M305%20340v60M330%20340v60%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M255%20300h70l-5%2028h-60z%22%20fill%3D%22%23e8483b%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E", "sample": true}, {"id": "s6", "type": "رسمة", "title": "فانوس رمضان", "kid": "حمد", "age": "١٠ سنوات", "ag": "7-10", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%231c2550%22/%3E%3Cpath%20d%3D%22M0%200h400v480H0z%22%20fill%3D%22%231c2550%22/%3E%3Cpath%20d%3D%22M300%2050a32%2032%200%201%200%2026%2052a26%2026%200%201%201-26-52z%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2260%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2240%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%2290%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22150%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22180%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22260%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M200%2060v40%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M155%20100h90l-10%2035h-70z%22%20fill%3D%22%23c48c46%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M145%20135h110l25%2055H120z%22%20fill%3D%22%23e8742c%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M130%20190h140v160H130z%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M160%20210h80v120h-80z%22%20fill%3D%22%23fff3a0%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M200%20310c-20-18-20-45%200-72%2020%2027%2020%2054%200%2072z%22%20fill%3D%22%23ff6b3c%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M120%20350h160l-18%2036H138z%22%20fill%3D%22%23e8742c%22%20stroke%3D%22%232b2b2b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E", "sample": true}, {"id": "s7", "type": "رسمة", "title": "غروب على البحر", "kid": "ليان", "age": "١٢ سنة", "ag": "11+", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%23fffdf6%22/%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233b2a6b%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23e8742c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffd23f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22290%22%20r%3D%2270%22%20fill%3D%22%23ffefb0%22%20opacity%3D%22.9%22/%3E%3Crect%20y%3D%22290%22%20width%3D%22400%22%20height%3D%22190%22%20fill%3D%22%231f3b6b%22/%3E%3Cpath%20d%3D%22M150%20310h100%22%20stroke%3D%22%23ffd98a%22%20stroke-width%3D%226%22%20opacity%3D%220.8%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M138%20332h124%22%20stroke%3D%22%23ffd98a%22%20stroke-width%3D%225%22%20opacity%3D%220.7000000000000001%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M126%20354h148%22%20stroke%3D%22%23ffd98a%22%20stroke-width%3D%224%22%20opacity%3D%220.6000000000000001%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M114%20376h172%22%20stroke%3D%22%23ffd98a%22%20stroke-width%3D%223%22%20opacity%3D%220.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M102%20398h196%22%20stroke%3D%22%23ffd98a%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M90%20420h220%22%20stroke%3D%22%23ffd98a%22%20stroke-width%3D%221%22%20opacity%3D%220.30000000000000004%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M40%20240q20-10%2030%200q10-10%2030%200M300%20200q15-8%2025%200q10-8%2025%200%22%20stroke%3D%22%232b1d40%22%20stroke-width%3D%223%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M290%20300l20-60%204%2060z%22%20fill%3D%22%232b1d40%22/%3E%3Cpath%20d%3D%22M270%20300h60l-8%2014h-44z%22%20fill%3D%22%232b1d40%22/%3E%3C/svg%3E", "sample": true}, {"id": "s8", "type": "رسمة", "title": "زخرفة عربية", "kid": "عبدالرحمن", "age": "١٣ سنة", "ag": "11+", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%23fdf5e6%22/%3E%3Cg%20transform%3D%22rotate%280%20200%20240%29%22%3E%3Cpath%20d%3D%22M200%20240q40-60%200-140q-40%2080%200%20140z%22%20fill%3D%22%232f8f5b%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2845%20200%20240%29%22%3E%3Cpath%20d%3D%22M200%20240q40-60%200-140q-40%2080%200%20140z%22%20fill%3D%22%233b7dd8%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2890%20200%20240%29%22%3E%3Cpath%20d%3D%22M200%20240q40-60%200-140q-40%2080%200%20140z%22%20fill%3D%22%232f8f5b%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28135%20200%20240%29%22%3E%3Cpath%20d%3D%22M200%20240q40-60%200-140q-40%2080%200%20140z%22%20fill%3D%22%233b7dd8%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%20200%20240%29%22%3E%3Cpath%20d%3D%22M200%20240q40-60%200-140q-40%2080%200%20140z%22%20fill%3D%22%232f8f5b%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28225%20200%20240%29%22%3E%3Cpath%20d%3D%22M200%20240q40-60%200-140q-40%2080%200%20140z%22%20fill%3D%22%233b7dd8%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28270%20200%20240%29%22%3E%3Cpath%20d%3D%22M200%20240q40-60%200-140q-40%2080%200%20140z%22%20fill%3D%22%232f8f5b%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28315%20200%20240%29%22%3E%3Cpath%20d%3D%22M200%20240q40-60%200-140q-40%2080%200%20140z%22%20fill%3D%22%233b7dd8%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22240%22%20r%3D%2234%22%20fill%3D%22%23e8483b%22%20stroke%3D%22%231c2550%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22240%22%20r%3D%2214%22%20fill%3D%22%23ffd23f%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22360%22%20height%3D%22440%22%20fill%3D%22none%22%20stroke%3D%22%23c48c46%22%20stroke-width%3D%226%22%20stroke-dasharray%3D%2214%208%22/%3E%3C/svg%3E", "sample": true}, {"id": "s9", "type": "رسمة", "title": "المجلس ليلا", "kid": "دانة", "age": "١١ سنة", "ag": "11+", "img": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20480%22%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%23fffdf6%22/%3E%3Crect%20width%3D%22400%22%20height%3D%22480%22%20fill%3D%22%2322305e%22/%3E%3Cpath%20d%3D%22M0%20330h400v150H0z%22%20fill%3D%22%236b3f2a%22/%3E%3Cpath%20d%3D%22M30%20330h340v40H30z%22%20fill%3D%22%23a23b3b%22/%3E%3Cpath%20d%3D%22M30%20330h340%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%2210%206%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22250%22%20width%3D%2290%22%20height%3D%2280%22%20rx%3D%2216%22%20fill%3D%22%23c44e4e%22/%3E%3Crect%20x%3D%22270%22%20y%3D%22250%22%20width%3D%2290%22%20height%3D%2280%22%20rx%3D%2216%22%20fill%3D%22%23c44e4e%22/%3E%3Cpath%20d%3D%22M180%20270h40l8%2030h-56z%22%20fill%3D%22%23c9a24a%22/%3E%3Cpath%20d%3D%22M175%20300h50q12%2022%200%2044h-50q-12-22%200-44z%22%20fill%3D%22%23d8b45a%22/%3E%3Cpath%20d%3D%22M225%20310q30-8%2026%2016l-24%208z%22%20fill%3D%22%23d8b45a%22/%3E%3Crect%20x%3D%22150%22%20y%3D%2280%22%20width%3D%22100%22%20height%3D%22130%22%20rx%3D%2250%22%20fill%3D%22%233d5aa8%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M200%20105a20%2020%200%201%200%2016%2030a16%2016%200%201%201-16-30z%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%2290%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2240%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E", "sample": true}, {"id": "t1", "type": "حكاية", "title": "القطة والقمر", "kid": "سلمى", "age": "٥ سنوات", "ag": "3-6", "text": "كانت هناك قطة صغيرة اسمها لولو. في الليل نظرت إلى القمر وقالت: أريد أن ألعب معك! صعدت لولو على السطح، ومدت يدها، لكن القمر كان بعيدا. ضحك القمر وقال: أنا أضيء لك الطريق كل ليلة. فرحت لولو ونامت قرب النافذة وهي تبتسم.", "sample": true}, {"id": "t2", "type": "حكاية", "title": "جدتي والخبز", "kid": "محمد", "age": "٦ سنوات", "ag": "3-6", "text": "في الصباح ذهبت مع جدتي إلى المطبخ. عجنت جدتي الخبز، وأنا ساعدتها ووضعت السمسم. خرج الخبز من التنور ساخنا ورائحته حلوة. أعطينا جارنا رغيفا، فقال: الله يعطيكم العافية. فرحت لأن المشاركة تجعل الخبز أطيب.", "sample": true}, {"id": "t3", "type": "حكاية", "title": "البطة الضائعة", "kid": "جود", "age": "٤ سنوات", "ag": "3-6", "text": "بطة صغيرة ضاعت في الحديقة. بحثت عن أمها خلف الشجرة، وتحت الكرسي، وقرب الماء. سمعت صوتا يقول: كواك كواك! ركضت البطة الصغيرة، فوجدت أمها تنتظرها. عانقتها أمها وقالت: لا تبتعدي عني مرة أخرى. وعادتا معا إلى البحيرة.", "sample": true}, {"id": "t4", "type": "حكاية", "title": "اللؤلؤة الزرقاء", "kid": "عيسى", "age": "٩ سنوات", "ag": "7-10", "text": "غاص جدي في البحر منذ زمن بعيد، وكان يحكي لنا عن لؤلؤة زرقاء لم يرها أحد. في الصيف ذهبت معه إلى الشاطئ، فأعطاني صدفة قديمة. فتحتها فلم أجد لؤلؤة، بل وجدت ورقة صغيرة مكتوب عليها: أغلى لؤلؤة هي العائلة. ضحك جدي وقال: الآن عرفت السر. ومنذ ذلك اليوم أحتفظ بالصدفة على مكتبي.", "sample": true}, {"id": "t5", "type": "حكاية", "title": "صديقي الجديد من المغرب", "kid": "ريم", "age": "٨ سنوات", "ag": "7-10", "text": "جاءت إلى صفنا طالبة جديدة اسمها أمينة من المغرب. كانت خجولة ولا تتكلم كثيرا. في الفسحة قدمت لها تمرا من بيتنا، فقدمت لي حلوى مغربية اسمها الشباكية. ضحكنا وتعلمت منها كلمة واش بمعنى هل، وعلمتها كلمة شلونج. صرنا صديقتين، ونرسم معا خريطة فيها البحرين والمغرب وقلب بينهما.", "sample": true}, {"id": "t6", "type": "حكاية", "title": "المطر في الصحراء", "kid": "خالد", "age": "١٠ سنوات", "ag": "7-10", "text": "في رحلة البر مع أبي، تجمعت الغيوم فجأة فوق الخيمة. قال أبي: اليوم سترى شيئا نادرا. نزل المطر على الرمل، فصارت له رائحة جميلة لم أشمها من قبل. خرجت السلاحف الصغيرة، وركض أخي الصغير تحت المطر وهو يضحك. في المساء جلسنا حول النار نشرب الشاي، وكتبت في دفتري: الصحراء تبتسم عندما تمطر.", "sample": true}, {"id": "t7", "type": "حكاية", "title": "الرسالة في الزجاجة", "kid": "لمى", "age": "١٢ سنة", "ag": "11+", "text": "وجدت على شاطئ الزلاق زجاجة خضراء عالقة بين الصخور. داخلها ورقة مبللة كتبها طفل من عمان قبل ثلاث سنوات، يسأل فيها: هل يسمع البحر أحلامنا؟ قضيت الليل أفكر في جوابه. كتبت له رسالة جديدة، ووضعتها في الزجاجة نفسها، لكنني لم أرمها في البحر. أرسلتها مع جدتي المسافرة إلى مسقط، لأن بعض الأحلام تحتاج إلى من يحملها بيده، لا إلى الموج.", "sample": true}, {"id": "t8", "type": "حكاية", "title": "الساعة التي توقفت", "kid": "فيصل", "age": "١١ سنة", "ag": "11+", "text": "في بيت جدي ساعة خشبية كبيرة توقفت عن العمل في اليوم الذي سافر فيه عمي للدراسة. رفض جدي إصلاحها، وقال إنها تنتظر. مرت خمس سنوات، وكل عيد ننظر إلى الساعة ونبتسم. وفي ليلة باردة طرق أحدهم الباب، فإذا هو عمي. لم يقل أحد شيئا، لكن جدي قام بهدوء، وأدار مفتاح الساعة، فعادت تدق كأنها كانت نائمة فقط.", "sample": true}, {"id": "t9", "type": "حكاية", "title": "حارسة الفنار", "kid": "نوف", "age": "١٣ سنة", "ag": "11+", "text": "كانت مريم تصعد كل مساء مع أبيها إلى الفنار القديم لتشعل الضوء للسفن. عندما مرض أبوها، قالت لها أمها إن الفنار يمكن أن ينتظر ليلة واحدة. لكن مريم تذكرت قوارب الصيادين التي تعود متأخرة. صعدت الدرجات المئة وحدها، وقلبها يرتجف، وأشعلت الضوء. في الصباح جاء الصيادون إلى بيتهم يحملون السمك، وقالوا: لولا ضوؤك لضعنا. ابتسم أبوها من سريره وقال: صار للفنار حارسة جديدة.", "sample": true}, {"id": "t10", "type": "قصيدة", "title": "نخلتي", "kid": "حصة", "age": "٥ سنوات", "ag": "3-6", "text": "نخلتي يا نخلتي\nأنت أحلى صاحبة\nتمرك حلو لذيذ\nوظلك لي بيت صغير", "sample": true}, {"id": "t11", "type": "قصيدة", "title": "أمي", "kid": "سعود", "age": "٦ سنوات", "ag": "3-6", "text": "أمي أمي يا قمر\nحبك عندي كالمطر\nيسقي قلبي كل يوم\nفيصير مثل الزهر", "sample": true}, {"id": "t12", "type": "قصيدة", "title": "البحر", "kid": "لين", "age": "٤ سنوات", "ag": "3-6", "text": "البحر كبير أزرق\nفيه سمك يلعب ويغرق\nوأنا ألعب بالرمل\nوأبني بيتا لا يغرق", "sample": true}, {"id": "t13", "type": "قصيدة", "title": "شنطة جدتي", "kid": "مريم", "age": "٩ سنوات", "ag": "7-10", "text": "في شنطة جدتي حكايات\nمن كل بلاد العرب أصوات\nمن مصر ضحكة ومن الشام وردة\nومن الخليج بحر ومراكب وأغنيات", "sample": true}, {"id": "t14", "type": "قصيدة", "title": "يوم العيد", "kid": "عبدالله", "age": "٧ سنوات", "ag": "7-10", "text": "جاء العيد بالفرحة\nلبسنا الثوب الجديد\nزرنا جدي وجدتي\nوأخذنا العيدية وزيادة\nوقلنا كل عام وأنتم بخير", "sample": true}, {"id": "t15", "type": "قصيدة", "title": "وطني", "kid": "زينب", "age": "١٠ سنوات", "ag": "7-10", "text": "وطني نخلة عالية\nوبحر يحكي القصص\nوطني ضحكة أمي\nوصوت أبي حين يقص\nأحبك يا وطني\nحبا لا ينقص", "sample": true}, {"id": "t16", "type": "قصيدة", "title": "الغواص", "kid": "يعقوب", "age": "١٢ سنة", "ag": "11+", "text": "نزل الغواص بلا خوف\nيحمل قلبا مثل الصخر\nيبحث في العتمة عن ضوء\nعن لؤلؤة تسكن في البحر\nوعلى الشاطئ أم تنتظر\nتعد الموج وتعد الصبر", "sample": true}, {"id": "t17", "type": "قصيدة", "title": "رسالة إلى صديق بعيد", "kid": "ملك", "age": "١١ سنة", "ag": "11+", "text": "يا صديقي في البعيد\nبيننا بحر وصحراء\nلكن الحرف إذا كتبناه\nصار جسرا من سماء\nفاكتب لي عن مدينتك\nوسأكتب لك عن المساء", "sample": true}, {"id": "t18", "type": "قصيدة", "title": "قهوة المجلس", "kid": "راشد", "age": "١٣ سنة", "ag": "11+", "text": "في المجلس دلة تتكلم\nبلغة الهيل والزعفران\nيجلس الكبار ونسمع\nحكايات من قديم الزمان\nنتعلم منها السنع\nونحفظ طيب الإنسان", "sample": true}];
+let vage='';
+const agOf=e=>e.ag||(/^(3-6|7-10|11\+)$/.test(e.age||'')?e.age:(()=>{const n=parseInt(String(e.age||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return isNaN(n)?'':n<=6?'3-6':n<=10?'7-10':'11+'})());
+const AGN={'3-6':'٣–٦ سنوات','7-10':'٧–١٠ سنوات','11+':'١١ سنة فأكثر'};
+function vList(){const real=comps().map((e,i)=>({...e,_i:i,id:'e'+e.at})).filter(e=>e.shown&&!e.won&&e.type===vcat);
+ const out=[...real];['3-6','7-10','11+'].forEach(g=>{if(!real.some(e=>agOf(e)===g))out.push(...VSAMPLES.filter(x=>x.type===vcat&&x.ag===g))});return out}
+function myVotes(){return JSON.parse(localStorage.getItem(voteKey())||'{}')}
+const vKey=e=>vcat+'|'+(agOf(e)||'all');
+const voted=(e,my)=>my[vKey(e)]===e.id||(!e.sample&&my[vcat]===e.at);
+function voteUI(){const el=document.getElementById('vgroups');if(!el)return;const my=myVotes(),L=vList();
+ const groups=(vage?[vage]:['3-6','7-10','11+']);
+ el.innerHTML=groups.map(g=>{const G=L.filter(e=>agOf(e)===g);return `<h3 class="vgh">${AGN[g]}</h3>`+(G.length?`<div class="vgrid">${G.map(e=>`<figure class="vcard" data-id="${e.id}">${e.img?`<img src="${e.img}" alt="" data-open="${e.id}">`:`<div class="vtext" data-open="${e.id}"></div>`}<figcaption><b></b>${e.sample?'<span class="vtag">مثال</span>':''}<small></small></figcaption><div style="display:flex;gap:6px"><button type="button" class="btn ${voted(e,my)?'':'alt'}" data-vid="${e.id}" style="flex:1">${voted(e,my)?'❤️ صوتك هنا':'🤍 صوت'}</button><button type="button" class="btn alt" data-open="${e.id}" aria-label="افتح وشارك">🔗</button></div></figure>`).join('')}</div>`:'<p class="note">لا توجد أعمال معروضة في هذه الفئة بعد.</p>')}).join('');
+ el.querySelectorAll('.vcard').forEach(f=>{const e=L.find(x=>x.id===f.dataset.id);f.querySelector('b').textContent=e.title||'';f.querySelector('small').textContent=(e.kid||'')+(e.age?' · '+e.age:'');const t=f.querySelector('.vtext');if(t)t.textContent=(e.text||'').slice(0,400)});
+ if(L.some(e=>e.sample))el.insertAdjacentHTML('beforeend','<p class="note">الأعمال المعلّمة «مثال» توضيحية فقط، وتختفي عندما تصل أعمال الأطفال الحقيقية.</p>')}
+function doVote(id){const L=vList(),e=L.find(x=>x.id===id);if(!e)return;if(!voterMail()){pendingVote=id;document.getElementById('vmail').hidden=false;document.getElementById('vbox').hidden=true;document.getElementById('vemail').focus();return}
+ const my=myVotes(),k=vKey(e);if(my[k]===id){document.getElementById('vmsg').textContent='صوتك موجود لهذا العمل.';return}
+ const C=comps();const old=my[k]&&!String(my[k]).startsWith('s')?C.find(x=>'e'+x.at===my[k]):null;if(old)old.votes=Math.max(0,(old.votes||0)-1);
+ if(!e.sample){const it=C[e._i];if(it)it.votes=(it.votes||0)+1;localStorage.setItem('hk-compentries',JSON.stringify(C))}else if(old)localStorage.setItem('hk-compentries',JSON.stringify(C));
+ my[k]=id;localStorage.setItem(voteKey(),JSON.stringify(my));document.getElementById('vmsg').textContent='شكرا! سجلنا صوتك. لكل بريد صوت واحد في كل فئة وكل عمر، ويمكنك نقله لعمل آخر.';voteUI();if(!document.getElementById('vbox').hidden)vOpen(id)}
+const vLink=id=>location.origin+location.pathname+'#vote/'+id;
+function vOpen(id){const e=vList().find(x=>x.id===id);if(!e)return;const box=document.getElementById('vbox');box.hidden=false;box.dataset.id=id;
+ const im=document.getElementById('vbimg'),tx=document.getElementById('vbtext');im.hidden=!e.img;if(e.img)im.src=e.img;tx.hidden=!!e.img;tx.textContent=e.text||'';
+ document.getElementById('vbt').textContent=(e.title||'')+(e.sample?' (مثال)':'');document.getElementById('vbk').textContent=(e.kid||'')+(e.age?' · '+e.age:'')+' · '+(AGN[agOf(e)]||'');
+ const my=myVotes(),b=document.getElementById('vbvote');b.textContent=voted(e,my)?'❤️ صوتك هنا':'🤍 صوت لهذا العمل';document.getElementById('vbmsg').textContent='';
+ document.getElementById('vbshare').hidden=!navigator.share;try{if(location.hash!=='#vote/'+id)history.replaceState(null,'','#vote/'+id)}catch(_){}document.getElementById('vx').focus()}
+function vClose(){document.getElementById('vbox').hidden=true;try{history.replaceState(null,'','#vote')}catch(_){}}
+document.getElementById('vx').onclick=vClose;document.getElementById('vbox').onclick=e=>{if(e.target.id==='vbox')vClose()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('vbox').hidden)vClose()});
+document.getElementById('vbvote').onclick=()=>doVote(document.getElementById('vbox').dataset.id);
+document.getElementById('vbcopy').onclick=async()=>{const u=vLink(document.getElementById('vbox').dataset.id),m=document.getElementById('vbmsg');try{await navigator.clipboard.writeText(u);m.textContent='نسخنا الرابط. ألصقه في واتساب أو أي مكان ليصوت أصدقاؤك.'}catch(_){prompt('انسخ هذا الرابط:',u)}};
+document.getElementById('vbshare').onclick=async()=>{const id=document.getElementById('vbox').dataset.id,e=vList().find(x=>x.id===id);try{await navigator.share({title:'صوت معنا في مجلس الصغار',text:'شاهد هذا العمل في معرض مجلس الصغار وصوت له: '+(e?.title||''),url:vLink(id)})}catch(_){}};
+document.getElementById('vage').onclick=e=>{const b=e.target.closest('button');if(!b)return;vage=b.dataset.a;document.querySelectorAll('#vage button').forEach(x=>x.setAttribute('aria-pressed',x===b));voteUI()};
+document.getElementById('vgroups').onclick=e=>{const o=e.target.closest('[data-open]'),v=e.target.closest('[data-vid]');if(v){doVote(v.dataset.vid);return}if(o)vOpen(o.dataset.open)};
+const vDeep=()=>{const m=location.hash.match(/^#vote\/(\w+)/);if(m){if(view==='kid'){view='visitor';show()}const e=VSAMPLES.find(x=>x.id===m[1])||comps().map(x=>({...x,id:'e'+x.at})).find(x=>x.id===m[1]);if(e&&e.type&&e.type!==vcat){vcat=e.type;document.querySelectorAll('#vcat button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===vcat))}voteUI();setTimeout(()=>vOpen(m[1]),80)}};
+addEventListener('hashchange',vDeep);setTimeout(vDeep,400);
 document.getElementById('vcat').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;vcat=b.dataset.c;document.querySelectorAll('#vcat button').forEach(x=>x.setAttribute('aria-pressed',x===b));voteUI()};
 let pendingVote=null;
-document.getElementById('vemailok').onclick=()=>{const v=document.getElementById('vemail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById('vmsg').textContent='اكتب بريدا صحيحا.';return}localStorage.setItem('hk-voter',v.toLowerCase());document.getElementById('vmail').hidden=true;if(pendingVote!=null){const b=document.querySelector(`[data-vote="${pendingVote}"]`);pendingVote=null;if(b)b.click()}};
+document.getElementById('vemailok').onclick=()=>{const v=document.getElementById('vemail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById('vmsg').textContent='اكتب بريدا صحيحا.';return}localStorage.setItem('hk-voter',v.toLowerCase());document.getElementById('vmail').hidden=true;if(pendingVote!=null){const id=pendingVote;pendingVote=null;doVote(id)}};
 document.getElementById('vgrid').onclick=e=>{const b=e.target.closest('[data-vote]');if(!b)return;if(!voterMail()){pendingVote=b.dataset.vote;document.getElementById('vmail').hidden=false;document.getElementById('vemail').focus();return}const C=comps(),it=C[+b.dataset.vote];if(!it)return;
  const my=JSON.parse(localStorage.getItem(voteKey())||'{}');if(my[vcat]){const old=C.find(x=>x.at===my[vcat]);if(old)old.votes=Math.max(0,(old.votes||0)-1)}
  it.votes=(it.votes||0)+1;my[vcat]=it.at;localStorage.setItem('hk-compentries',JSON.stringify(C));localStorage.setItem(voteKey(),JSON.stringify(my));
@@ -1308,7 +1541,7 @@ function emailUI(){const p=store.get('hk-parent',null);if(!p)return;const paid=p
 $('paemail').onchange=e=>{const p=store.get('hk-parent',null);if(!p)return;p.mail=e.target.checked;store.set('hk-parent',p);PAR=p;emailUI()};
 function stopEmails(){if(location.hash!=='#stop-emails')return;setTimeout(()=>{const p=store.get('hk-parent',null);if(p){p.mail=false;store.set('hk-parent',p);PAR=p}location.hash='#parent';setTimeout(()=>{emailUI();$('emailpref').scrollIntoView()},100)},300)}
 stopEmails();addEventListener('hashchange',stopEmails);
-function setPlan(p){planPick=p;document.querySelectorAll('#paplanpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))}
+function setPlan(p){planPick=p;document.querySelectorAll('#paplanpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));const w=p==='writer';try{$('pawriter').hidden=!w;['csp','csc','csb','csok'].forEach(id=>$(id).required=w);$('paoktx').textContent=(w||p==='teen')?'أوافق على شروط الاستخدام وسياسة الخصوصية.':'أؤكد أنني ولي أمر الطفل، وأوافق على شروط الاستخدام وسياسة الخصوصية.';$('paf').querySelector('h3').textContent=w?'سجل ككاتب أو مبدع':p==='teen'?'حساب الشباب (١٣ سنة فأكثر)':'أنشئ حسابك'}catch(_){}}
 $('paplanpick').onclick=e=>{const b=e.target.closest('button[data-p]');if(b)setPlan(b.dataset.p)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-pick]');if(!a)return;e.preventDefault();setPlan(a.dataset.pick);$('paf').scrollIntoView({behavior:'smooth'});$('pan').focus({preventScroll:true})});
 
@@ -1390,14 +1623,16 @@ $('cra').innerHTML=AGES.map(x=>`<option value="${x.id}">${x.l}</option>`).join('
 function goSignup(){view=view==='admin'?'admin':'visitor';location.hash='#parent';show();setTimeout(()=>$('parent')?.scrollIntoView(),50)}
 document.addEventListener('click',e=>{const c=e.target.closest('#shelf .bk[data-bi]');if(!c)return;const b=BOOKS[+c.dataset.bi];const guest=!store.get('hk-parent',null)&&!window.__admin;
  if(b.href==='#story'&&guest){$('tryBtn').click();return}
- if(guest||b.soon){if(guest)goSignup();return}
+ const lim=!guest&&['free','writer','teen'].includes((store.get('hk-parent',null)||{}).plan)&&b.href!=='#story';
+ if(guest||b.soon||lim){if(guest||lim)goSignup();return}
  location.hash=b.href});
 function shelf(){
  $('ages').innerHTML=AGES.map(x=>`<button aria-pressed="${x.id===ageSel}" data-a="${x.id}">${x.l}</button>`).join('');
  const list=BOOKS.filter(b=>b.a.includes(ageSel));
- const guest=!store.get('hk-parent',null)&&!window.__admin;
- $('shelf').innerHTML=list.map((b,i)=>{const free=b.href==='#story';const tag=b.soon?'قريبا':guest?(free?'🎁 جربها مجانا':'🔒 سجل هنا لتفتحها'):'متاح الآن';
-  return `<button class="bk${b.soon?' soon':''}" data-bi="${BOOKS.indexOf(b)}" style="font:inherit;text-align:inherit;border:0;cursor:pointer"><div class="cv" ${b.img?`style="background-image:url(${b.img})"`:''}>${b.img?'':'قريبا'}</div><div class="t"><b>${b.t}</b>${b.d}<br><span class="tag">${tag}</span></div></button>`}).join('');
+ const guest=!store.get('hk-parent',null)&&!window.__admin;const lim=!guest&&!window.__admin&&['free','writer','teen'].includes((store.get('hk-parent',null)||{}).plan);
+ try{$('shelfnote').hidden=!guest}catch(_){}
+ $('shelf').innerHTML=list.map((b,i)=>{const free=b.href==='#story';const tag=b.soon?'قريبا':guest?(free?'🎁 جربها مجانا':'🔒 سجل هنا لتفتحها'):lim?(free?'متاح لك مجانا':'🔒 اشترك لتفتحها'):'متاح الآن';
+  return `<button class="bk${b.soon?' soon':''}${(guest||lim)&&!free?' locked':''}${(guest||lim)&&free?' freebk':''}" data-bi="${BOOKS.indexOf(b)}" style="font:inherit;text-align:inherit;border:0;cursor:pointer"><div class="cv" ${b.img?`style="background-image:url(${b.img})"`:''}>${b.img?'':'قريبا'}</div><div class="t"><b>${b.t}</b>${b.d}<br><span class="tag">${tag}</span></div></button>`}).join('');
 }
 $('ages').onclick=e=>{const b=e.target.closest('button');if(!b)return;ageSel=b.dataset.a;store.set('hk-age',ageSel);shelf()};
 const prof={get n(){return K[KA].n},set n(v){K[KA].n=v},get d(){return K[KA].d},set d(v){K[KA].d=v}};
@@ -1583,17 +1818,38 @@ function kidsUI(){
  $('kidtabs').innerHTML=K.map((k,i)=>`<button aria-pressed="${i===KA}" data-k="${i}"></button>`).join('')+(K.length<6?'<button class="add" data-add="1">+ أضف طفلا</button>':'');
  [...$('kidtabs').querySelectorAll('[data-k]')].forEach((b,i)=>b.textContent=K[i].n||('طفل '+ar(i+1)));
  $('paplan').textContent+=` أطفالك: ${ar(K.length)} من ٤، والمتبقي ${ar(Math.max(0,4-K.length))}.`;
+ try{apUI()}catch(_){}
 }
 $('kidtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.add){if(K.length>=4)confirmExtra();K.push({id:Date.now(),n:'',d:'',log:[]});KA=K.length-1}
  else KA=+b.dataset.k;
  saveKids();$('kpn').value=prof.n;$('kpd').value=prof.d;$('kid').value=st.kid;hello();jar();chUI();kidsUI();if(typeof setMode==='function')setMode(modeFor(ageSel));if(b.dataset.add)$('kpn').focus()};
+
+$('kdel').onclick=()=>{const n=K[KA].n||'هذا الطفل';if(!confirm('حذف '+n+' من حسابك؟ تحذف لآلئه ومعرضه على هذا الجهاز.'))return;
+ try{localStorage.removeItem('hk-gal-'+KA)}catch(_){}
+ if(K.length>1){K.splice(KA,1);KA=Math.max(0,KA-1)}else{K[0]={id:Date.now(),n:'',d:'',log:[]}}
+ saveKids();$('kpn').value=prof.n;$('kpd').value=prof.d;$('kid').value=st.kid;try{hello();jar();chUI()}catch(_){}kidsUI()};
+
+/* parent approvals hub */
+function apUI(){const el=$('papl');if(!el)return;const P=store.get('hk-parent',null);if(!P){el.innerHTML='';return}let pend=0;
+ el.innerHTML=K.map((k,i)=>{let g=[];try{g=JSON.parse(localStorage.getItem('hk-gal-'+i)||'[]')}catch(_){}const pg=g.map((x,j)=>({...x,_j:j})).filter(x=>x.comp==='pending');pend+=pg.length;
+  const pp=localStorage.getItem('hk-ppok-'+i)==='1',ch=localStorage.getItem('hk-chok-'+i)==='1';
+  return `<div class="box" style="margin:6px 0;padding:10px 12px" data-k="${i}"><b class="apn"></b>
+  <label style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" data-ap="pp" ${pp?'checked':''} style="width:24px;height:24px">رسائل الأصدقاء من البلاد العربية</label>
+  <label style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" data-ap="ch" ${ch?'checked':''} style="width:24px;height:24px">إرسال تحديات الرسم والحكايات للأصدقاء (١١+)</label>
+  ${pg.length?`<p style="margin:6px 0 4px;font-weight:700">طلبات المشاركة في المسابقة:</p><div class="gallery">${pg.map(x=>`<figure><img src="${x.img}" alt=""><figcaption class="apt" data-t="${x._j}"></figcaption><div style="display:flex;gap:4px"><button type="button" class="btn" data-apok="${x._j}">وافق</button><button type="button" class="btn alt" data-apno="${x._j}">لا</button></div></figure>`).join('')}</div>`:''}</div>`}).join('');
+ [...el.querySelectorAll('[data-k]')].forEach(d=>{const i=+d.dataset.k;d.querySelector('.apn').textContent=K[i].n||('طفل '+ar(i+1));let g=[];try{g=JSON.parse(localStorage.getItem('hk-gal-'+i)||'[]')}catch(_){}d.querySelectorAll('.apt').forEach(f=>f.textContent=g[+f.dataset.t]?.t||'')});
+ $('papcount').textContent=pend?ar(pend)+' بانتظاركم':'';$('papcount').hidden=!pend}
+$('papl').addEventListener('change',e=>{const c=e.target.closest('[data-ap]');if(!c)return;const i=c.closest('[data-k]').dataset.k;localStorage.setItem('hk-'+(c.dataset.ap==='pp'?'ppok':'chok')+'-'+i,c.checked?'1':'0');try{ppGate&&ppGate()}catch(_){}try{window.fcUI&&window.fcUI()}catch(_){}});
+$('papl').addEventListener('click',async e=>{const ok=e.target.closest('[data-apok]'),no=e.target.closest('[data-apno]');if(!ok&&!no)return;const i=+e.target.closest('[data-k]').dataset.k;const key='hk-gal-'+i;let g=JSON.parse(localStorage.getItem(key)||'[]');const j=+(ok||no).dataset[ok?'apok':'apno'];const it=g[j];if(!it)return;
+ if(ok){it.comp=true;localStorage.setItem(key,JSON.stringify(g));const a=ageOf(K[i].d);await window.compSubmit(it,K[i].n,a==null?'':bandOf(a))}else{it.comp=false;localStorage.setItem(key,JSON.stringify(g))}apUI()});
 function confirmExtra(){setTimeout(()=>$('paplan').textContent='الطفل الخامس والسادس: نصف دينار شهريا لكل طفل. (الدفع يربط لاحقا.)',0)}
 $('paf').addEventListener('submit',e=>{e.preventDefault();const y=+$('pay').value,age=new Date().getFullYear()-y;
- if(!y||age<18){$('pamsg').textContent='عذرا، الحساب لمن عمره ١٨ سنة أو أكثر. اطلب من والدك أو والدتك إنشاء الحساب.';return}
+ const minA=planPick==='teen'?13:18;if(!y||age<minA){$('pamsg').textContent=planPick==='teen'?'حساب الشباب لمن عمره ١٣ سنة أو أكثر. اطلب من والدك أو والدتك إنشاء الحساب.':'عذرا، الحساب لمن عمره ١٨ سنة أو أكثر. اطلب من والدك أو والدتك إنشاء الحساب.';return}
  if(age>110){$('pamsg').textContent='تحقق من سنة الميلاد.';return}
- PAR={n:$('pan').value.trim(),e:$('pae').value.trim(),plan:planPick};store.set('hk-parent',PAR);
+ PAR={n:$('pan').value.trim(),e:$('pae').value.trim(),plan:planPick};store.set('hk-parent',PAR);store.set('hk-account',PAR);
  if(planPick==='writer'){setTimeout(()=>{location.hash='#creators'},300)}
+ if(planPick==='teen'){setTimeout(()=>{store.set('hk-age','11+');ageSel='11+';goKid('colour');setMode('free');setTimeout(()=>$('fcbox')?.scrollIntoView({behavior:'smooth'}),300)},200);return}
  if(planPick==='found'){$('ffn').value=PAR.n;$('ffe').value=PAR.e;$('fff').requestSubmit()}kidsUI();if(view==='visitor'){view='parent';show()}});
 $('paplay').onclick=()=>{pinLocked=true;goKid(null)};
 $('paout').onclick=()=>{PAR=null;view=view==='admin'?'admin':'visitor';try{localStorage.removeItem('hk-parent')}catch(e){}kidsUI()};
@@ -1604,9 +1860,9 @@ kidsUI();
 let cmode=null,bsize=14,erasing=false,paintC,lineC,regions=[],btype='pen',balpha=1,blank=false,undoStack=[],redoStack=[],zoom=1,zoomSet=null,atool='brush',asym='0',astamp='🌴',recentAdd=null,setTool=()=>{};
 function stTopSet(){try{const h=document.querySelector('header')?.offsetHeight||64;const kb=document.querySelector('.kidbar');const k=kb&&getComputedStyle(kb).display!=='none'?kb.offsetHeight:0;document.documentElement.style.setProperty('--stTop',(h+k+8)+'px');if(zoomSet&&paintC&&$('cv').querySelector('.zbox'))zoomSet(zoom)}catch(_){}}
 const modeFor=a=>a==='3-6'?'tap':a==='7-10'?'assist':'free';
-function setMode(m,manual){cmode=m;
+function setMode(m,manual){cmode=m;bsize=14;try{$('asize').value=14;$('asizev').textContent='١٤';$('bsize').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='14'))}catch(_){}
  $('cmode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
- $('btools').hidden=m==='tap';$('atools').hidden=m!=='free';blank=m==='free';try{const sec=$('colour');sec.classList.toggle('studio',m==='free');$('apartB').hidden=m!=='free';$('aside2').hidden=m!=='free';$('pics').hidden=m==='free'&&blank;const ph=$('pics').previousElementSibling;if(ph)ph.hidden=$('pics').hidden;stTopSet()}catch(_){}try{$('ablank').textContent=blank?'استخدم صور الحكاية':'ورقة بيضاء';$('pics').style.opacity=blank?.5:1}catch(_){}$('clr').textContent=m==='tap'?'امسح الألوان':'امسح الرسم';
+ $('btools').hidden=m==='tap';$('atools').hidden=m!=='free';blank=m==='free';try{const sec=$('colour');sec.classList.toggle('studio',m==='free');$('apartB').hidden=m!=='free';try{window.fcUI&&window.fcUI()}catch(_){}$('aside2').hidden=m!=='free';$('pics').hidden=m==='free'&&blank;const ph=$('pics').previousElementSibling;if(ph)ph.hidden=$('pics').hidden;stTopSet()}catch(_){}try{$('ablank').textContent=blank?'استخدم صور الحكاية':'ورقة بيضاء';$('pics').style.opacity=blank?.5:1}catch(_){}$('clr').textContent=m==='tap'?'امسح الألوان':'امسح الرسم';
  m==='tap'?drawPic():drawBrush()}
 function buildRegions(){const doc=new DOMParser().parseFromString(PICS[picName],'text/html');
  regions=[...doc.querySelectorAll('[data-f]')].map(el=>{const t=el.tagName,p=new Path2D(),g=a=>+el.getAttribute(a)||0;
@@ -1629,7 +1885,7 @@ function drawBrush(){buildRegions();if(blank)regions=[];undoStack=[];
  const idAt=(x,y)=>{for(let i=regions.length-1;i>=0;i--)if(probe.isPointInPath(regions[i],x,y))return i;return -1};
  const pt=e=>{const r=paintC.getBoundingClientRect();return [(e.clientX-r.left)/r.width*400,(e.clientY-r.top)/r.height*480]};
  let down=false,last=null,rid=-1;
- const seg=(a,b)=>{const c=pc;c.save();c.setTransform(2,0,0,2,0,0);c.lineCap='round';c.lineJoin='round';c.lineWidth=bsize;
+ const seg0=(a,b)=>{const c=pc;c.save();c.setTransform(2,0,0,2,0,0);c.lineCap='round';c.lineJoin='round';c.lineWidth=bsize;
   if(erasing){c.strokeStyle=cmode==='free'?($('abg')?.value||'#fff'):'#fff'}else c.strokeStyle=cur;
   let clip=false;
   if(cmode==="assist"&&rid>=0&&!erasing){const T=18;const near=idAt(b[0],b[1])===rid||[[T,0],[-T,0],[0,T],[0,-T],[T,T],[-T,-T],[T,-T],[-T,T]].some(([dx,dy])=>idAt(b[0]+dx,b[1]+dy)===rid);clip=near}
@@ -1642,14 +1898,16 @@ function drawBrush(){buildRegions();if(blank)regions=[];undoStack=[];
    if(btype==='crayon'){c.fillStyle=cur;const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(4,d*bsize*.6);for(let i=0;i<n;i++){const t=Math.random();c.globalAlpha=balpha*(.3+Math.random()*.5);c.fillRect(a[0]+(b[0]-a[0])*t+(Math.random()-.5)*bsize,a[1]+(b[1]-a[1])*t+(Math.random()-.5)*bsize,1.5,1.5)}c.restore();return}
    if(btype==='neon'){c.shadowColor=cur;c.shadowBlur=bsize*1.6;c.lineWidth=Math.max(2,bsize*.45);c.strokeStyle='#fff';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.strokeStyle=cur;c.globalAlpha=balpha*.6;c.lineWidth=bsize;c.stroke();c.restore();return}
    if(btype==='callig'){c.fillStyle=cur;const st=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])));for(let i=0;i<=st;i++){const x=a[0]+(b[0]-a[0])*i/st,y=a[1]+(b[1]-a[1])*i/st;c.save();c.translate(x,y);c.rotate(-Math.PI/4);c.fillRect(-bsize*.6,-1,bsize*1.2,2.2);c.restore()}c.restore();return}
-   if(btype==='stars'||btype==='hearts'){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.acc=(seg.acc||0)+d;if(seg.acc<bsize*1.8){c.restore();return}seg.acc=0;c.font=`${bsize*2+8}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=cur;c.fillText(btype==='stars'?'★':'♥',b[0],b[1]);c.restore();return}
+   if(btype==='stars'||btype==='hearts'){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.acc=(seg.acc||0)+d;if(d>.05&&seg.acc<bsize*1.8){c.restore();return}seg.acc=0;c.font=`${Math.max(3,bsize*2.2)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=cur;c.fillText(btype==='stars'?'★':'♥',b[0],b[1]);c.restore();return}
    if(btype==='rainbow'){seg.h=((seg.h||0)+4)%360;c.strokeStyle=`hsl(${seg.h},85%,55%)`}
    if(btype==='glitter'){const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(3,d*.8);for(let i=0;i<n;i++){const t=Math.random(),r=Math.random()*bsize,q=Math.random()*6.283,x=a[0]+(b[0]-a[0])*t+Math.cos(q)*r,y=a[1]+(b[1]-a[1])*t+Math.sin(q)*r;c.globalAlpha=balpha*(.5+Math.random()*.5);c.fillStyle=Math.random()<.3?'#fff':Math.random()<.5?'#ffd54a':cur;const z=1+Math.random()*2;c.fillRect(x-z/2,y-z/2,z,z)}c.restore();return}
-   if(btype==='dots'){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.acd=(seg.acd||0)+d;if(seg.acd<bsize*1.2){c.restore();return}seg.acd=0;c.fillStyle=cur;c.beginPath();c.arc(b[0],b[1],Math.max(1,bsize/2),0,7);c.fill();c.restore();return}
+   if(btype==='dots'){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.acd=(seg.acd||0)+d;if(d>.05&&seg.acd<bsize*1.2){c.restore();return}seg.acd=0;c.fillStyle=cur;c.beginPath();c.arc(b[0],b[1],Math.max(1,bsize/2),0,7);c.fill();c.restore();return}
    if(btype==='ribbon'){c.strokeStyle=cur;c.lineWidth=1;c.globalAlpha=balpha*.5;for(let i=-2;i<=2;i++){const o=i*bsize*.25;c.beginPath();c.moveTo(a[0]+o,a[1]-o);c.lineTo(b[0]+o,b[1]-o);c.stroke()}c.restore();return}
    if(btype==='fur'){c.strokeStyle=cur;c.lineWidth=1;c.globalAlpha=balpha*.7;const n=Math.max(2,bsize/3);for(let i=0;i<n;i++){const t=Math.random(),x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,L=bsize*(0.6+Math.random()),q=-Math.PI/2+(Math.random()-.5)*.9;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(q)*L,y+Math.sin(q)*L);c.stroke()}c.restore();return}
    if(btype==='blur'){c.restore();const R=Math.max(4,bsize),x=Math.max(0,Math.round((b[0]-R)*2)),y=Math.max(0,Math.round((b[1]-R)*2)),w=Math.min(800-x,R*4),h=Math.min(960-y,R*4);if(w<2||h<2)return;const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;const tx=tmp.getContext('2d');tx.filter='blur(3px)';tx.drawImage(paintC,x,y,w,h,0,0,w,h);pc.save();pc.beginPath();pc.arc(b[0]*2,b[1]*2,R*2,0,7);pc.clip();pc.drawImage(tmp,x,y);pc.restore();return}}
   c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.restore()};
+ const zs=f=>(...a)=>{const k=bsize;if(cmode==='free')bsize=Math.max(.5,k/zoom);try{return f(...a)}finally{bsize=k}};
+ const seg=zs(seg0);
  const symPts=p=>{if(cmode!=='free'||asym==='0')return [p];const cx=200,cy=240,dx=p[0]-cx,dy=p[1]-cy;
   if(asym==='m')return [p,[cx-dx,p[1]]];if(asym==='4')return [p,[cx-dx,p[1]],[p[0],cy-dy],[cx-dx,cy-dy]];
   const o=[];for(let k=0;k<4;k++){const a=k*Math.PI/2,c=Math.cos(a),n=Math.sin(a),x=dx*c-dy*n,y=dx*n+dy*c;o.push([cx+x,cy+y],[cx-x,cy+y])}return o};
@@ -1673,9 +1931,9 @@ function drawBrush(){buildRegions();if(blank)regions=[];undoStack=[];
   else if(t==='ellipse')c.ellipse(x+w/2,y+h/2,Math.max(.5,w/2),Math.max(.5,h/2),0,0,7);
   else if(t==='tri'){c.moveTo(x+w/2,y);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath()}
   else if(t==='star'){const cx=x+w/2,cy=y+h/2;for(let i=0;i<10;i++){const r=i%2?.45:1,q=-Math.PI/2+i*Math.PI/5;c.lineTo(cx+Math.cos(q)*w/2*r,cy+Math.sin(q)*h/2*r)}c.closePath()}};
- const drawShape=(c,t,a,b)=>{c.save();c.setTransform(2,0,0,2,0,0);c.globalAlpha=balpha;c.strokeStyle=cur;c.fillStyle=cur;c.lineWidth=Math.max(1,bsize/2);c.lineCap='round';c.lineJoin='round';
-  const A=symPts(a),B=symPts(b);A.forEach((q,i)=>{shapePath(c,t,q,B[i]);if(t!=='line'&&$('afillshape')?.checked)c.fill();else c.stroke()});c.restore()};
- const stampAt=(p,txt,big)=>{pc.save();pc.setTransform(2,0,0,2,0,0);pc.globalAlpha=balpha;pc.fillStyle=cur;pc.textAlign='center';pc.textBaseline='middle';pc.font=`700 ${big?bsize*3+16:bsize*2+14}px "Noto Kufi Arabic","Tajawal",sans-serif`;pc.direction='rtl';symPts(p).forEach(q=>pc.fillText(txt,q[0],q[1]));pc.restore()};
+ const drawShape=zs((c,t,a,b)=>{c.save();c.setTransform(2,0,0,2,0,0);c.globalAlpha=balpha;c.strokeStyle=cur;c.fillStyle=cur;c.lineWidth=Math.max(1,bsize/2);c.lineCap='round';c.lineJoin='round';
+  const A=symPts(a),B=symPts(b);A.forEach((q,i)=>{shapePath(c,t,q,B[i]);if(t!=='line'&&$('afillshape')?.checked)c.fill();else c.stroke()});c.restore()});
+ const stampAt=zs((p,txt,big)=>{pc.save();pc.setTransform(2,0,0,2,0,0);pc.globalAlpha=balpha;pc.fillStyle=cur;pc.textAlign='center';pc.textBaseline='middle';pc.font=`700 ${big?Math.max(6,bsize*3+4):Math.max(5,bsize*2.4+2)}px "Noto Kufi Arabic","Tajawal",sans-serif`;pc.direction='rtl';symPts(p).forEach(q=>pc.fillText(txt,q[0],q[1]));pc.restore()});
  let sA=null,hand=null;const SH=['line','rect','ellipse','tri','star'];
  paintC.addEventListener('pointerdown',e=>{const p=pt(e);
   if(cmode==='free'&&atool==='hand'){hand=[e.clientX,e.clientY,zbox.scrollLeft,zbox.scrollTop];paintC.setPointerCapture(e.pointerId);return}
@@ -1690,19 +1948,46 @@ function drawBrush(){buildRegions();if(blank)regions=[];undoStack=[];
   if(!down)return;const p=pt(e);
   if(sA){xc.clearRect(0,0,800,960);drawShape(xc,atool,sA,p);return}
   symSeg(last,p);last=p});
- const up=e=>{if(hand){hand=null;return}if(sA&&e){const p=pt(e);xc.clearRect(0,0,800,960);drawShape(pc,atool,sA,p);sA=null}down=false};paintC.addEventListener('pointerup',up);paintC.addEventListener('pointercancel',()=>{hand=null;sA=null;xc.clearRect(0,0,800,960);down=false});
+ const up=e=>{if(hand){hand=null;return}if(sA&&e){let p=pt(e);if(Math.hypot(p[0]-sA[0],p[1]-sA[1])<3){const r=Math.max(4,bsize*1.5)/(cmode==='free'?zoom:1);const c0=sA;sA=[c0[0]-r,c0[1]-r];p=[c0[0]+r,c0[1]+r];if(atool==='line'){sA=[c0[0]-r,c0[1]];p=[c0[0]+r,c0[1]]}}xc.clearRect(0,0,800,960);drawShape(pc,atool,sA,p);sA=null}down=false};paintC.addEventListener('pointerup',up);paintC.addEventListener('pointercancel',()=>{hand=null;sA=null;xc.clearRect(0,0,800,960);down=false});
 }
 $('cmode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m,true)};
 $('bsize').onclick=e=>{const b=e.target.closest('button');if(!b)return;bsize=+b.dataset.s;$('bsize').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('eraser').onclick=()=>{erasing=!erasing;$('eraser').setAttribute('aria-pressed',erasing)};
-$('pal').addEventListener('click',()=>{if(erasing){erasing=false;$('eraser').setAttribute('aria-pressed',false)}});
+$('pal').addEventListener('click',()=>{if(erasing){erasing=false;$('eraser').setAttribute('aria-pressed',false);if(atool==='erase')setTool('brush')}});
 $('clr').addEventListener('click',e=>{if(cmode!=='tap'){e.stopImmediatePropagation();drawBrush()}},true);
 try{localStorage.removeItem('hk-cmode')}catch(e){}
 (()=>{const gk=()=>'hk-gal-'+(localStorage.getItem('hk-kida')||'x');
  const gal=()=>{try{return JSON.parse(localStorage.getItem(gk())||'[]')}catch(_){return []}};
- const galUI=()=>{const g=gal();$('agal').innerHTML=g.length?g.map((x,i)=>`<figure><img src="${x.img}" alt="عمل ${i+1}"><figcaption><b>${(x.t||'').replace(/[<>&]/g,'')}</b><br>${x.d}</figcaption><button type="button" class="btn alt" data-comp="${i}">${x.comp?'✓ مشارك في المسابقة':'شارك في المسابقة'}</button></figure>`).join(''):'<p class="note">احفظ رسمتك لتظهر هنا.</p>'};
- $('acol').oninput=e=>{cur=e.target.value;$('pal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));if(erasing){erasing=false;$('eraser').setAttribute('aria-pressed',false)}};
- $('atype').onclick=e=>{const b=e.target.closest('button');if(!b)return;btype=b.dataset.t;$('atype').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ const galUI=()=>{const g=gal();$('agal').innerHTML=g.length?g.map((x,i)=>`<figure><img src="${x.img}" alt="عمل ${i+1}"><figcaption><b>${(x.t||'').replace(/[<>&]/g,'')}</b><br>${x.d}${x.id?`<br><small>${x.id}</small>`:''}</figcaption><button type="button" class="btn alt" data-comp="${i}">${x.comp==='pending'?'⏳ بانتظار موافقة ولي الأمر':x.comp?'✓ مشارك في المسابقة':'شارك في المسابقة'}</button><div style="display:flex;gap:4px;margin-top:4px"><button type="button" class="btn alt" data-gdl="${i}">نزّل</button><button type="button" class="btn alt" data-gdel="${i}">احذف</button></div></figure>`).join(''):'<p class="note">احفظ رسمتك لتظهر هنا.</p>'};
+ /* signed works: PNG with a kidsmajlis text chunk + pixel fingerprint */
+ const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}})();
+ const sha=async(str,bytes)=>{const enc=new TextEncoder().encode(str);const all=new Uint8Array(enc.length+(bytes?bytes.length:0));all.set(enc);if(bytes)all.set(bytes,enc.length);const h=await crypto.subtle.digest('SHA-256',all);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+ const pixOf=img=>{const c=document.createElement('canvas');c.width=400;c.height=480;const x=c.getContext('2d');x.drawImage(img,0,0,400,480);return new Uint8Array(x.getImageData(0,0,400,480).data.buffer)};
+ const loadImg=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
+ const newId=()=>'MS-'+Array.from(crypto.getRandomValues(new Uint8Array(5))).map(v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('');
+ const signedPng=async it=>{const im=await loadImg(it.img);const c=document.createElement('canvas');c.width=400;c.height=480;const x=c.getContext('2d');x.drawImage(im,0,0,400,480);
+  x.font='700 10px Tajawal,sans-serif';x.fillStyle='rgba(0,0,0,.45)';x.textAlign='left';x.fillText('مجلس الصغار · '+it.id,6,474);
+  const px=new Uint8Array(x.getImageData(0,0,400,480).data.buffer);const h=await sha(it.id+'|'+it.at+'|',px);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const buf=new Uint8Array(await blob.arrayBuffer());
+  const meta=JSON.stringify({id:it.id,at:it.at,t:it.t||'',h});const txt=new TextEncoder().encode('kidsmajlis\0'+meta);
+  const ch=new Uint8Array(12+txt.length),dv=new DataView(ch.buffer);dv.setUint32(0,txt.length);ch.set([116,69,88,116],4);ch.set(txt,8);dv.setUint32(8+txt.length,CRC(ch.subarray(4,8+txt.length)));
+  const out=new Uint8Array(buf.length+ch.length);out.set(buf.subarray(0,33));out.set(ch,33);out.set(buf.subarray(33),33+ch.length);
+  try{const db=await dbP,u=await userP;if(db&&u){const ref=db.doc('reviews/'+await u.id());const sn=await ref.get();const W=sn.exists?[...(sn.data().works||[])]:[];if(!W.some(w=>w.id===it.id&&w.h===h)){W.push({id:it.id,at:it.at,h});await ref.set({works:W.slice(-200)},{merge:true})}}}catch(_){}
+  return new Blob([out],{type:'image/png'})};
+ const readMeta=buf=>{const b=new Uint8Array(buf);if(b[0]!==137||b[1]!==80)return null;let o=8;while(o+8<b.length){const n=new DataView(b.buffer,o).getUint32(0),ty=String.fromCharCode(...b.subarray(o+4,o+8));if(ty==='tEXt'){const t=new TextDecoder().decode(b.subarray(o+8,o+8+n));if(t.startsWith('kidsmajlis\0')){try{return JSON.parse(t.slice(11))}catch(_){return null}}}if(ty==='IEND')break;o+=12+n}return null};
+ $('agal').addEventListener('click',async e=>{const d=e.target.closest('[data-gdl]'),x=e.target.closest('[data-gdel]');const g=gal();
+  if(x){if(!confirm('هل تريد حذف هذا العمل من معرضك؟ يمكنك تنزيله أولا لتحتفظ به.'))return;g.splice(+x.dataset.gdel,1);localStorage.setItem(gk(),JSON.stringify(g));galUI();return}
+  if(d){const it=g[+d.dataset.gdl];if(!it.id){it.id=newId();it.at=Date.now();localStorage.setItem(gk(),JSON.stringify(g))}const bl=await signedPng(it);const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=(it.t||'رسمتي')+' '+it.id+'.png';document.body.appendChild(a);a.click();a.remove();$('amsg').textContent='نزلت رسمتك. احتفظ بها، ويمكنك رفعها هنا لاحقا.'}});
+ $('aup').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const no='لا يمكن رفع هذا الملف. نقبل فقط الأعمال التي رسمت في مجلس الصغار ونزلت منه دون تعديل.';
+  try{const buf=await f.arrayBuffer();const m=readMeta(buf);if(!m||!m.id||!m.h){$('amsg').textContent=no;return}
+   const url=URL.createObjectURL(new Blob([buf],{type:'image/png'}));const im=await loadImg(url);if(im.naturalWidth!==400||im.naturalHeight!==480){$('amsg').textContent=no;return}
+   const h=await sha(m.id+'|'+m.at+'|',pixOf(im));if(h!==m.h){$('amsg').textContent=no+' (تغير شيء في الصورة)';return}
+   const g=gal();if(g.some(x=>x.id===m.id)){$('amsg').textContent='هذا العمل موجود في معرضك ('+m.id+').';return}
+   const c=document.createElement('canvas');c.width=400;c.height=480;c.getContext('2d').drawImage(im,0,0);
+   g.unshift({img:c.toDataURL('image/jpeg',.85),t:m.t,d:new Date(m.at).toLocaleDateString('ar-BH'),comp:false,id:m.id,at:m.at});localStorage.setItem(gk(),JSON.stringify(g));galUI();
+   $('amsg').textContent='تم التحقق: هذا العمل من مجلس الصغار، رقمه '+m.id+'، رسم في '+new Date(m.at).toLocaleDateString('ar-BH')+'. أضيف إلى معرضك.'}catch(_){$('amsg').textContent=no}};
+ $('acol').oninput=e=>{cur=e.target.value;$('pal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));if(erasing){erasing=false;$('eraser').setAttribute('aria-pressed',false)}if(atool==='erase')setTool('brush')};
+ $('atype').onclick=e=>{const b=e.target.closest('button');if(!b)return;btype=b.dataset.t;if(atool!=='brush')setTool('brush');$('atype').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
  $('aop').oninput=e=>{balpha=+e.target.value/100};
  
 $('abgset').onclick=()=>{if(!paintC)return;const c=paintC.getContext('2d');try{undoStack.push(c.getImageData(0,0,800,960))}catch(_){}const im=c.getImageData(0,0,800,960),d=im.data,hx=$('abg').value,R=parseInt(hx.slice(1,3),16),G=parseInt(hx.slice(3,5),16),B=parseInt(hx.slice(5,7),16);for(let i=0;i<d.length;i+=4){if(d[i]>245&&d[i+1]>245&&d[i+2]>245){d[i]=R;d[i+1]=G;d[i+2]=B}}c.putImageData(im,0,0)};
@@ -1714,22 +1999,31 @@ $('asym').onclick=e=>{const b=e.target.closest('button');if(!b)return;asym=b.dat
 $('amirror').addEventListener('change',()=>{asym=$('amirror').checked?'m':'0'});
 $('astamps').innerHTML=['🌴','🐪','🌙','⭐','🏮','⛵','🐚','🌸','🕌','☀️','🐟','🦜','🍉','🎈','❤️'].map((x,i)=>`<button type="button" aria-pressed="${i===0}">${x}</button>`).join('');
 $('astamps').onclick=e=>{const b=e.target.closest('button');if(!b)return;astamp=b.textContent;$('astamps').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('asize').oninput=e=>{bsize=+e.target.value;$('asizev').textContent=ar(bsize)};
+$('asize').oninput=e=>{bsize=+e.target.value;$('asizev').textContent=ar(bsize).replace('.','٫')};
 $('agrid').onchange=()=>{const w=$('cv').querySelector('.cvwrap');if(w)w.classList.toggle('grid',$('agrid').checked)};
 {let R=[];recentAdd=h=>{if(!h||h[0]!=='#')return;R=[h,...R.filter(x=>x!==h)].slice(0,10);$('arecent').innerHTML=R.map(x=>`<button type="button" style="background:${x}" data-c="${x}" aria-label="لون مستخدم"></button>`).join('')};
  $('arecent').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;try{$('acol').value=cur}catch(_){}if(atool==='erase')setTool('brush')}}
 window.addEventListener('resize',stTopSet);addEventListener('hashchange',()=>setTimeout(stTopSet,60));
  $('ablank').onclick=()=>{blank=!blank;$('ablank').textContent=blank?'استخدم صور الحكاية':'ورقة بيضاء';$('pics').hidden=blank;const ph=$('pics').previousElementSibling;if(ph)ph.hidden=blank;$('pics').style.opacity=1;drawBrush()};
+ const dk=()=>'hk-draft-'+(localStorage.getItem('hk-kida')||'x');
+ const drafts=()=>{try{return JSON.parse(localStorage.getItem(dk())||'[]')}catch(_){return []}};
+ const draftUI=()=>{const d=drafts();$('adrafts').innerHTML=d.map((x,i)=>`<figure><img src="${x.img}" alt="مسودة ${i+1}"><figcaption>${x.d}</figcaption><button type="button" data-dr="${i}">تابع الرسم</button></figure>`).join('')};
+ $('adraft').onclick=()=>{if(!paintC)return;const c=document.createElement('canvas');c.width=800;c.height=960;c.getContext('2d').drawImage(paintC,0,0);
+  const d=drafts();d.unshift({img:c.toDataURL('image/jpeg',.85),d:new Date().toLocaleTimeString('ar-BH',{hour:'2-digit',minute:'2-digit'}),t:$('atitle').value.trim()});
+  let k=3;while(k>0){try{localStorage.setItem(dk(),JSON.stringify(d.slice(0,k)));break}catch(_){k--}}
+  $('amsg').textContent=k?'حفظت المسودة. تحفظ آخر ٣ مسودات.':'لا توجد مساحة لحفظ المسودة.';draftUI()};
+ $('adrafts').onclick=e=>{const b=e.target.closest('[data-dr]');if(!b||!paintC)return;const it=drafts()[+b.dataset.dr];if(!it)return;const im=new Image();im.onload=()=>{const c=paintC.getContext('2d');try{undoStack.push(c.getImageData(0,0,800,960))}catch(_){}c.drawImage(im,0,0,800,960);if(it.t&&!$('atitle').value)$('atitle').value=it.t;$('amsg').textContent='رجعت إلى مسودتك. أكمل الرسم.'};im.src=it.img};
+ draftUI();
  $('asave').onclick=()=>{if(!paintC)return;const title=$('atitle').value.trim();if(!title){$('amsg').textContent='اكتب اسما لعملك أولا.';$('atitle').focus();return}const c=document.createElement('canvas');c.width=400;c.height=480;const x=c.getContext('2d');x.drawImage(paintC,0,0,400,480);x.drawImage(lineC,0,0,400,480);
-  const g=gal();g.unshift({img:c.toDataURL('image/jpeg',.8),t:title,d:new Date().toLocaleDateString('ar-BH'),comp:false});$('atitle').value='';
-  try{localStorage.setItem(gk(),JSON.stringify(g.slice(0,8)));$('amsg').textContent='حفظت رسمتك في معرضك.'}catch(_){$('amsg').textContent='المعرض ممتلئ. احذف عملا قديما أولا.'}galUI()};
+  const g=gal();g.unshift({img:c.toDataURL('image/jpeg',.8),t:title,d:new Date().toLocaleDateString('ar-BH'),comp:false,id:newId(),at:Date.now()});$('atitle').value='';
+  try{localStorage.setItem(gk(),JSON.stringify(g.slice(0,60)));try{localStorage.removeItem(dk())}catch(_){}draftUI();$('amsg').textContent='حفظت رسمتك في معرضك، ومسحت المسودات لأن العمل اكتمل.'}catch(_){$('amsg').textContent='المعرض ممتلئ على هذا الجهاز. نزّل عملا قديما ثم احذفه.'}galUI()};
+ window.compSubmit=async(it,kidName,ageGroup)=>{const pe=(store.get('hk-parent',null)||{}).e||'';
+  try{const db=await dbP,u=await userP;if(db&&u){const ref=db.doc('reviews/'+await u.id());const sn=await ref.get();const L=sn.exists?[...(sn.data().competition||[])]:[];L.push({img:it.img,title:it.t||'',kid:kidName||'',age:ageGroup||'',pe,at:Date.now()});await ref.set({competition:L},{merge:true})}}catch(_){}
+  try{const C=JSON.parse(localStorage.getItem('hk-compentries')||'[]');C.push({type:'رسمة',title:it.t||'',kid:kidName||'',age:ageGroup||'',pe,img:it.img,at:Date.now()});localStorage.setItem('hk-compentries',JSON.stringify(C))}catch(_){}};
  $('agal').onclick=async e=>{const b=e.target.closest('[data-comp]');if(!b)return;const g=gal(),it=g[+b.dataset.comp];if(it.comp)return;
   if(!store.get('hk-parent',null)){$('amsg').textContent='المشاركة في المسابقة تحتاج حساب ولي الأمر. اطلب من والدك أو والدتك التسجيل.';return}
-  if(!confirm('سؤال لولي الأمر: هل توافق على مشاركة هذا العمل في مسابقة مجلس الصغار السنوية؟'))return;
-  it.comp=true;localStorage.setItem(gk(),JSON.stringify(g));
-  try{const db=await dbP,u=await userP;if(db&&u){const ref=db.doc('reviews/'+await u.id());const sn=await ref.get();const L=sn.exists?[...(sn.data().competition||[])]:[];L.push({img:it.img,title:it.t||'',kid:(st.kid||''),pe:(store.get('hk-parent',null)||{}).e||'',at:Date.now()});await ref.set({competition:L},{merge:true})}}catch(_){}
-  try{const C=JSON.parse(localStorage.getItem('hk-compentries')||'[]');C.push({type:'رسمة',title:it.t||'',kid:(st.kid||''),pe:(store.get('hk-parent',null)||{}).e||'',img:it.img,at:Date.now()});localStorage.setItem('hk-compentries',JSON.stringify(C))}catch(_){}
-  $('amsg').textContent='تمت المشاركة! بالتوفيق، والنتائج في نهاية السنة.';galUI()};
+  it.comp='pending';localStorage.setItem(gk(),JSON.stringify(g));
+  $('amsg').textContent='أرسلنا طلب المشاركة إلى ولي أمرك. يوافق عليه من «موافقات ولي الأمر» في حسابه.';galUI();try{apUI()}catch(_){}};
  galUI()})();
 
 (()=>{const grid=$('colour').querySelector('.cgrid'),side=[...grid.children].find(x=>x.id!=='cv');
@@ -1741,6 +2035,121 @@ window.addEventListener('resize',stTopSet);addEventListener('hashchange',()=>set
  if(side&&!side.children.length)side.remove()})();
 setMode(modeFor(ageSel));
 
+
+/* friends' drawing challenge */
+const chApi=async(op,method,data)=>{
+ if(onWeb){const q=method==='GET'?'?'+new URLSearchParams(data):'';const r=await fetch('/api/db/'+op+q,{method,headers:{'content-type':'application/json','x-hk-device':HKDEV},body:method==='GET'?undefined:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'err'),{status:r.status,body:j});return j}
+ const L=localStorage;
+ if(op==='chnew'){const id=Array.from(crypto.getRandomValues(new Uint8Array(6))).map(v=>v.toString(16).padStart(2,'0')).join('');L.setItem('hk-ch-'+id,JSON.stringify({task:data.task,kid:data.kid,at:Date.now()}));return {id}}
+ if(op==='chget'){const c=JSON.parse(L.getItem('hk-ch-'+data.id)||'null');if(!c)throw Object.assign(new Error('nf'),{status:404});return c}
+ if(op==='chsubmit'){const E=JSON.parse(L.getItem('hk-che-'+data.id)||'[]');E.unshift({name:data.name,img:data.img,at:Date.now()});L.setItem('hk-che-'+data.id,JSON.stringify(E.slice(0,60)));return {ok:true}}
+ if(op.startsWith('chain')){const dv=sessionStorage.getItem('hk-tdev')||HKDEV,K='hk-chain-';
+  const view=c=>{const n=c.n,inR=c.lines.length-c.start,rd=inR>=n;return {...c,inRound:inR,roundDone:rd,done:rd&&c.round>=c.R,mine:c.devs.includes(dv),owner:c.by===dv}};
+  if(op==='chainnew'){const id=Array.from(crypto.getRandomValues(new Uint8Array(6))).map(v=>v.toString(16).padStart(2,'0')).join('');L.setItem(K+id,JSON.stringify({by:dv,opening:data.opening,kid:data.kid,n:Math.max(2,Math.min(20,+data.n||5)),R:Math.max(1,Math.min(3,+data.rounds||1)),round:1,start:0,lines:[],devs:[],v:0}));return {id}}
+  const c=JSON.parse(L.getItem(K+data.id)||'null');if(!c)throw Object.assign(new Error('nf'),{status:404});const V=view(c);
+  if(op==='chainget')return V;
+  if(op==='chainnext'){if(!V.owner)throw Object.assign(new Error('x'),{status:403});if(!V.roundDone||V.round>=V.R)throw Object.assign(new Error('x'),{status:400});c.round++;c.start=c.lines.length;c.devs=[];c.v++}
+  else{if(V.roundDone)throw Object.assign(new Error('done'),{status:429,body:V});if(V.mine)throw Object.assign(new Error('already'),{status:403});if(+data.v!==V.v)throw Object.assign(new Error('updated'),{status:409,body:V});c.lines.push({name:data.name,text:data.text,at:Date.now(),r:c.round});c.devs.push(dv);c.v++}
+  L.setItem(K+data.id,JSON.stringify(c));return view(c)}
+ if(op==='chentries'){const c=JSON.parse(L.getItem('hk-ch-'+data.id)||'{}');return {task:c.task,entries:JSON.parse(L.getItem('hk-che-'+data.id)||'[]')}}};
+(()=>{const kidKey=()=>localStorage.getItem('hk-kida')||'x';const permK=()=>'hk-chok-'+kidKey();const mineK='hk-fcmine';
+ const mine=()=>{try{return JSON.parse(localStorage.getItem(mineK)||'[]')}catch(_){return []}};
+ const link=id=>location.origin+location.pathname+'#draw/'+id;
+ const clink=(id,r)=>location.origin+location.pathname+'#chain/'+id+'/'+(r||1);let fctype='draw';
+ $('fctype').onclick=e=>{const b=e.target.closest('button');if(!b)return;fctype=b.dataset.t;$('fctype').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fcnw').hidden=fctype!=='chain';$('fcrw').hidden=fctype!=='chain';$('fctask').placeholder=fctype==='chain'?'اكتب أول سطر في الحكاية، مثال: في ليلة ممطرة، طرق أحدهم باب البيت...':'مثال: من يرسم أجمل سفينة؟'};
+ let cid=null,cv=0;
+ const cRender=c=>{cv=c.v||0;$('chaink').textContent=c.kid||'صديقك';const st=$('chainstory');st.innerHTML='';
+  const add=(n,t,first)=>{const p=document.createElement('p');p.style.margin='0 0 4px';const b=document.createElement('b');b.textContent=n+': ';b.style.color=first?'#8a4fbf':'#1f55b3';p.append(b,document.createTextNode(t));st.append(p)};
+  add(c.kid||'البداية',c.opening,1);let lr=1;(c.lines||[]).forEach(l=>{if((l.r||1)!==lr){lr=l.r;const h=document.createElement('p');h.className='note';h.style.margin='6px 0 2px';h.textContent='— الجولة '+ar(lr)+' —';st.append(h)}add(l.name,l.text)});
+  const R=c.R||1,n=c.n||10,k=c.inRound||0,pr=document.createElement('p');pr.className='note';pr.style.margin='6px 0 0';
+  const rtxt=R>1?'الجولة '+ar(c.round)+' من '+ar(R)+': ':'';
+  if(c.done)pr.textContent='🎉 اكتملت الحكاية!';
+  else if(c.roundDone)pr.textContent=rtxt+'اكتملت هذه الجولة. '+(c.owner?'ابدأ الجولة التالية وأرسل رابطها لأصدقائك.':'انتظر رابط الجولة التالية من صاحب الحكاية.');
+  else pr.textContent=rtxt+'كتب '+ar(k)+' من '+ar(n)+'، باقي '+ar(n-k)+'.'+(c.mine?' أضفت سطرك، شكرا! ننتظر بقية الأصدقاء.':'');
+  st.append(pr);const closed=c.done||c.roundDone||!!c.mine;['chainn','chaint','chainsend'].forEach(i=>$(i).hidden=closed);
+  $('chainnext').hidden=!(c.owner&&c.roundDone&&!c.done);if(!$('chainnext').hidden)$('chainnext').textContent='ابدأ الجولة '+ar(c.round+1)+' وانسخ رابطها'};
+ const cOpen=async id=>{cid=id;try{const c=await chApi('chainget','GET',{id});cRender(c);$('chainbox').hidden=false;$('chainmsg').textContent='';setTimeout(()=>$('chainn').value?$('chaint').focus():$('chainn').focus(),50)}catch(_){alert('هذه الحكاية غير موجودة.')}};
+ $('chainx').onclick=()=>{$('chainbox').hidden=true;try{if(/^#chain\//.test(location.hash))history.replaceState(null,'','#top')}catch(_){}};
+ $('chainsend').onclick=async()=>{const n=$('chainn').value.trim(),t=$('chaint').value.trim(),m=$('chainmsg');if(!n){m.textContent='اكتب اسمك الأول.';$('chainn').focus();return}if(!t){m.textContent='اكتب سطرك أولا.';$('chaint').focus();return}
+  try{const c=await chApi('chainadd','POST',{id:cid,v:cv,name:n,text:t});cRender(c);$('chaint').value='';m.textContent='أضفنا سطرك! الحكاية تنتظر سطر الصديق التالي.'}
+  catch(e){if(e.status===409||e.status===410){const cur=await chApi('chainget','GET',{id:cid}).catch(()=>null);if(cur)cRender(cur);m.textContent='تم تحديث الحكاية قبلك! اقرأ السطر الجديد، ثم عدل سطرك ليكمل منه وأرسله مرة أخرى.'}else if(e.status===429&&e.body)cRender(e.body);m.textContent=e.status===429?'اكتملت هذه الجولة.':e.status===403?'أضفت سطرك في هذه الحكاية. كل صديق يكتب سطرا واحدا.':'تعذر الإرسال الآن. حاول بعد قليل.'}};
+ $('chainnext').onclick=async()=>{try{const c=await chApi('chainnext','POST',{id:cid});cRender(c);const u=clink(cid,c.round);try{await navigator.clipboard.writeText(u)}catch(_){}$('chainmsg').textContent='بدأت الجولة '+ar(c.round)+'. نسخنا الرابط الجديد: أرسله لأصدقائك.';try{$('fclink').value=u;$('fclinkbox').hidden=false}catch(_){}}catch(_){$('chainmsg').textContent='تعذر بدء الجولة الآن.'}};
+ const chainDeep=()=>{const m=location.hash.match(/^#chain\/([a-f0-9]{12})/);if(m)cOpen(m[1])};addEventListener('hashchange',chainDeep);setTimeout(chainDeep,350);
+ const mineUI=()=>{const M=mine();$('fcmine').innerHTML=M.length?'<b style="font-size:14px">تحدياتي</b>'+M.map(c=>`<div style="display:flex;gap:6px;align-items:center;margin:4px 0"><span style="flex:1;font-size:14px"></span><button type="button" class="btn alt" ${c.t==='chain'?'data-fcc':'data-fcv'}="${c.id}" style="min-height:34px;padding:2px 10px;font-size:13px">${c.t==='chain'?'اقرأ الحكاية':'الرسومات'}</button><button type="button" class="btn alt" data-fcl="${c.id}" data-fct="${c.t||'draw'}" style="min-height:34px;padding:2px 10px;font-size:13px">🔗</button></div>`).join(''):'';
+  [...$('fcmine').querySelectorAll('span')].forEach((sp,i)=>sp.textContent=M[i].task);$('fcpermw').hidden=localStorage.getItem(permK())==='1'||(store.get('hk-parent',null)||{}).plan==='teen'};
+ $('fcnew').onclick=async()=>{const m=$('fcmsg'),t=$('fctask').value.trim();
+  if(!store.get('hk-parent',null)&&!window.__admin){m.textContent='تحتاج حساب ولي الأمر أولا. اطلب من والدك أو والدتك التسجيل.';return}
+  const teen=(store.get('hk-parent',null)||{}).plan==='teen';if(!teen&&localStorage.getItem(permK())!=='1'){if(!$('fcperm').checked){m.textContent='يحتاج ولي الأمر أن يوافق مرة واحدة أولا.';$('fcpermw').hidden=false;return}localStorage.setItem(permK(),'1')}
+  if(!t){m.textContent='اكتب التحدي أولا.';$('fctask').focus();return}
+  try{const chain=fctype==='chain';const r=await chApi(chain?'chainnew':'chnew','POST',chain?{n:+$('fcn').value||5,rounds:+$('fcr').value||1,opening:t,kid:(st.kid||(store.get('hk-parent',null)||{}).n||'').split(' ')[0]}:{task:t,kid:(st.kid||(store.get('hk-parent',null)||{}).n||'').split(' ')[0]});const M=mine();M.unshift({id:r.id,task:t,at:Date.now(),t:chain?'chain':'draw'});localStorage.setItem(mineK,JSON.stringify(M.slice(0,20)));
+   $('fclink').value=(fctype==='chain'?clink:link)(r.id);$('fclinkbox').hidden=false;$('fcshare').hidden=!navigator.share;$('fctask').value='';m.textContent='جاهز! انسخ الرابط وأرسله لأصدقائك.';mineUI()}catch(_){m.textContent='تعذر إنشاء التحدي الآن. حاول بعد قليل.'}};
+ $('fccopy').onclick=async()=>{try{await navigator.clipboard.writeText($('fclink').value);$('fcmsg').textContent='نسخنا الرابط.'}catch(_){$('fclink').select()}};
+ $('fcshare').onclick=async()=>{try{await navigator.share({title:'تحدي رسم في مجلس الصغار',text:'تحداك صديقك في الرسم! ارسم وأرسل رسمتك:',url:$('fclink').value})}catch(_){}};
+ $('fcmine').onclick=async e=>{const v=e.target.closest('[data-fcv]'),l=e.target.closest('[data-fcl]');
+  const cc=e.target.closest('[data-fcc]');if(cc){cOpen(cc.dataset.fcc);return}
+  if(l){$('fclink').value=l.dataset.fct==='chain'?clink(l.dataset.fcl,l.dataset.fcr):link(l.dataset.fcl);$('fclinkbox').hidden=false;$('fcshare').hidden=!navigator.share;return}
+  if(!v)return;try{const r=await chApi('chentries','GET',{id:v.dataset.fcv});const E=r.entries||[];$('fcents').innerHTML=E.length?E.map((x,i)=>`<figure><img src="${x.img}" alt="رسمة ${i+1}"><figcaption></figcaption></figure>`).join(''):'<p class="note">لم تصل رسومات بعد.</p>';
+   [...$('fcents').querySelectorAll('figcaption')].forEach((f,i)=>f.textContent=E[i].name+' · '+new Date(E[i].at).toLocaleDateString('ar-BH'))}catch(_){$('fcmsg').textContent='تعذر عرض الرسومات الآن.'}};
+ let fid=null;
+ const friend=async()=>{const m=location.hash.match(/^#draw\/([a-f0-9]{12})/);if(!m)return;fid=m[1];
+  try{const c=await chApi('chget','GET',{id:fid});$('fcfk').textContent=c.kid||'صديقك';$('fcft').textContent=c.task;$('fcfriend').hidden=false;
+   view='kid';kscreen='colour';setMode('free');show();setTimeout(()=>$('fcfriend').scrollIntoView({behavior:'smooth'}),100)}
+  catch(_){alert('هذا التحدي غير موجود أو انتهى.')}};
+ $('fcfsend').onclick=async()=>{const m=$('fcfmsg'),n=$('fcfn').value.trim();if(!n){m.textContent='اكتب اسمك الأول.';$('fcfn').focus();return}if(!paintC)return;
+  const c=document.createElement('canvas');c.width=400;c.height=480;const x=c.getContext('2d');x.drawImage(paintC,0,0,400,480);x.drawImage(lineC,0,0,400,480);
+  try{await chApi('chsubmit','POST',{id:fid,name:n,img:c.toDataURL('image/jpeg',.8)});m.textContent='وصلت رسمتك! شكرا لك. يمكنك رسم واحدة أخرى وإرسالها.'}catch(e){m.textContent=e.status===429?'امتلأ هذا التحدي.':'تعذر الإرسال الآن. حاول بعد قليل.'}};
+ const chainStatus=async()=>{for(const c of mine().filter(x=>x.t==='chain')){try{const v=await chApi('chainget','GET',{id:c.id});const b=$('fcmine').querySelector(`[data-fcc="${c.id}"]`);if(!b)continue;const t=v.done?'🎉 اكتملت':v.roundDone?('🔔 الجولة '+ar(v.round)+' اكتملت'):(v.R>1?'الجولة '+ar(v.round)+': ':'')+ar(v.inRound)+'/'+ar(v.n);b.textContent='اقرأ ('+t+')';const l=$('fcmine').querySelector(`[data-fcl="${c.id}"]`);if(l)l.dataset.fcr=v.round}catch(_){}}};
+ window.fcUI=()=>{mineUI();chainStatus()};mineUI();chainStatus();addEventListener('hashchange',friend);setTimeout(friend,300)})();
+
+/* sign-in button + fun profile pictures */
+const AVC={'حيوانات':'🐪🐎🦁🐯🐼🐨🐸🐵🦊🐰🐱🐶🦉🦜🐢🦒🐘🦋🐝🦔','البحر':'🐬🐳🐠🐟🐙🦀🐚🦈🐡🦭','الفضاء':'🚀🌙⭐🪐☄️🛸🌟🌍👾🌈','من الخليج':'🌴⛵🏮☕🕌🏜️🦅🧭🗺️🐫','هوايات':'⚽🏀🎨📚🎮🎸🏊🚲🏓🎯','أطعمة':'🍉🍩🍕🧁🍓🍦🍪🥭🍇🍫','مرح':'🤖🦄🐉🧸🎈🎁🪁👑🌻🍀'};
+const avList=s=>[...new Intl.Segmenter('ar',{granularity:'grapheme'}).segment(s)].map(x=>x.segment);
+const AVBG=['#ffe3b3','#d9f0ff','#c9f2d8','#ffd9c7','#e5d9ff','#ffb4c2','#fff3a0'];
+const avBg=a=>AVBG[[...a].reduce((t,c)=>t+c.codePointAt(0),0)%AVBG.length];
+let avWho='p',avCat=Object.keys(AVC)[0];
+function signUI(){const P=store.get('hk-parent',null);const av=P?.av||'👤';$('signAv').textContent=av;$('signAv').style.background=P?.av?avBg(av):'#fff';$('signTx').textContent=P?(P.n||'حسابي').split(' ')[0]:(window.__admin?'المالك':'دخول');
+ try{const kv=K[KA]?.av;if(view==='kid'&&$('kbname')){$('kbname').textContent=(kv||'👋')+' '+(st.kid||'يا بطل')}}catch(_){}}
+function avUI(){const P=store.get('hk-parent',null);$('signout_pane').hidden=!!P;$('signin_pane').hidden=!P;if(!P)return;
+ $('pName').textContent=P.n||'';$('pPlan').textContent={found:'عائلة مؤسسة',free:'مجانا دائما',writer:'كاتب أو مبدع',teen:'حساب الشباب',month:'العائلة: شهريا',year:'العائلة: سنويا',viewer:'فريق مجلس الصغار'}[P.plan]||'';
+ const kids=P.plan==='writer'||P.plan==='teen'?[]:K.map((k,i)=>[String(i),k.n||('طفل '+ar(i+1))]);
+ $('avwho').innerHTML=[['p','أنا'],...kids].map(([v,l])=>`<button type="button" data-w="${v}" aria-pressed="${v===avWho}"></button>`).join('');[...$('avwho').children].forEach((b,i)=>b.textContent=[['p','أنا'],...kids][i][1]);
+ $('avcats').innerHTML=Object.keys(AVC).map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===avCat}">${c}</button>`).join('');
+ const cur=avWho==='p'?P.av:K[+avWho]?.av;$('pAv').textContent=cur||'👤';$('pAv').style.background=cur?avBg(cur):'#eee';
+ $('avgrid').innerHTML=avList(AVC[avCat]).map(a=>`<button type="button" data-a="${a}" aria-pressed="${a===cur}" style="background:${avBg(a)}" aria-label="صورة ملف">${a}</button>`).join('')}
+$('signBtn').onclick=()=>{if(window.__admin&&!store.get('hk-parent',null)){location.hash='#owner';return}avWho='p';avUI();$('signbox').hidden=false};
+$('signx').onclick=()=>{$('signbox').hidden=true};$('signbox').onclick=e=>{if(e.target.id==='signbox')$('signbox').hidden=true};
+$('signnew').onclick=()=>{$('signbox').hidden=true};$('pAcc').onclick=()=>{$('signbox').hidden=true};
+$('signgo').onclick=()=>{const e=$('signe').value.trim().toLowerCase();const m=$('signmsg');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.textContent='اكتب بريدا صحيحا.';return}
+ const saved=store.get('hk-account',null);if(saved&&saved.e&&saved.e.toLowerCase()===e){store.set('hk-parent',saved);PAR=saved;if(view==='visitor')view='parent';kidsUI();show();avUI();signUI();m.textContent=''}
+ else m.textContent='لا يوجد حساب بهذا البريد على هذا الجهاز. سجل هنا أولا.'};
+$('pOut').onclick=()=>{const P=store.get('hk-parent',null);if(P)store.set('hk-account',P);try{$('paout').click()}catch(_){localStorage.removeItem('hk-parent')}PAR=null;view=view==='admin'?'admin':'visitor';show();$('signbox').hidden=true;signUI()};
+$('avwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;avWho=b.dataset.w;avUI()};
+$('avcats').onclick=e=>{const b=e.target.closest('button');if(!b)return;avCat=b.dataset.c;avUI()};
+$('avgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(avWho==='p'){const P=store.get('hk-parent',null);if(!P)return;P.av=a;store.set('hk-parent',P);PAR=P;const A=store.get('hk-account',null);if(A&&A.e===P.e){A.av=a;store.set('hk-account',A)}}else{K[+avWho].av=a;saveKids();try{kidsUI()}catch(_){}}avUI();signUI()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('signbox').hidden)$('signbox').hidden=true});
+
+/* owner: one-file export for Claude to review */
+$('oexport').onclick=async()=>{const m=$('oexmsg');m.textContent='نجهز الملف...';const L=[],j=x=>JSON.stringify(x,null,1);
+ const d=new Date().toLocaleDateString('ar-BH');
+ L.push('# مجلس الصغار: ملف المراجعة ('+d+')','','هذا ملف من موقع kidsmajlis.com لأعطيه لـ Claude. المطلوب: اقرأ المحتوى، ثم اقترح أسئلة جديدة وألعابا وأنشطة لكل حكاية ولكل فئة عمرية (٣–٦، ٧–١٠، ١١+)، ولاحظ أي نقص أو تكرار. القصص بالفصحى مع الحركات والحوار باللهجة الخليجية. لا يد على القلب. دانة ٩ سنوات وعبدالله ٧.','');
+ L.push('## الحكايات والمكتبة',j(BOOKS.map(b=>({عنوان:b.t,وصف:b.d,أعمار:b.a,قريبا:!!b.soon}))),'');
+ L.push('## أسئلة «اختبر نفسك»',j(Q.map(q=>({سؤال:q[0],خيارات:q[1],الصحيح:q[1][q[2]]}))),'');
+ L.push('## الألعاب','- الذاكرة: '+MEMI.join(' '),'- وين مكانها؟ '+j(MT),'- رتب الحكاية: ترتيب ٤ صفحات متتالية من الحكاية','');
+ L.push('## حبايبنا: التحيات',j(P.map(x=>({منطقة:x[0],بلد:x[1],تحية:x[3],رد:x[4],متى:x[5]}))),'');
+ L.push('## لؤلؤتي: الأعمال الطيبة',j(CH.map(x=>x.t)),'');
+ try{L.push('## المطبخ',j({سهل:R_EASY,للكبار:R_BIG}),'')}catch(_){}
+ L.push('## صور التلوين',Object.keys(PICS).join('، '),'');
+ L.push('## أمثلة معرض التصويت',j(VSAMPLES.map(x=>({نوع:x.type,عنوان:x.title,عمر:x.ag,نص:x.text||undefined}))),'');
+ try{const C=JSON.parse(localStorage.getItem('hk-compentries')||'[]');L.push('## مشاركات المسابقة على هذا الجهاز',j(C.map(x=>({نوع:x.type,عنوان:x.title,عمر:x.age,نص:x.text||undefined,أصوات:x.votes||0}))),'')}catch(_){}
+ try{const db=await dbP;if(db){for(const col of ['creators','reviews']){const sn=await db.collection(col).get();const out=[];sn.docs.forEach(dc=>{const v=dc.data()||{};if(col==='creators')(v.works||v.submissions||[]).forEach(w=>out.push({عنوان:w.t||w.title,نوع:w.k||w.kind,عمر:w.a||w.age,نبذة:w.d||w.desc}));else{(v.stories||[]).forEach(w=>out.push({نوع:w.kind,عنوان:w.title,عمر:w.age,نص:w.text}));(v.competition||[]).forEach(w=>out.push({نوع:'رسمة',عنوان:w.title,عمر:w.age}))}});L.push('## من قاعدة البيانات: '+(col==='creators'?'أعمال المبدعين':'مشاركات الأطفال'),j(out),'')}}}catch(_){L.push('(لم نتمكن من قراءة قاعدة البيانات من هنا. افتح الملف من الموقع بعد دخول المالك.)','')}
+ const blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Majlis review '+new Date().toISOString().slice(0,10)+'.md';document.body.appendChild(a);a.click();a.remove();m.textContent='نزل الملف. أرسله لـ Claude في المحادثة.'};
+
+$('crtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.ct;
+ if(t==='draw'){store.set('hk-age','11+');ageSel='11+';goKid('colour');setMode('free');return}
+ if(t==='pro'){($('crgo').hidden?$('crf'):$('crgo')).scrollIntoView({behavior:'smooth'});return}
+ $('kck').value=t==='poem'?'قصيدة':'حكاية';$('kck').dispatchEvent(new Event('change'));$('kcf').scrollIntoView({behavior:'smooth'})};
+
+document.querySelector('header .logo').addEventListener('click',e=>{e.preventDefault();kscreen=null;if(view==='kid'){const P=store.get('hk-parent',null);view=window.__admin?'admin':P?'parent':'visitor'}history.replaceState(null,'',location.pathname+(view==='parent'?'#parent':view==='admin'?'#top':'#top'));show();scrollTo({top:0,behavior:'smooth'})});
 
 /* games */
 const MEMI=['🐪','🌴','🏮','🧳','🗺️','🐚','⛵','🌙'];
@@ -1773,7 +2182,44 @@ $('ord').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.conta
   if(ordNext>4){$('gmsg').textContent='رائع! رتبت الحكاية.';earn('g-order','رتب الحكاية','games');chUI()}else $('gmsg').textContent='صحيح!'}
  else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);$('gmsg').textContent='فكر: ماذا حدث قبل ذلك؟'}};
 $('gtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;
- $('gtabs').querySelectorAll('button').forEach(x=>x.className='btn'+(x===b?'':' alt'));$('gmem').hidden=g!=='mem';$('gmatch').hidden=g!=='match';$('gorder').hidden=g!=='order';g==='mem'?memStart():g==='match'?mtStart():ordStart()};
+ $('gtabs').querySelectorAll('button').forEach(x=>x.className='btn'+(x===b?'':' alt'));['mem','match','order','dive','shadow'].forEach(k=>$('g'+k).hidden=g!==k);try{diveStop()}catch(_){}$('gmsg').textContent='';g==='mem'?memStart():g==='match'?mtStart():g==='order'?ordStart():g==='dive'?diveReady():shStart()};
+
+/* pearl diver */
+let diveRAF=null,diveOn=false;const DV={};
+function diveStop(){diveOn=false;if(diveRAF)cancelAnimationFrame(diveRAF);diveRAF=null}
+function diveReady(){diveStop();const c=$('dive'),x=c.getContext('2d');x.fillStyle='#0b4f7a';x.fillRect(0,0,800,500);x.fillStyle='#fff';x.font='700 34px Tajawal,sans-serif';x.textAlign='center';x.fillText('🤿 غواص اللؤلؤ',400,220);x.font='22px Tajawal,sans-serif';x.fillText('اضغط «ابدأ الغوص»',400,270)}
+$('divego').onclick=()=>{diveStop();const little=ageSel==='3-6',big=ageSel==='11+';
+ Object.assign(DV,{y:60,vy:0,air:100,pearls:0,t:0,end:little?75:60,hold:false,loss:little?.18:big?.42:.3,
+  oys:Array.from({length:7},(_,i)=>({x:90+i*105,y:440+Math.random()*20,open:Math.random()<.6,cd:0})),
+  jel:Array.from({length:little?1:big?4:2},()=>({x:Math.random()*800,y:160+Math.random()*220,dx:(Math.random()<.5?-1:1)*(little?.6:1.2)})),
+  x:400,dir:1,fish:Array.from({length:5},()=>({x:Math.random()*800,y:120+Math.random()*300,s:.5+Math.random()}))});
+ diveOn=true;let last=performance.now();const c=$('dive'),g=c.getContext('2d');
+ const step=now=>{if(!diveOn)return;const dt=Math.min(.05,(now-last)/1000);last=now;DV.t+=dt;
+  DV.vy+=(DV.hold?260:-220)*dt;DV.vy=Math.max(-160,Math.min(180,DV.vy));DV.y=Math.max(60,Math.min(450,DV.y+DV.vy*dt));
+  DV.x+=DV.dir*120*dt;if(DV.x<40||DV.x>760)DV.dir*=-1;
+  if(DV.y>75)DV.air-=DV.loss*60*dt;else DV.air=Math.min(100,DV.air+45*dt);
+  DV.oys.forEach(o=>{o.cd-=dt;if(o.cd<=0&&!o.open){o.open=Math.random()<.01}if(o.open&&Math.abs(o.x-DV.x)<38&&Math.abs(o.y-DV.y)<40){o.open=false;o.cd=4;DV.pearls++}});
+  DV.jel.forEach(j=>{j.x+=j.dx;if(j.x<20||j.x>780)j.dx*=-1;if(Math.abs(j.x-DV.x)<34&&Math.abs(j.y-DV.y)<34){DV.air-=30*dt*3}});
+  g.fillStyle='#87d3ff';g.fillRect(0,0,800,60);const gr=g.createLinearGradient(0,60,0,500);gr.addColorStop(0,'#1679b5');gr.addColorStop(1,'#08304f');g.fillStyle=gr;g.fillRect(0,60,800,440);
+  g.fillStyle='#e8cf8f';g.fillRect(0,470,800,30);g.font='40px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('⛵',90,38);
+  DV.fish.forEach(f=>{f.x-=f.s;if(f.x<-20)f.x=820;g.font='26px sans-serif';g.fillText('🐟',f.x,f.y)});
+  DV.oys.forEach(o=>{g.font='34px sans-serif';g.fillText('🦪',o.x,o.y);if(o.open){g.fillStyle='#fff';g.beginPath();g.arc(o.x,o.y-14,7,0,7);g.fill()}});
+  DV.jel.forEach(j=>{g.font='34px sans-serif';g.fillText('🪼',j.x,j.y)});
+  g.save();g.translate(DV.x,DV.y);if(DV.dir<0)g.scale(-1,1);g.font='46px sans-serif';g.fillText('🤿',0,0);g.restore();
+  g.fillStyle='#0008';g.fillRect(560,14,220,20);g.fillStyle=DV.air>30?'#5fd38d':'#e8483b';g.fillRect(560,14,2.2*Math.max(0,DV.air),20);g.fillStyle='#fff';g.font='700 18px Tajawal,sans-serif';g.textAlign='right';g.fillText('النفس',548,24);
+  g.textAlign='left';g.fillText('🫧 لؤلؤ: '+ar(DV.pearls)+'   ⏱ '+ar(Math.max(0,Math.ceil(DV.end-DV.t))),150,24);
+  if(DV.air<=0||DV.t>=DV.end){diveStop();g.fillStyle='#000a';g.fillRect(0,0,800,500);g.fillStyle='#fff';g.textAlign='center';g.font='700 36px Tajawal,sans-serif';g.fillText(DV.air<=0?'نفد النفس! اصعد أبكر في المرة القادمة':'انتهى الوقت!',400,220);g.fillText('جمعت '+ar(DV.pearls)+' لؤلؤة',400,280);
+   $('gmsg').textContent='جمعت '+ar(DV.pearls)+' لؤلؤة!';if(DV.pearls>=3){earn('g-dive','غواص اللؤلؤ','games');chUI()}return}
+  diveRAF=requestAnimationFrame(step)};diveRAF=requestAnimationFrame(step)};
+(()=>{const c=$('dive'),on=e=>{e.preventDefault();DV.hold=true},off=()=>{DV.hold=false};c.addEventListener('pointerdown',on);addEventListener('pointerup',off);c.addEventListener('pointerleave',off);
+ addEventListener('keydown',e=>{if(e.code==='Space'&&diveOn){e.preventDefault();DV.hold=true}});addEventListener('keyup',e=>{if(e.code==='Space')DV.hold=false})})();
+/* shadow match for the little ones */
+const SHI=['🐪','🌴','⛵','🏮','🐚','🐟','☕','🌙','🦜','🐢','🍉','🧳'];let shN=0,shOk=0,shAns='';
+function shStart(){shN=0;shOk=0;shNext()}
+function shNext(){if(shN>=6){$('shq').textContent='⭐';$('shq').style.filter='none';$('sho').innerHTML='';$('shs').textContent='';$('gmsg').textContent='أحسنت! عرفت '+ar(shOk)+' من ٦ ظلال.';if(shOk>=4){earn('g-shadow','وين ظلي؟','games');chUI()}return}
+ const opts=[...SHI].sort(()=>Math.random()-.5).slice(0,ageSel==='3-6'?3:4);shAns=opts[Math.floor(Math.random()*opts.length)];
+ $('shq').style.filter='brightness(0)';$('shq').textContent=shAns;$('sho').innerHTML=opts.map(o=>`<button type="button" data-s="${o}" aria-label="صورة">${o}</button>`).join('');$('shs').textContent=ar(shN+1)+' من ٦'}
+$('sho').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s===shAns){b.classList.add('ok');$('shq').style.filter='none';shOk+=b.dataset.tried?0:1;$('gmsg').textContent='صحيح! 🎉';shN++;setTimeout(shNext,900)}else{b.classList.add('bad');$('sho').querySelectorAll('button').forEach(x=>x.dataset.tried=1);$('gmsg').textContent='حاول مرة ثانية!';setTimeout(()=>b.classList.remove('bad'),500)}};
 function gamesForAge(){const little=ageSel==='3-6';
  $('gtabs').querySelector('[data-g="match"]').hidden=little;$('gtabs').querySelector('[data-g="order"]').hidden=little;
  $('gmem').querySelector('p').textContent=little?'👆 اقلب بطاقتين... وابحث عن الصورتين المتشابهتين!':'اقلب بطاقتين في كل مرة، وابحث عن الأزواج المتشابهة من شنطة الحبايب.';
@@ -1781,17 +2227,18 @@ function gamesForAge(){const little=ageSel==='3-6';
 memStart();
 
 /* views: visitor / parent / kid / admin */
-const VIEWS={visitor:['top','library','vote','schools','creators','proof','parent'],parent:['parent','library','mybook','schools'],kid:['kidhome','story','colour','quiz','games','challenge','kitchen','phrases','penpal','vote'],admin:[]};
-const NAV={visitor:[['#top','الرئيسية'],['#library','الحكايات'],['#vote','صوت معنا'],['#creators','قدم قصتك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
- parent:[['#parent','حسابي وأطفالي'],['#library','المكتبة'],['#mybook','كتابي أنا'],['#schools','عروض للمدارس']],kid:[],
- admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم قصتك'],['#proof','المدققون']]};
+const VIEWS={visitor:['top','library','vote','schools','creators','proof','parent'],parent:['parent','library','mybook','creators','schools'],kid:['kidhome','story','colour','quiz','games','challenge','kitchen','phrases','penpal','vote'],admin:[]};
+const NAV={visitor:[['#top','الرئيسية'],['#library','الحكايات'],['#activities','فعاليات الحكاية'],['#vote','صوت معنا'],['#creators','قدم إبداعك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
+ parent:[['#parent','حسابي وأطفالي'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#mybook','كتابي أنا'],['#creators','قدم إبداعك'],['#schools','عروض للمدارس']],kid:[],
+ admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
 const TILES=[['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3']];
 $('tiles').innerHTML=TILES.map(([k,i,l,c])=>`<button class="tile" data-go="${k}" style="background:${c}"><span aria-hidden="true">${i}</span>${l}</button>`).join('');
 let view='visitor',kscreen=null,isAdmin=false;
 const allSecs=[...document.querySelectorAll('section[id],div.hero#top')];
 allSecs.forEach(el=>el.dataset.v='1');
 function show(){document.body.className='v-'+view;
- const h=location.hash.slice(1);
+ const h=location.hash.slice(1).split('/')[0];
+ if(h==='activities'&&view!=='kid'&&view!=='admin'){history.replaceState(null,'','#');goKid(null);return}
  let list;
  if(view==='kid')list=kscreen?[kscreen]:['kidhome'];
  else{const pages=view==='admin'?allSecs.map(x=>x.id):VIEWS[view];
@@ -1806,7 +2253,7 @@ function show(){document.body.className='v-'+view;
  if(view==='admin'){try{compUI();oreqUI()}catch(_){}}
  try{pinGate()}catch(_){}$('parBtn').textContent=PAR?'حسابي':'سجل هنا';
  $('owner').hidden=!(view==='admin'&&ownerOK)&&!(view==='admin'&&isAdmin&&cur==='owner');
- try{$('viewsw').value=view}catch(e){}}
+ try{$('viewsw').value=(persona&&persona!=='admin'&&view!=='admin')?persona:view}catch(e){}try{signUI()}catch(_){}try{const sg=$('stguest');if(sg){const g=!store.get('hk-parent',null)&&!window.__admin;sg.hidden=!g;sg.style.display=g?'flex':'none'}}catch(_){}}
 addEventListener('hashchange',()=>{if(view!=='kid'){show();scrollTo({top:0})}});
 function goKid(screen){view='kid';kscreen=screen||null;if(screen==='games')gamesForAge();if(screen==='colour')setMode(modeFor(ageSel));if(screen==='kitchen')drawKitchen();show();scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
@@ -1816,14 +2263,28 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
 $('kbmenu').onclick=()=>goKid(null);
 $('kbhome').onclick=()=>{view='visitor';kscreen=null;history.replaceState(null,'',location.pathname+'#top');show();scrollTo({top:0})};
 $('kbback').onclick=()=>{kscreen=null;goSignup()};
-$('tryBtn').onclick=()=>goKid(null);
+$('tryBtn').onclick=()=>goKid('story');
+$('stgo').onclick=()=>goSignup();
 $('parBtn').onclick=()=>{view='visitor';location.hash='parent';show();scrollTo({top:0})};
-$('viewsw').onchange=()=>{view=$('viewsw').value;kscreen=null;history.replaceState(null,'',location.pathname+(view==='admin'?'#owner':''));show();scrollTo({top:0})};
+let persona='admin';
+function setPersona(v){persona=v;const L=localStorage;
+ try{if(L.getItem('hk-real-saved')!=='1'){L.setItem('hk-real-parent',L.getItem('hk-parent')||'');L.setItem('hk-real-creator',L.getItem('hk-creator')||'');L.setItem('hk-real-saved','1')}}catch(_){}
+ const rp=L.getItem('hk-real-parent'),rc=L.getItem('hk-real-creator');
+ const put=(k,val)=>{if(val)L.setItem(k,val);else L.removeItem(k)};
+ if(v==='admin'||v==='kid'){put('hk-parent',rp);put('hk-creator',rc);L.removeItem('hk-real-saved')}
+ else if(v==='visitor'){L.removeItem('hk-parent');L.removeItem('hk-creator')}
+ else{const plan=v.slice(2);put('hk-parent',JSON.stringify({n:'تجربة المالك',e:'demo@kidsmajlis.com',plan,demo:1}));put('hk-creator',plan==='writer'?JSON.stringify({n:'تجربة المالك',e:'demo@kidsmajlis.com',p:'-',c:'البحرين',y:1985,r:'كاتب أو كاتبة',b:'حساب تجربة',l:'',at:Date.now(),demo:1}):rc)}
+ PAR=store.get('hk-parent',null);window.__admin=(v==='admin');
+ view=v==='admin'?'admin':v==='kid'?'kid':v==='visitor'?'visitor':'parent';kscreen=null;
+ try{kidsUI();crUI();shelf();voteUI()}catch(_){}
+ history.replaceState(null,'',location.pathname+(view==='admin'?'#owner':view==='parent'?(v==='p:writer'?'#creators':'#parent'):''));show();scrollTo({top:0})}
+$('viewsw').onchange=()=>setPersona($('viewsw').value);
 let ownerOK=false;
 function enableAdmin(){isAdmin=true;window.__admin=true;$('viewsw').classList.add('on');try{chUI()}catch(e){}}
 if(location.hash==='#admin'){enableAdmin();view='admin'}
 show();
 (async()=>{try{const db=await dbP;if(!db)return;await db.collection('analytics').get();ownerOK=true;enableAdmin();show()}catch(e){}})();
+(async()=>{try{if(!onWeb)return;const w=await (await fetch('/api/db/whoami')).json();if(w.viewer&&!w.owner){window.__viewer=true;const cur=store.get('hk-parent',null);if(!cur||cur.plan!=='viewer'){store.set('hk-parent',{n:(w.name||'فريق مجلس الصغار').split('@')[0],e:w.name||'',plan:'viewer'})}PAR=store.get('hk-parent',null);if(view==='visitor'){view='parent'}try{kidsUI();shelf()}catch(_){}show()}}catch(_){}})();
 
 
 /* founding seats: active vs dormant, raffle for freed seats */
