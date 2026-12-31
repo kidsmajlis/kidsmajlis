@@ -142,6 +142,109 @@ module.exports = async function (context, req) {
       catch (e) { if (e.statusCode === 412) return send(409, { error: "updated", ...chainView(fromEntity(await client().getEntity("chains", id)), req) }); throw e; }
       return send(200, chainView(c, req));
     }
+
+    // ---- family / teen accounts: stored with us (Table Storage), so they work on any device ----
+    const C = require("crypto");
+    const sha = x => C.createHash("sha256").update(String(x)).digest("hex");
+    const slow = (ph, salt) => new Promise((ok, no) => C.scrypt(String(ph), salt, 32, (e, k) => e ? no(e) : ok(k.toString("hex"))));
+    const tokenOf = async req => { const t = String(req.headers["x-hk-token"] || ""); if (!/^[a-f0-9]{64}$/.test(t)) return null;
+      const d = await readDoc("tokens", sha(t)); if (!d || d.exp < Date.now()) return null; return d.acc; };
+    const newToken = async acc => { const t = C.randomBytes(32).toString("hex"); await client().upsertEntity(toEntity("tokens", sha(t), { acc, exp: Date.now() + 1000 * 60 * 60 * 24 * 60 }), "Replace"); return t; };
+    if (op === "acsignup" && req.method === "POST") {
+      const b = req.body || {}; const email = String(b.email || "").trim().toLowerCase(), user = String(b.user || "").trim().toLowerCase(), ph = String(b.ph || "");
+      if (!/^[^@\s]{1,64}@[^@\s]{1,190}\.[a-z]{2,}$/.test(email)) return send(400, { error: "bad email" });
+      if (!/^[a-f0-9]{64}$/.test(ph)) return send(400, { error: "bad password" });
+      if (user && !/^[a-z0-9._-]{3,30}$/.test(user)) return send(400, { error: "bad username" });
+      const kind = ["parent", "teen", "writer", "school"].includes(b.kind) ? b.kind : "parent";
+      if (kind === "teen" && !(+b.age >= 13)) return send(400, { error: "teen accounts are 13+" });
+      const id = sha("e:" + email); if (await readDoc("accounts", id)) return send(409, { error: "email taken" });
+      if (user && await readDoc("unames", sha("u:" + user))) return send(409, { error: "username taken" });
+      const salt = C.randomBytes(16).toString("hex");
+      await client().upsertEntity(toEntity("accounts", id, { email, user, kind, plan: String(b.plan || "").slice(0, 20), salt, h: await slow(ph, salt), at: Date.now() }), "Replace");
+      if (user) await client().upsertEntity(toEntity("unames", sha("u:" + user), { id }), "Replace");
+      return send(200, { token: await newToken(id), email, user, kind });
+    }
+    if (op === "aclogin" && req.method === "POST") {
+      const b = req.body || {}; const who = String(b.id || "").trim().toLowerCase(), ph = String(b.ph || "");
+      let id = who.includes("@") ? sha("e:" + who) : (await readDoc("unames", sha("u:" + who)) || {}).id;
+      const a = id && await readDoc("accounts", id);
+      if (!a || !/^[a-f0-9]{64}$/.test(ph) || (await slow(ph, a.salt)) !== a.h) return send(401, { error: "wrong login" });
+      return send(200, { token: await newToken(id), email: a.email, user: a.user, kind: a.kind, plan: a.plan });
+    }
+    if (op === "acme" && req.method === "GET") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const a = await readDoc("accounts", id) || {}; return send(200, { email: a.email, user: a.user, kind: a.kind, plan: a.plan });
+    }
+    if (op === "acput" && req.method === "POST") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const b = req.body || {}; const key = String(b.key || ""); if (!/^[a-z0-9-]{1,48}$/.test(key)) return send(400, { error: "bad key" });
+      await client().upsertEntity(toEntity("udata", id.slice(0, 40) + "_" + key, { v: b.data, at: Date.now() }), "Replace");
+      return send(200, { ok: true });
+    }
+    if (op === "acget" && req.method === "GET") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const key = String(req.query.key || ""); if (!/^[a-z0-9-]{1,48}$/.test(key)) return send(400, { error: "bad key" });
+      const d = await readDoc("udata", id.slice(0, 40) + "_" + key); return send(200, { exists: !!d, data: d ? d.v : null });
+    }
+    if (op === "acout" && req.method === "POST") {
+      const t = String(req.headers["x-hk-token"] || ""); if (/^[a-f0-9]{64}$/.test(t)) { try { await client().deleteEntity("tokens", sha(t)); } catch (e) {} }
+      return send(200, { ok: true });
+    }
+
+    // ---- friends: families/teens connect by email; kids send only fixed phrases and their own drawings ----
+    const FR_PHRASES = ["السلام عليكم","وعليكم السلام","صباح الخير","صباح النور","مساء الخير","شلونك؟","الحمد لله، بخير","مشكور","العفو","تصبح على خير","وانت من أهل الخير","عساك على القوة","الله يقويك","مبروك","الله يبارك فيك","اشتقت لك","شوف رسمتي!","رسمتك حلوة","يلا نلعب","عيدك مبارك","رمضان كريم"];
+    const me40 = id => id.slice(0, 40);
+    if (op === "frreq" && req.method === "POST") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const b = req.body || {}; const email = String(b.email || "").trim().toLowerCase();
+      const to = sha("e:" + email); if (to === id) return send(400, { error: "self" });
+      if (!await readDoc("accounts", to)) return send(404, { error: "no account" });
+      const a = await readDoc("accounts", id) || {};
+      const kid = String(b.kid || "").slice(0, 20), name = String(b.name || "").slice(0, 20);
+      await client().upsertEntity(toEntity("frreq", me40(to) + "_" + C.randomBytes(6).toString("hex"), { from: id, fromKind: a.kind, kid, name, at: Date.now() }), "Replace");
+      return send(200, { ok: true });
+    }
+    if (op === "frlist" && req.method === "GET") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const pre = me40(id) + "_"; const reqs = [], fr = [];
+      for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'frreq' and RowKey ge '${pre}' and RowKey lt '${me40(id)}~'` } })) { const d = fromEntity(e); reqs.push({ rid: e.rowKey, kid: d.kid, name: d.name, at: d.at }); }
+      for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'friends' and RowKey ge '${pre}' and RowKey lt '${me40(id)}~'` } })) { const d = fromEntity(e); fr.push({ fid: e.rowKey, myKid: d.myKid, name: d.otherName, at: d.at }); }
+      return send(200, { requests: reqs, friends: fr, phrases: FR_PHRASES });
+    }
+    if (op === "fracc" && req.method === "POST") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const b = req.body || {}; const rid = String(b.rid || ""); if (!rid.startsWith(me40(id) + "_")) return send(403, { error: "not yours" });
+      const r = await readDoc("frreq", rid); if (!r) return send(404, { error: "gone" });
+      const myKid = String(b.kid || "").slice(0, 20), myName = String(b.myName || myKid).slice(0, 20);
+      const tag = C.randomBytes(5).toString("hex");
+      await client().upsertEntity(toEntity("friends", me40(id) + "_" + tag, { other: r.from, otherTag: tag, myKid, otherKid: r.kid, otherName: r.name || r.kid || "صديق", at: Date.now() }), "Replace");
+      await client().upsertEntity(toEntity("friends", me40(r.from) + "_" + tag, { other: id, otherTag: tag, myKid: r.kid, otherKid: myKid, otherName: myName || "صديق", at: Date.now() }), "Replace");
+      try { await client().deleteEntity("frreq", rid); } catch (e) {}
+      return send(200, { ok: true });
+    }
+    if (op === "frno" && req.method === "POST") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const rid = String((req.body || {}).rid || ""); const fid = String((req.body || {}).fid || "");
+      if (rid.startsWith(me40(id) + "_")) { try { await client().deleteEntity("frreq", rid); } catch (e) {} }
+      if (fid.startsWith(me40(id) + "_")) { const f = await readDoc("friends", fid); try { await client().deleteEntity("friends", fid); } catch (e) {} if (f) { try { await client().deleteEntity("friends", me40(f.other) + "_" + f.otherTag); } catch (e) {} } }
+      return send(200, { ok: true });
+    }
+    if (op === "frsend" && req.method === "POST") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const b = req.body || {}; const fid = String(b.fid || ""); if (!fid.startsWith(me40(id) + "_")) return send(403, { error: "not a friend" });
+      const f = await readDoc("friends", fid); if (!f) return send(404, { error: "not a friend" });
+      let msg = { from: f.myKid || "", to: f.otherKid || "", at: Date.now() };
+      if (b.type === "phrase") { const i = +b.i; if (!(i >= 0 && i < FR_PHRASES.length)) return send(400, { error: "bad phrase" }); msg.text = FR_PHRASES[i]; }
+      else if (b.type === "drawing") { const img = String(b.img || ""); if (!/^data:image\/(png|jpeg);base64,/.test(img) || img.length > 420000) return send(400, { error: "bad drawing" }); msg.img = img; }
+      else return send(400, { error: "bad type" });
+      await client().upsertEntity(toEntity("inbox", me40(f.other) + "_" + Date.now() + "_" + C.randomBytes(3).toString("hex"), msg), "Replace");
+      return send(200, { ok: true });
+    }
+    if (op === "frinbox" && req.method === "GET") {
+      const id = await tokenOf(req); if (!id) return send(401, { error: "signed out" });
+      const out = []; for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'inbox' and RowKey ge '${me40(id)}_' and RowKey lt '${me40(id)}~'` } })) out.push(fromEntity(e));
+      return send(200, { messages: out.sort((a, b) => b.at - a.at).slice(0, 60) });
+    }
     return send(404, { error: "unknown" });
   } catch (e) {
     context.log.error(e);
