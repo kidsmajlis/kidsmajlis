@@ -139,6 +139,47 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
 .chopts button span{font-size:34px}.chopts button small{color:var(--grape);font-weight:800}
 .chopts button:disabled{color:inherit;opacity:1}.chopts button[aria-pressed=true]{background:#e9fbe9;border-color:#5bbf6a;cursor:default}.chopts button[aria-pressed=true] small{color:#2e8b3d}</style>
 <style>.sct{margin:18px 0 6px}#sct{width:100%;min-height:48px;font:inherit;border-radius:14px;border:2px solid #ddd;padding:8px}</style>
+<style>.curstory{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid var(--gold);border-radius:22px;padding:10px 14px;margin:6px 0 10px;max-width:520px}
+.curstory img{width:74px;height:74px;object-fit:cover;border-radius:14px}.curstory small{display:block;color:var(--grape);font-weight:800}
+.curstory select{font:inherit;font-size:24px;font-weight:800;border:0;background:none;color:#22304a;min-height:44px;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<style>
+#parent{background:#f7f8fb!important;color:#1d2a44}
+#parent h2{color:#1d2a44;font-size:32px}#parent h2::after{display:none}
+#parent .joinwrap{background:#fff!important;color:#1d2a44;border:1px solid #dfe3ec;box-shadow:0 4px 18px #1d2a4410}
+#parent .joinwrap h3,#parent .joinwrap .pr{color:#1d2a44}
+#parent .joinwrap > .box{background:#fdf8ea!important;border:1px solid #e9d9a6!important;color:#1d2a44!important}
+#parent .joinwrap > .box h3{color:#8a6a12!important}
+#parent .plan{background:#fff;border:1px solid #dfe3ec;color:#1d2a44;border-radius:16px;box-shadow:none}
+#parent .plan.top{border:2px solid #1f55b3}
+#parent .plan .pr{color:#1f55b3;font-size:34px}
+#parent .box{border:1px solid #dfe3ec;border-radius:16px;box-shadow:none}
+#parent .btn{border-radius:12px;box-shadow:none;border:0;background:#1f55b3;color:#fff}
+#parent .btn.alt{background:#fff;color:#1f55b3;border:1.5px solid #1f55b3}
+#parent .chips button{border-radius:10px;border:1.5px solid #cfd6e4;background:#fff;box-shadow:none}
+#parent .chips button[aria-pressed=true]{background:#eaf1ff;border-color:#1f55b3;color:#1f55b3}
+#parent input{border:1px solid #cfd6e4;border-radius:10px}
+#parent .note{color:#5a667d}
+</style>
+<style>.save{display:inline-block;background:#e6f6ea;color:#2e8b3d;border-radius:8px;padding:1px 8px;font-size:14px}</style>
+<style>
+#schools{background:#f7f8fb!important;color:#1d2a44}
+#schools h2{color:#1d2a44;font-size:32px}#schools h2::after{display:none}
+#schools .who span{background:#fff;color:#1f55b3;border:1px solid #cfd6e4;box-shadow:none;border-radius:10px}
+#schools .plan{background:#fff;border:1px solid #dfe3ec;color:#1d2a44;border-radius:16px;box-shadow:none}
+#schools .plan h3{color:#1d2a44}#schools .plan.top{border:2px solid #1f55b3}
+#schools .plan .pr{color:#1f55b3;font-size:34px}#schools .plan .pr span{color:#5a667d}
+#schools .feat>div{background:#fff;border:1px solid #dfe3ec;border-inline-start:4px solid #1f55b3;border-radius:12px;box-shadow:none}
+#schools .box{border:1px solid #dfe3ec;border-radius:16px;box-shadow:none}
+#schools .btn{border-radius:12px;box-shadow:none;border:0;background:#1f55b3;color:#fff}
+#schools .btn.alt{background:#fff;color:#1f55b3;border:1.5px solid #1f55b3}
+#schools input,#schools select{border:1px solid #cfd6e4;border-radius:10px}
+#schools .note{color:#5a667d}
+</style>
+<style>.apitem{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #eef0f5}
+.apitem>span:first-child{font-weight:700;min-width:150px}.apstate{flex:1;color:#a0661a;font-size:14px}.apstate.ok{color:#2e8b3d}
+.apitem .btn{min-height:40px;padding:6px 14px;font-size:15px}.aprow{display:flex;gap:10px;align-items:baseline}</style>
+<style>.apletter{margin-top:14px;padding-top:12px;border-top:1px solid #eef0f5}.apletter input{width:100%;min-height:44px}</style>
 </head>
 <body>
 
@@ -173,7 +214,7 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <p>قصص عربية مصورة للأطفال من ٣ سنوات فأكثر، من الخليج إلى المحيط. شاهد، واستمع، واقرأ، ثم العب وتعلم.</p>
 <div class="acts"><button class="btn" id="tryBtn">جرب الحكاية الأولى مجانا</button><button class="btn alt" id="parBtn">سجل هنا</button><button id="bedBtn" hidden></button></div>
 </div>
-<div class="pic"><span class="som">حكاية الشهر</span><img src="book/p01.jpg" alt="غلاف شنطة الحبايب: دانة وعبد الله أمام الشنطة القديمة"></div>
+<div class="pic"><span class="som">حكاية الشهر</span><img src="p01.jpg" alt="غلاف شنطة الحبايب: دانة وعبد الله أمام الشنطة القديمة"></div>
 </div></div>
 
 <style>
@@ -226,10 +267,10 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <section id="parent"><div class="wrap">
 <h2>سجل هنا</h2>
 <div class="joinwrap" id="joinwrap">
-<p>الحكاية الأولى مجانية للأبد. والعائلات الأولى تحصل على سعر المؤسسين، ثابتا لا يرتفع.</p>
+<p>الحكاية الأولى مجانية للأبد. وأول ١٠٠ عائلة تحصل على كل شيء مجانا.</p>
 <div class="box" style="background:var(--night2);border-color:var(--gold2);color:#fff;margin:18px 0">
 <h3 style="color:var(--gold2)">العائلات المؤسسة: أول ١٠٠ عائلة مجانا للأبد</h3>
-<p>١٠٠ عائلة تحصل على كل شيء مجانا مدى الحياة، مع شارة «عائلة مؤسسة». المقعد مجاني مدى الحياة ما دمتم تستخدمون الموقع. إذا غبتم ٦٠ يوما نرسل لكم تذكيرا، ولكم ٣٠ يوما للعودة. بعدها يعود المقعد إلى السحب لعائلة من قائمة الانتظار. اختاروا «عائلة مؤسسة» عند إنشاء الحساب بالأسفل. إذا امتلأت المقاعد تدخلون قائمة الانتظار والسحب القادم.</p>
+<p>١٠٠ عائلة تحصل على كل شيء مجانا مدى الحياة، مع شارة «عائلة مؤسسة». <b>الشرط الوحيد: أن تدخلوا الموقع مرة واحدة على الأقل كل ٦ أشهر.</b> لا نرسل لكم تذكيرات ولا رسائل. إذا مرت ٦ أشهر بلا دخول، يعود المقعد إلى السحب لعائلة من قائمة الانتظار. اختاروا «عائلة مؤسسة» عند إنشاء الحساب بالأسفل. إذا امتلأت المقاعد تدخلون قائمة الانتظار والسحب القادم.</p>
 <form id="fff" style="display:none">
 <div style="flex:1 1 200px"><label for="ffn" style="color:#fff">اسم العائلة</label><input id="ffn" required></div>
 <div style="flex:1 1 220px"><label for="ffe" style="color:#fff">البريد الإلكتروني</label><input id="ffe" type="email" required></div>
@@ -238,12 +279,10 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <p id="ffmsg" role="status" style="color:#fff"></p>
 </div>
 <div class="plans">
-<div class="plan"><h3>مجانا، للأبد</h3><div class="pr">٠</div><ul><li>الحكاية الأولى كاملة: فيديو وصوت وكتاب</li><li>تلوين واختبار الحكاية الأولى</li><li>لؤلؤتي: أعمال طيبة كل يوم</li></ul><a class="btn alt" href="#paf" data-pick="free">اختر هذه الخطة</a></div>
-<div class="plan top"><h3>العضو المؤسس</h3><div class="pr">١٫٥ د.ب <span style="font-size:18px">/ شهريا</span></div><p style="margin:0">لأوائل العائلات فقط. السعر ثابت لك ما دمت مشتركا، حتى لو ارتفع السعر لاحقا.</p><ul><li>كل الحكايات كاملة مع كل الأنشطة</li><li>حكاية جديدة كل شهر</li><li>حتى ٤ أطفال، ولكل طفل لؤلؤته وشهادته</li></ul><a class="btn" href="#paf" data-pick="found">اختر هذه الخطة</a></div>
-<div class="plan"><h3>العائلة</h3><div class="pr">٣ د.ب <span style="font-size:18px">/ شهريا</span></div><ul><li>السعر العادي بعد انتهاء مقاعد المؤسسين</li><li>حتى ٤ أطفال بسعر واحد</li><li>كل طفل إضافي بنصف دينار</li></ul><a class="btn alt" href="#paf" data-pick="family">اختر هذه الخطة</a></div>
-<div class="plan"><h3>المدارس</h3><div class="pr">حسب عدد الطلاب</div><ul><li>كل المحتوى لكل الصف</li><li>دليل المعلم وخطة درس لكل حكاية</li><li>متابعة تقدم الطلاب</li></ul><a class="btn alt" href="#schools">للمدارس والمعاهد</a></div>
+<div class="plan"><h3>مجانا دائما</h3><div class="pr">٠ د.ب</div><ul><li>الحكاية الأولى كاملة: فيديو وصوت وكتاب</li><li>تلوين واختبار الحكاية الأولى</li><li>لؤلؤتي: أعمال طيبة كل يوم</li></ul><a class="btn alt" href="#paf" data-pick="free">اختر هذه الخطة</a></div>
+<div class="plan top"><h3>العائلة</h3><div class="pr">١٫٥ د.ب <span style="font-size:18px">/ شهريا</span></div><p style="margin:0;font-weight:700">أو ١٢ د.ب للسنة كاملة إذا دفعتم مرة واحدة <span class="save">وفروا الثلث</span></p><ul><li>كل الحكايات كاملة مع كل الأنشطة</li><li>حكاية جديدة كل شهر</li><li>حتى ٤ أطفال، ولكل طفل لؤلؤته وشهادته</li><li>كل طفل إضافي بعد الرابع: نصف دينار شهريا، أو ٤ د.ب للسنة</li><li>يمكنكم الإلغاء في أي وقت</li></ul><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#paf" data-pick="year">١٢ د.ب سنويا</a><a class="btn alt" href="#paf" data-pick="month">١٫٥ د.ب شهريا</a></div></div>
 </div>
-<p class="note" style="margin-top:14px">الأسعار مقترحة للتجربة، والدفع لم يربط بعد.</p>
+<p class="note" style="margin-top:14px">الأسعار مقترحة للتجربة، والدفع لم يربط بعد. للمدارس والمعاهد: <a href="#schools">عروض للمدارس</a>.</p>
 <p id="subnote" class="note" role="status"></p>
 </div>
 <h2 style="margin-top:26px">حساب ولي الأمر</h2>
@@ -254,7 +293,7 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <label for="pan">اسمك</label><input id="pan" required autocomplete="name">
 <label for="pae">بريدك الإلكتروني</label><input id="pae" type="email" required autocomplete="email">
 <label for="pay">سنة ميلادك</label><input id="pay" type="number" inputmode="numeric" required min="1920">
-<label>خطتك</label><div class="chips" id="paplanpick" role="radiogroup"><button type="button" data-p="found" aria-pressed="true">عائلة مؤسسة (أول ١٠٠ مجانا)</button><button type="button" data-p="free" aria-pressed="false">مجاني: الحكاية الأولى</button><button type="button" data-p="family" aria-pressed="false">العائلة: ٣ د.ب شهريا</button></div>
+<label>خطتك</label><div class="chips" id="paplanpick" role="radiogroup"><button type="button" data-p="found" aria-pressed="true">عائلة مؤسسة (أول ١٠٠ مجانا)</button><button type="button" data-p="free" aria-pressed="false">مجاني: الحكاية الأولى</button><button type="button" data-p="year" aria-pressed="false">العائلة: ١٢ د.ب سنويا</button><button type="button" data-p="month" aria-pressed="false">العائلة: ١٫٥ د.ب شهريا</button></div>
 <label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px"><input type="checkbox" id="paok" required style="width:28px;height:28px;flex:none">أؤكد أنني ولي أمر الطفل، وأوافق على شروط الاستخدام وسياسة الخصوصية.</label>
 <button class="btn">أنشئ الحساب</button>
 <p id="pamsg" role="status"></p>
@@ -271,6 +310,8 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <p id="kph" role="status" style="font-weight:800;color:var(--grape);margin:10px 0 0"></p>
 </div>
 <p class="note">كل طفل له ملفه ولؤلؤته. يكفي الاسم الأول، ولا نطلب صورته أو اسم عائلته.</p>
+<div class="box emailpref" id="emailpref"><h3>رسائل البريد</h3><p class="note">لا نرسل أي رسائل للعائلات المجانية. للعائلات المشتركة نرسل فقط ما يخص الاشتراك والحكايات الجديدة، وكل رسالة فيها رابط «أوقفوا الرسائل».</p>
+<label style="display:flex;gap:10px;align-items:center;font-weight:700;min-height:48px"><input type="checkbox" id="paemail" style="width:26px;height:26px;flex:none">أريد أن تصلني رسائل عن الحكايات الجديدة</label><p id="paemmsg" class="note" role="status"></p></div>
 <button class="btn" id="paplay" style="margin-top:8px;font-size:20px">▶ افتح صفحة الطفل</button> <button class="btn alt" id="paout" style="margin-top:8px">تسجيل الخروج</button>
 </div>
 </div>
@@ -313,9 +354,10 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .gmsg{font-size:22px;font-weight:800;color:var(--grape);min-height:1.6em;margin-top:12px}
 </style>
-<div class="kidbar" id="kidbar"><div class="wrap"><b id="kbname"></b><button class="btn alt" id="kbmenu">📚 خيارات الحكاية</button><button class="btn alt" id="kbhome">🏠 الرئيسية</button><button class="btn alt" id="kbback">رجوع لحساب الأهل</button></div></div>
+<div class="kidbar" id="kidbar"><div class="wrap"><b id="kbname"></b><button class="btn alt" id="kbmenu">📚 فعاليات الحكاية</button><button class="btn alt" id="kbhome">🏠 الرئيسية</button><button class="btn alt" id="kbback">رجوع لحساب الأهل</button></div></div>
 <section id="kidhome"><div class="wrap">
 <h2 id="khhi">أهلا يا بطل!</h2>
+<div class="curstory"><img src="p01.jpg" alt="" id="csimg"><div><small>فعاليات الحكاية</small><label for="cssel" class="sr">اختر الحكاية</label><select id="cssel"></select></div></div>
 <p id="khsub">ماذا تريد أن تفعل اليوم؟</p>
 <div class="tiles" id="tiles"></div>
 </div></section>
@@ -328,12 +370,12 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <button role="tab" aria-selected="false" data-p="listen">🎧 استمع</button>
 <button role="tab" aria-selected="false" data-p="read">📖 اقرأ</button>
 <div class="daynight" id="bedStory" role="group" aria-label="نهارا أو وقت النوم"><button data-n="0" aria-pressed="true">☀️ نهارا</button><button data-n="1" aria-pressed="false">🌙 وقت النوم</button></div></div>
-<div class="panel" id="watch"><video controls preload="metadata" poster="book/p01.jpg" src="story1.mp4"></video></div>
-<div class="panel" id="listen" hidden><div class="audio"><img src="book/p05.jpg" alt=""><div><h3>نسخة صوتية للسيارة أو للبيت</h3><audio controls preload="none" src="story1.mp3"></audio></div></div></div>
+<div class="panel" id="watch"><video controls preload="metadata" poster="p01.jpg" src="story1.mp4"></video></div>
+<div class="panel" id="listen" hidden><div class="audio"><img src="p05.jpg" alt=""><div><h3>نسخة صوتية للسيارة أو للبيت</h3><audio controls preload="none" src="story1.mp3"></audio></div></div></div>
 <div class="panel" id="read" hidden>
 <div class="flip" id="flip"></div>
-<div class="flipbar"><button class="round" id="prev" aria-label="الصفحة السابقة">›</button><span id="pg">١ / ١٠</span><button class="round" id="next" aria-label="الصفحة التالية">‹</button>
-<button class="btn dl" id="dlBook" hidden>نزل الكتاب (PDF)</button></div>
+<div class="flipbar"><button class="round" id="prev" aria-label="الصفحة السابقة"><span dir="ltr">→</span></button><span id="pg">١ / ١٠</span><button class="round" id="next" aria-label="الصفحة التالية"><span dir="ltr">←</span></button>
+<button class="btn dl" id="dlBook" style="display:none">نزل الكتاب (PDF)</button></div>
 </div>
 <div class="next kidonly" style="gap:12px;flex-wrap:wrap"><button class="btn" data-go="colour">انتهيت من الحكاية؟ الآن لون ←</button></div>
 </div></section>
@@ -543,7 +585,7 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <h2>كتابي أنا: طفلك داخل الحكاية</h2>
 <p>نسخة مطبوعة بغلاف مقوى من «شنطة الحبايب»، يظهر فيها طفلك باسمه وصورته جالسا مع دانة وعبد الله حول الفانوس. هدية جميلة للعيد ولأعياد الميلاد.</p>
 <div class="mb">
-<div class="prev"><img src="book/mybook.jpg" alt="معاينة صفحة يظهر فيها الطفل"><div class="face" id="face">صورة طفلك هنا</div><div class="cap" id="mbcap">وجلس البطل مع دانة وعبد الله حول الفانوس...</div></div>
+<div class="prev"><img src="mybook.jpg" alt="معاينة صفحة يظهر فيها الطفل"><div class="face" id="face">صورة طفلك هنا</div><div class="cap" id="mbcap">وجلس البطل مع دانة وعبد الله حول الفانوس...</div></div>
 <form class="box" id="mbf">
 <h3>اطلب كتابك</h3>
 <div class="pr" style="font-size:34px;font-weight:800;color:var(--red)">٢٥ د.ب <span class="note" style="font-size:15px">سعر مقترح، شامل التوصيل داخل البحرين</span></div>
@@ -595,10 +637,26 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <div class="plan"><h3>مجموعات ووزارات</h3><div class="pr">سعر خاص</div><ul><li>أكثر من ٣٠٠ طالب أو عدة مدارس</li><li>كل ما في باقة المدرسة</li><li>تدريب للمعلمين</li><li>تقارير للمجموعة كلها</li></ul><button class="btn alt" type="button" data-sct="group">تواصل معنا</button></div>
 </div>
 <p class="note">أسعار مبدئية قابلة للتعديل. لا يحتاج أولياء الأمور إلى الدفع: الطلاب يدخلون عبر حساب المدرسة.</p>
+<div class="box approve" style="margin:18px 0">
+<h3>إدارة المدرسة تعتمد كل شيء قبل أن يراه الطلاب</h3>
+<p class="note">لا يظهر أي محتوى لطلاب المدرسة حتى تعتمده إدارة المدرسة: كل حكاية، وكل فيديو، وكل صوت، وكل نشاط. المعلمون يرون المحتوى ويقترحونه، والإدارة وحدها تعتمده. وعند نزول حكاية جديدة تصل للإدارة لتراجعها أولا.</p>
+<div class="aprow"><b>شنطة الحبايب</b><span class="note">مثال لما تراه الإدارة</span></div>
+<div id="aplist"></div>
+<p id="apmsg" class="note" role="status"></p>
+<div id="apletter" class="apletter" hidden>
+<h4>الخطوة الأخيرة: خطاب الاعتماد</h4>
+<p class="note">ارفعوا خطابا رسميا موقعا ومختوما من إدارة المدرسة يؤكد أنكم اطلعتم على المحتوى واعتمدتموه. نراجعه ونؤكده، وبعدها يفتح المحتوى لطلابكم.</p>
+<label for="apby">اسم المسؤول ومنصبه</label><input id="apby" placeholder="مثال: أ. مريم، مديرة المدرسة">
+<label for="apfile">الخطاب (PDF أو صورة)</label><input id="apfile" type="file" accept=".pdf,image/*">
+<button type="button" class="btn" id="apsend" style="margin-top:10px">أرسل الخطاب للمراجعة</button>
+<p id="apsmsg" class="note" role="status"></p>
+</div>
+</div>
 <div class="sg">
 <div class="feat">
 <div><b>دليل المعلم</b>خطة درس لكل حكاية، مع أسئلة نقاش وأنشطة صفية.</div>
-<div><b>صفوف المعلمين</b>كل معلم ينشئ صفه ويرسل الحكاية للطلاب.</div>
+<div><b>اعتماد الإدارة</b>لا يصل شيء للطلاب قبل أن تعتمده إدارة المدرسة.</div>
+<div><b>صفوف المعلمين</b>كل معلم ينشئ صفه ويرسل للطلاب ما اعتمدته الإدارة.</div>
 <div><b>متابعة التقدم</b>يرى المعلم من قرأ الحكاية ومن أنهى الاختبار.</div>
 <div><b>لؤلؤة الصف</b>لؤلؤة للصف كله، وشهادات للطلاب.</div>
 <div><b>صوت وتشكيل</b>نصوص مشكولة بالكامل وتسجيل صوتي لكل صفحة.</div>
@@ -727,6 +785,12 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 <h2 style="color:var(--gold2)">لوحة المالك</h2>
 <p class="note" style="opacity:.8">تظهر لك وحدك، لأنك مالك الموقع.</p>
 <div class="due" id="odue"></div>
+<div class="box" style="margin:14px 0"><h3>طلبات اعتماد المدارس</h3><p id="oreqn" style="font-weight:800"></p><div id="oreq"></div></div>
+<div class="box schoolprep" style="margin:14px 0">
+<h3>تجهيز المدارس وموافقة وزارة التربية</h3>
+<p class="note">خطوات للمدارس الخاصة أولا، ومسار الوزارة بالتوازي. علّم كل خطة عند إنجازها.</p>
+<div id="sprep"></div>
+</div>
 <h3>الحكايات القادمة</h3>
 <div class="plan-l" id="oplan"></div>
 <form class="box" id="opf" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:12px">
@@ -736,7 +800,7 @@ nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 </form>
 <h3 style="margin-top:26px">العائلات المؤسسة</h3>
 <div class="og" id="ofound"></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn alt" id="owarn" style="color:#fff">انسخ رسالة «اشتقنا لكم»</button><button class="btn" id="oraffle">اسحب على المقاعد الفارغة</button><button class="btn alt" id="owait" style="color:#fff">انسخ قائمة الانتظار ورسالة الافتتاح</button><span class="note" style="opacity:.85">بعد ٦٠ يوما بلا زيارة: رسالة تذكير. بعد ٩٠ يوما: يعود المقعد إلى السحب.</span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn alt" id="owarn" style="color:#fff;display:none">انسخ رسالة «اشتقنا لكم»</button><button class="btn" id="oraffle">اسحب على المقاعد الفارغة</button><button class="btn alt" id="owait" style="color:#fff">انسخ قائمة الانتظار ورسالة الافتتاح</button><span class="note" style="opacity:.85">بعد ٦٠ يوما بلا زيارة: رسالة تذكير. بعد ٩٠ يوما: يعود المقعد إلى السحب.</span></div>
 <p id="orafmsg" role="status" style="font-weight:800;color:var(--gold2)"></p>
 <div class="plan-l" id="oflist"></div>
 <h3 style="margin-top:26px">الإحصاءات</h3>
@@ -763,7 +827,7 @@ document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()
 
 /* book */
 const flip=$('flip');
-flip.innerHTML=Array.from({length:10},(_,i)=>`<img loading="lazy" src="book/p${String(i+1).padStart(2,'0')}.jpg" alt="صفحة ${i+1}">`).join('');
+flip.innerHTML=Array.from({length:10},(_,i)=>`<img loading="lazy" src="p${String(i+1).padStart(2,'0')}.jpg" alt="صفحة ${i+1}">`).join('');
 let page=0;
 const go=p=>{page=Math.max(0,Math.min(9,p));flip.children[page].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});$('pg').textContent=ar(page+1)+' / ١٠'};
 $('next').onclick=()=>go(page+1);$('prev').onclick=()=>go(page-1);
@@ -930,7 +994,64 @@ $('pg2').onclick=e=>{const b=e.target.closest('.pc');if(b)b.setAttribute('aria-e
 
 /* join */
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-sct]');if(!b)return;$('sct').value=b.dataset.sct;$('scf').scrollIntoView({behavior:'smooth'})});
+
+const SPREP=[
+['المدارس الخاصة (أسرع)',[
+ 'ربط كل حكاية بمنهج اللغة العربية والقيم (أي درس، أي صف، أي مهارة)',
+ 'دليل المعلم للحكاية الأولى: خطة درس ٤٠ دقيقة، أسئلة نقاش، نشاط صفي',
+ 'ملف تعريفي من صفحتين للمدارس (بالعربية والإنجليزية)',
+ 'سياسة الخصوصية وحماية بيانات الأطفال، وشروط الاستخدام',
+ 'حساب تجريبي مجاني لمدرسة واحدة لمدة شهر',
+ 'قائمة ١٠ مدارس خاصة في البحرين للتواصل معها',
+ 'تجربة في صف واحد وجمع آراء المعلمين وأولياء الأمور']],
+['وزارة التربية والتعليم (مسار أطول)',[
+ 'سجل تجاري ساري (سجلات) ونشاط تعليمي أو نشر رقمي',
+ 'معرفة الجهة المختصة في الوزارة بالمحتوى التعليمي الرقمي ومتطلباتها',
+ 'مراجعة لغوية وتربوية للمحتوى من مختص (المدققون)',
+ 'ملف المحتوى كاملا: النصوص، الفئة العمرية، الأهداف التعليمية، ربط المنهج',
+ 'خطة أمن المعلومات: أين تحفظ البيانات (Azure)، ومن يصل إليها',
+ 'تقديم الطلب ومتابعته',
+ 'بعد الموافقة: عرض على المدارس الحكومية']],
+['المدارس العربية في الخارج',[
+ 'قائمة مدارس عطلة نهاية الأسبوع العربية (بريطانيا، أمريكا، أوروبا)',
+ 'عرض خاص لها بالدينار أو بالدولار']]
+];
+function sprepUI(){let done={};try{done=JSON.parse(localStorage.getItem('hk-sprep')||'{}')}catch(_){}
+ const el=document.getElementById('sprep');if(!el)return;
+ el.innerHTML=SPREP.map(([h,items],g)=>`<h4 style="margin:12px 0 4px">${h}</h4>`+items.map((t,i)=>{const k=g+'-'+i;return `<label style="display:flex;gap:10px;align-items:flex-start;min-height:40px"><input type="checkbox" data-sp="${k}" ${done[k]?'checked':''} style="width:22px;height:22px;flex:none;margin-top:3px"><span${done[k]?' style="text-decoration:line-through;opacity:.6"':''}>${t}</span></label>`}).join('')).join('')
+ +`<p class="note">${Object.values(done).filter(Boolean).length} من ${SPREP.reduce((a,x)=>a+x[1].length,0)} خطوات منجزة</p>`;
+ el.onchange=e=>{const k=e.target.dataset.sp;if(!k)return;done[k]=e.target.checked;try{localStorage.setItem('hk-sprep',JSON.stringify(done))}catch(_){}sprepUI()}}
+sprepUI();
+
+(()=>{const items=[['📖','الكتاب المصور'],['🎬','الفيديو'],['🎧','الصوت'],['🖍️','صفحات التلوين'],['❓','الاختبار'],['🎲','الألعاب'],['🍵','المطبخ'],['✉️','رسائل الأصدقاء']];
+ const st={};const el=document.getElementById('aplist');if(!el)return;
+ const draw=()=>{el.innerHTML=items.map(([i,t],k)=>`<div class="apitem"><span>${i} ${t}</span><span class="apstate ${st[k]?'ok':''}">${st[k]?'معتمد: يراه الطلاب':'بانتظار الاعتماد: مخفي عن الطلاب'}</span><button type="button" class="btn ${st[k]?'alt':''}" data-ap="${k}">${st[k]?'إلغاء الاعتماد':'نعتمد هذا'}</button></div>`).join('');
+  const n=Object.values(st).filter(Boolean).length;document.getElementById('apmsg').textContent=n+' من '+items.length+' معتمدة'+(n===items.length?'. ارفعوا خطاب الاعتماد ليفتح المحتوى لطلابكم.':'');document.getElementById('apletter').hidden=n!==items.length};
+ el.onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;st[b.dataset.ap]=!st[b.dataset.ap];draw()};draw()})();
+
+$('apsend').onclick=async()=>{const m=$('apsmsg'),f=$('apfile').files[0],by=$('apby').value.trim();
+ if(!by||!f){m.textContent='اكتبوا اسم المسؤول وارفعوا الخطاب أولا.';return}
+ const req={school:($('scn').value||'مدرسة (تجربة)'),by,file:f.name,story:'شنطة الحبايب',status:'pending',at:Date.now()};
+ let ok=false;try{const db=await dbP,u=await userP;if(db&&u){await db.doc('schools/'+await u.id()).set({approval:req},{merge:true});ok=true}}catch(_){}
+ try{const L=JSON.parse(localStorage.getItem('hk-schoolreq')||'[]');L.push(req);localStorage.setItem('hk-schoolreq',JSON.stringify(L))}catch(_){}
+ m.textContent='وصلنا الخطاب. حالة الطلب: بانتظار تأكيد مجلس الصغار. سيفتح المحتوى لطلابكم بعد التأكيد.';try{oreqUI()}catch(_){}};
+async function oreqUI(){const el=document.getElementById('oreq');if(!el)return;let list=[];
+ try{const db=await dbP;if(db){const q=await db.collection('schools').get();q.docs.forEach(d=>{const a=d.data().approval;if(a)list.push({...a,_ref:d.ref})})}}catch(_){}
+ try{JSON.parse(localStorage.getItem('hk-schoolreq')||'[]').forEach((a,i)=>list.push({...a,_li:i}))}catch(_){}
+ const pend=list.filter(a=>a.status==='pending');document.getElementById('oreqn').textContent=pend.length?('لديك '+ar(pend.length)+' طلبات بانتظارك'):'لا توجد طلبات بانتظارك';
+ el.innerHTML=list.map((a,i)=>`<div class="apitem"><span></span><span class="apstate ${a.status==='ok'?'ok':''}">${a.status==='ok'?'تم التأكيد: المحتوى مفتوح للطلاب':'بانتظارك'}</span>${a.status==='ok'?'':`<button type="button" class="btn" data-oq="${i}">راجعت الخطاب: أؤكد</button>`}</div>`).join('');
+ [...el.children].forEach((r,i)=>{const a=list[i];r.firstElementChild.textContent=a.school+' · '+a.story+' · '+a.by+' · الملف: '+a.file});
+ el.onclick=async e=>{const b=e.target.closest('[data-oq]');if(!b)return;const a=list[+b.dataset.oq];
+  if(a._ref){try{await a._ref.set({approval:{...a,_ref:undefined,status:'ok',okAt:Date.now()}},{merge:true})}catch(_){}}
+  if(a._li!=null){const L=JSON.parse(localStorage.getItem('hk-schoolreq')||'[]');L[a._li].status='ok';localStorage.setItem('hk-schoolreq',JSON.stringify(L))}
+  oreqUI()}}
+oreqUI();
 let planPick='found';
+function emailUI(){const p=store.get('hk-parent',null);if(!p)return;const paid=p.plan==='year'||p.plan==='month'||p.plan==='family';$('paemail').checked=paid&&p.mail!==false;$('paemail').disabled=!paid;
+ $('paemmsg').textContent=paid?(p.mail===false?'أوقفت الرسائل. لن يصلك منا شيء.':''):'أنت على خطة مجانية، فلن تصلك أي رسائل منا.'}
+$('paemail').onchange=e=>{const p=store.get('hk-parent',null);if(!p)return;p.mail=e.target.checked;store.set('hk-parent',p);PAR=p;emailUI()};
+function stopEmails(){if(location.hash!=='#stop-emails')return;setTimeout(()=>{const p=store.get('hk-parent',null);if(p){p.mail=false;store.set('hk-parent',p);PAR=p}location.hash='#parent';setTimeout(()=>{emailUI();$('emailpref').scrollIntoView()},100)},300)}
+stopEmails();addEventListener('hashchange',stopEmails);
 function setPlan(p){planPick=p;document.querySelectorAll('#paplanpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))}
 $('paplanpick').onclick=e=>{const b=e.target.closest('button[data-p]');if(b)setPlan(b.dataset.p)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-pick]');if(!a)return;e.preventDefault();setPlan(a.dataset.pick);$('paf').scrollIntoView({behavior:'smooth'});$('pan').focus({preventScroll:true})});
@@ -940,7 +1061,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-pick]');i
 /* proofreaders */
 const pages=Array.from({length:10},(_,i)=>i+1);
 $('rp').innerHTML=pages.map(p=>`<option value="${p}">صفحة ${ar(p)}</option>`).join('');
-const setImg=()=>$('rimg').src='book/p'+String($('rp').value).padStart(2,'0')+'.jpg';
+const setImg=()=>$('rimg').src='p'+String($('rp').value).padStart(2,'0')+'.jpg';
 $('rp').onchange=setImg;setImg();
 let mine=store.get('hk-mine',0);
 const showMine=()=>$('mine').textContent=mine?`أرسلت ${ar(mine)} ملاحظة حتى الآن. شكرا لك!`:'';showMine();
@@ -986,16 +1107,19 @@ $('scf').addEventListener('submit',async e=>{e.preventDefault();const m=$('scmsg
 /* age groups and profile */
 const AGES=[{id:'3-6',l:'الصغار ٣–٦'},{id:'7-10',l:'٧–١٠ سنوات'},{id:'11+',l:'١١ سنة فأكثر'}];
 const BOOKS=[
- {t:'شنطة الحبايب',d:'حكاية حب من الخليج إلى المحيط',a:['7-10'],img:'book/p01.jpg',href:'#story'},
+ {t:'شنطة الحبايب',d:'حكاية حب من الخليج إلى المحيط',a:['7-10'],img:'p01.jpg',href:'#story'},
  {t:'صندوق بابا إبراهيم',d:'أبطال السنع الصغار (١)',a:['7-10'],soon:1},
  {t:'اللؤلؤة الثانية',d:'أبطال السنع الصغار (٢)',a:['7-10'],soon:1},
- {t:'دانة وعبد الله يلونون',d:'صفحات تلوين من الحكاية',a:['3-6','7-10'],img:'book/p05.jpg',href:'#colour'},
- {t:'حبايبنا: تحيات العرب',d:'بطاقات التحيات من كل بلد',a:['3-6','7-10','11+'],img:'book/p09.jpg',href:'#phrases'},
+ {t:'دانة وعبد الله يلونون',d:'صفحات تلوين من الحكاية',a:['3-6','7-10'],img:'p05.jpg',href:'#colour'},
+ {t:'حبايبنا: تحيات العرب',d:'بطاقات التحيات من كل بلد',a:['3-6','7-10','11+'],img:'p09.jpg',href:'#phrases'},
  {t:'حكايات الصغار',d:'حكايات قصيرة بالصور للأصغر سنا',a:['3-6'],soon:1},
  {t:'حكايات هادئة',d:'حكايات هادئة بصوت بابا إبراهيم',a:['3-6','7-10'],soon:1},
  {t:'من مبدعينا',d:'أعمال يرسلها الكتاب والرسامون',a:['3-6','7-10','11+'],soon:1}
 ];
 let ageSel=store.get('hk-age','7-10');
+const STORIES=BOOKS.filter(b=>b.href==='#story'||(/أبطال|حكاية/.test(b.d)&&b.soon));
+(()=>{const sel=document.getElementById('cssel');sel.innerHTML=STORIES.map((b,i)=>`<option value="${i}" ${b.soon?'disabled':''}>${b.t}${b.soon?' (قريبا)':''}</option>`).join('');
+ sel.onchange=()=>{const b=STORIES[+sel.value];if(b.img)document.getElementById('csimg').src=b.img}})();
 const ageOf=d=>{if(!d)return null;const b=new Date(d+'T00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a};
 const bandOf=a=>a==null?null:a<7?'3-6':a<=10?'7-10':'11+';
 $('cra').innerHTML=AGES.map(x=>`<option value="${x.id}">${x.l}</option>`).join('');
@@ -1128,7 +1252,7 @@ $('fff').addEventListener('submit',async e=>{e.preventDefault();const m=$('ffmsg
  try{const db=await dbP,u=await userP;if(!db||!u)throw 0;
   await db.doc('founders/'+await u.id()).set({family:$('ffn').value,email:$('ffe').value,at:Date.now()});
   let full=false;try{const ps=await db.doc('public/status').get();full=ps.exists&&!!ps.data().foundersFull}catch(err){}
-  if(full){m.textContent='امتلأت مقاعد العائلات المؤسسة، وأضفناكم إلى قائمة الانتظار. ستصلكم رسالة بالبريد عند فتح الاشتراكات، مع سعر المؤسسين ١٫٥ د.ب شهريا ثابتا لكم، وتدخلون أيضا سحب المقاعد المجانية.';store.set('hk-wait',1)}
+  if(full){m.textContent='امتلأت مقاعد العائلات المؤسسة، وأضفناكم إلى قائمة الانتظار. تدخلون سحب المقاعد المجانية كلما فرغ مقعد. وإلى ذلك الحين، الحكاية الأولى مجانية لكم، والاشتراك ١٫٥ د.ب شهريا أو ١٢ د.ب للسنة.';store.set('hk-wait',1)}
   else{m.textContent='أهلا بكم! سجلناكم كعائلة مؤسسة. ستصلكم رسالة تأكيد بالبريد.';store.set('hk-founder',1);badge()}
   e.target.reset()}
  catch(err){m.textContent='التسجيل غير متاح بعد في هذه النسخة التجريبية. سيعمل في الموقع الكامل.'}});
@@ -1187,7 +1311,7 @@ const SEC={story:'الحكاية',library:'المكتبة',colour:'التلوي�
 /* parent account and children */
 let PAR=store.get('hk-parent',null);
 function kidsUI(){
- $('paf').hidden=!!PAR;$('pain').hidden=!PAR;$('joinwrap').style.display=PAR?'none':'';
+ $('paf').hidden=!!PAR;$('pain').hidden=!PAR;try{emailUI()}catch(_){}$('joinwrap').style.display=PAR?'none':'';
  if(!PAR)return;
  $('pahi').textContent='أهلا '+PAR.n;
  const f=store.get('hk-founder',0);
@@ -1277,7 +1401,7 @@ const IMG=p=>(typeof MED!=='undefined'&&MED[p])||p;
 let ordNext=1;
 function ordStart(){const st0=1+Math.floor(Math.random()*7),pages=[0,1,2,3].map(i=>st0+i);ordNext=1;
  const sh=[...pages].sort(()=>Math.random()-.5);
- $('ord').innerHTML=sh.map(p=>`<button data-o="${p-st0+1}"><img alt="" src="${IMG('book/p'+String(p).padStart(2,'0')+'.jpg')}"></button>`).join('');$('gmsg').textContent=''}
+ $('ord').innerHTML=sh.map(p=>`<button data-o="${p-st0+1}"><img alt="" src="${IMG('p'+String(p).padStart(2,'0')+'.jpg')}"></button>`).join('');$('gmsg').textContent=''}
 $('ord').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;
  if(+b.dataset.o===ordNext){b.classList.add('ok');b.insertAdjacentHTML('beforeend',`<i>${ar(ordNext)}</i>`);ordNext++;
   if(ordNext>4){$('gmsg').textContent='رائع! رتبت الحكاية.';earn('g-order','رتب الحكاية','games');chUI()}else $('gmsg').textContent='صحيح!'}
@@ -1336,7 +1460,7 @@ show();
 
 /* founding seats: active vs dormant, raffle for freed seats */
 (async()=>{let db;try{db=await dbP;if(!db)return;await db.collection('analytics').get()}catch(e){return}
- const WARN=60*864e5,DORM=90*864e5,CAP=100,seatsRef=db.doc('plan/seats');
+ const WARN=182*864e5,DORM=182*864e5,CAP=100,seatsRef=db.doc('plan/seats');
  async function load(){const [f,a,sd]=await Promise.all([db.collection('founders').get(),db.collection('analytics').get(),seatsRef.get().catch(()=>null)]);
   const last={};a.docs.forEach(d=>{last[d.id]=(d.data()||{}).last||0});
   const fam=f.docs.map(d=>({id:d.id,...d.data(),last:last[d.id]||0})).sort((x,y)=>(x.at||0)-(y.at||0));
@@ -1344,7 +1468,7 @@ show();
   return {fam,seats}}
  async function draw(){const {fam,seats}=await load();const now=Date.now();
   const age=x=>now-(x.last||x.at||now);const seated=fam.filter(x=>seats.includes(x.id)),active=seated.filter(x=>age(x)<WARN),warn=seated.filter(x=>age(x)>=WARN&&age(x)<DORM),dorm=seated.filter(x=>age(x)>=DORM),wait=fam.filter(x=>!seats.includes(x.id));lastWarn=warn;lastWait=wait;
-  const cards=[['مقاعد نشطة',active.length+' / '+CAP],['تحتاج تذكيرا (٦٠ يوما)',warn.length],['غير نشطة (٩٠ يوما)',dorm.length],['في قائمة الانتظار',wait.length]];
+  const cards=[['مقاعد نشطة',active.length+' / '+CAP],['تحتاج تذكيرا (لا يوجد)',warn.length],['غير نشطة (٦ أشهر بلا دخول)',dorm.length],['في قائمة الانتظار',wait.length]];
   $('ofound').innerHTML=cards.map(()=>'<div><b></b><span></span></div>').join('');
   [...$('ofound').children].forEach((el,i)=>{el.querySelector('b').textContent=ar(cards[i][1]);el.querySelector('span').textContent=cards[i][0]});
   const rows=[...dorm.map(x=>[x,'غير نشطة']),...warn.map(x=>[x,'تحتاج تذكيرا']),...active.map(x=>[x,'نشطة']),...wait.map(x=>[x,'انتظار'])];
@@ -1353,7 +1477,7 @@ show();
   try{const full=seats.length>=CAP;const ps=await db.doc('public/status').get();if(!ps.exists||!!ps.data().foundersFull!==full)await db.doc('public/status').set({foundersFull:full,at:Date.now()})}catch(e){}
   return {fam,seats,dorm,active,wait,warn}}
  let lastWarn=[],lastWait=[];
- $('owait').onclick=async()=>{const list=lastWait.map(x=>x.email).filter(Boolean).join(', ');const t='فتحنا الاشتراكات في مجلس الصغار! أنتم من أوائل العائلات، فسعركم ١٫٥ د.ب شهريا ثابت لكم ما دمتم مشتركين، حتى ٤ أطفال. ابدأوا الآن من حسابكم.';try{await navigator.clipboard.writeText(list+'\n\n'+t);$('orafmsg').textContent=list?`نسخت عناوين ${ar(lastWait.length)} عائلة في الانتظار مع رسالة الافتتاح.`:'قائمة الانتظار فارغة.'}catch(e){$('orafmsg').textContent=list?'العناوين: '+list:'قائمة الانتظار فارغة.'}};
+ $('owait').onclick=async()=>{const list=lastWait.map(x=>x.email).filter(Boolean).join(', ');const t='فتحنا الاشتراكات في مجلس الصغار! الاشتراك ١٫٥ د.ب شهريا أو ١٢ د.ب للسنة كاملة، حتى ٤ أطفال. وما زلتم في سحب المقاعد المجانية. ابدأوا الآن من حسابكم.';try{await navigator.clipboard.writeText(list+'\n\n'+t);$('orafmsg').textContent=list?`نسخت عناوين ${ar(lastWait.length)} عائلة في الانتظار مع رسالة الافتتاح.`:'قائمة الانتظار فارغة.'}catch(e){$('orafmsg').textContent=list?'العناوين: '+list:'قائمة الانتظار فارغة.'}};
  $('owarn').onclick=async()=>{const list=lastWarn.map(x=>x.email).filter(Boolean).join(', ');const t=`اشتقنا لكم في مجلس الصغار! مقعدكم المجاني محفوظ. زورونا خلال ٣٠ يوما ليبقى لكم مدى الحياة.`;try{await navigator.clipboard.writeText(list+'\n\n'+t);$('orafmsg').textContent=list?`نسخت عناوين ${ar(lastWarn.length)} عائلة مع نص الرسالة. ألصقها في بريدك.`:'لا توجد عائلات تحتاج تذكيرا.'}catch(e){$('orafmsg').textContent=list?'العناوين: '+list:'لا توجد عائلات تحتاج تذكيرا.'}};
  $('oraffle').onclick=async()=>{const {seats,dorm,active,wait}=await draw();
   const keep=seats.filter(id=>!dorm.some(d=>d.id===id));const free=CAP-keep.length;
@@ -1381,7 +1505,7 @@ async function certPng(){const c=document.createElement('canvas');c.width=1600;c
  const dl=await window.claude?.use?.('downloads');if(!dl)return;
  document.querySelectorAll('.dl').forEach(b=>b.hidden=false);
  const save=async(filename,data,btn)=>{const t=btn.textContent;try{await dl.save({filename,data});btn.textContent='تم التنزيل'}catch(e){btn.textContent='لم يتم التنزيل'}setTimeout(()=>btn.textContent=t,2000)};
- $('dlBook').onclick=async e=>{const btn=e.currentTarget;const b=await (await fetch('book/shantat-al-habayeb-1-10.pdf')).blob();save('شنطة الحبايب.pdf',b,btn)};
+ $('dlBook').onclick=async e=>{const btn=e.currentTarget;const b=await (await fetch('shantat-al-habayeb-1-10.pdf')).blob();save('شنطة الحبايب.pdf',b,btn)};
  $('dlPng').onclick=async e=>{const btn=e.currentTarget;let blob;if(cmode&&cmode!=='tap'){const c=document.createElement('canvas');c.width=800;c.height=960;const x=c.getContext('2d');x.drawImage(paintC,0,0);x.drawImage(lineC,0,0);blob=await toBlob(c)}else blob=await svgToPng($('cv').innerHTML,1200,1440);save('تلوين - '+picName+'.png',blob,btn)};
  $('dlCert').onclick=async e=>{const btn=e.currentTarget;save('شهادة أبطال السنع.png',await certPng(),btn)};
 })();
