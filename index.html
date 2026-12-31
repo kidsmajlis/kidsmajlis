@@ -356,7 +356,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <p id="ffmsg" role="status" style="color:#fff"></p>
 </div>
 <div class="plans">
-<div class="plan"><h3>مجانا دائما</h3><div class="pr">مجانا</div><ul><li>الحكاية الأولى كاملة: فيديو وصوت وكتاب</li><li>تلوين واختبار الحكاية الأولى</li><li>لؤلؤتي: أعمال طيبة كل يوم</li></ul><a class="btn alt" href="#paf" data-pick="free">اختر هذه الخطة</a></div>
+<div class="plan"><h3>مجانا دائما</h3><div class="pr">مجانا</div><ul><li>الحكاية الأولى كاملة: فيديو وصوت وكتاب</li><li>مقتطفات قصيرة من الحكايات الأخرى</li><li>تلوين واختبار الحكاية الأولى</li><li>لؤلؤتي: أعمال طيبة كل يوم</li></ul><a class="btn alt" href="#paf" data-pick="free">اختر هذه الخطة</a></div>
 <div class="plan top"><h3>العائلة</h3><div class="pr">١٫٥ د.ب <span style="font-size:18px">/ شهريا</span></div><p style="margin:0;font-weight:700">أو ١٢ د.ب للسنة كاملة إذا دفعتم مرة واحدة <span class="save">وفروا الثلث</span></p><ul><li>كل الحكايات كاملة مع كل الأنشطة</li><li>حكاية جديدة كل شهر</li><li>حتى ٤ أطفال، ولكل طفل لؤلؤته وشهادته</li><li>كل طفل إضافي بعد الرابع: نصف دينار شهريا، أو ٤ د.ب للسنة</li><li>يمكنكم الإلغاء في أي وقت</li></ul><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#paf" data-pick="year">١٢ د.ب سنويا</a><a class="btn alt" href="#paf" data-pick="month">١٫٥ د.ب شهريا</a></div></div>
 <div class="plan"><h3>للكتاب والمبدعين</h3><div class="pr">مجانا</div><ul><li>سجل بلا دفع</li><li>أرسل حكاياتك وقصائدك ورسوماتك</li><li>نصيب من أرباح أعمالك إذا نشرناها</li><li>لا يشمل فتح الحكايات المقفلة</li></ul><a class="btn alt" href="#paf" data-pick="writer">اختر هذه الخطة</a></div>
 </div>
@@ -456,10 +456,12 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <button role="tab" aria-selected="false" data-p="listen">🎧 استمع</button>
 <button role="tab" aria-selected="false" data-p="read">📖 اقرأ</button>
 <div class="daynight" id="bedStory" role="group" aria-label="نهارا أو وقت النوم"><button data-n="0" aria-pressed="true">☀️ نهارا</button><button data-n="1" aria-pressed="false">🌙 وقت النوم</button></div></div>
-<div class="panel" id="watch"><video controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="metadata" poster="p01.jpg" src="story1.mp4"></video></div>
+<div class="panel" id="watch" style="position:relative"><button type="button" id="bigplay" aria-label="شغل الفيديو" style="position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;border:0;background:rgba(242,196,107,.95);color:#1c2550;font-size:48px;z-index:2;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer">▶</button><video controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="metadata" poster="p01.jpg" src="story1.mp4"></video></div>
 <div class="panel" id="listen" hidden><div class="audio"><img src="p05.jpg" alt=""><div><h3>نسخة صوتية للسيارة أو للبيت</h3><audio controls controlslist="nodownload" preload="none" src="story1.mp3"></audio></div></div></div>
 <div class="panel" id="read" hidden>
+<div class="flipbar" id="flipbar2" style="margin:0 0 10px"><button class="round" id="prev2" aria-label="الصفحة السابقة"><span dir="ltr">→</span></button><span id="rdpg2">١ / ١٠</span><button class="round" id="next2" aria-label="الصفحة التالية"><span dir="ltr">←</span></button></div>
 <div class="flip" id="flip"></div>
+<p id="bookend" hidden style="text-align:center;font-weight:700;color:#2f8f5b;margin:8px 0 0">النهاية ✓ هذه آخر صفحة الآن. البقية قريبا.</p>
 <div class="flipbar"><button class="round" id="prev" aria-label="الصفحة السابقة"><span dir="ltr">→</span></button><span id="pg">١ / ١٠</span><button class="round" id="next" aria-label="الصفحة التالية"><span dir="ltr">←</span></button>
 <button class="btn dl" id="dlBook" style="display:none">نزل الكتاب (PDF)</button></div>
 </div>
@@ -1047,17 +1049,19 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 /* tabs */
 document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('[role=tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.p).hidden=x!==b});
- if(b.dataset.p!=='watch')document.querySelector('video').pause();
+ const v=document.querySelector('#watch video');if(b.dataset.p!=='watch')v.pause();else{try{v.play().catch(()=>{})}catch(_){}}
 }));
+{const v=document.querySelector('#watch video'),bp=$('bigplay');bp.onclick=()=>{try{v.play().catch(()=>{})}catch(_){}};v.addEventListener('play',()=>bp.hidden=true);v.addEventListener('pause',()=>bp.hidden=false);v.addEventListener('ended',()=>bp.hidden=false)}
 
 /* book */
 const flip=$('flip');
 flip.innerHTML=Array.from({length:10},(_,i)=>`<span class="wm"><img loading="lazy" draggable="false" src="p${String(i+1).padStart(2,'0')}.jpg" alt="صفحة ${i+1}"></span>`).join('');
 document.addEventListener('contextmenu',e=>{if(e.target.closest('img,video'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest('img'))e.preventDefault()});
 let page=0;
-const go=p=>{page=Math.max(0,Math.min(9,p));flip.children[page].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});$('pg').textContent=ar(page+1)+' / ١٠'};
-$('next').onclick=()=>go(page+1);$('prev').onclick=()=>go(page-1);
-flip.addEventListener('scroll',()=>{const p=Math.round(Math.abs(flip.scrollLeft)/flip.clientWidth);if(p!==page){page=p;$('pg').textContent=ar(page+1)+' / ١٠'}},{passive:true});
+const pgUI=()=>{const t=ar(page+1)+' / ١٠';$('pg').textContent=t;$('rdpg2').textContent=t;['prev','prev2'].forEach(id=>$(id).style.visibility=page===0?'hidden':'visible');['next','next2'].forEach(id=>$(id).style.visibility=page===9?'hidden':'visible');$('bookend').hidden=page!==9};
+let flipLock=0;const go=p=>{page=Math.max(0,Math.min(9,p));flipLock=Date.now()+700;flip.children[page].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});pgUI()};
+$('next').onclick=$('next2').onclick=()=>go(page+1);$('prev').onclick=$('prev2').onclick=()=>go(page-1);pgUI();
+flip.addEventListener('scroll',()=>{if(Date.now()<flipLock)return;const p=Math.round(Math.abs(flip.scrollLeft)/flip.clientWidth);if(p!==page){page=Math.max(0,Math.min(9,p));pgUI()}},{passive:true});
 addEventListener('keydown',e=>{if($('read').hidden)return;if(e.key==='ArrowLeft')go(page+1);if(e.key==='ArrowRight')go(page-1)});
 
 /* colouring */
