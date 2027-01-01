@@ -44,6 +44,10 @@ async function readDoc(coll, id) {
   catch (e) { if (e.statusCode === 404) return null; throw e; }
 }
 
+async function voteCounts(id) {
+  const n = {}; for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'chvotes' and RowKey ge '${id}_' and RowKey lt '${id}~'` } })) { const r = fromEntity(e).rid; n[r] = (n[r] || 0) + 1; }
+  return n;
+}
 let tableReady = null;
 function ensureTable() {
   if (!tableReady) tableReady = client().createTable().catch(e => { if (e.statusCode === 409) return; tableReady = null; throw e; });
@@ -95,6 +99,7 @@ module.exports = async function (context, req) {
     if (op === "chsubmit" && req.method === "POST") {
       const b = req.body || {}; const id = String(b.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
       const c = await readDoc("challenges", id); if (!c) return send(404, { error: "not found" });
+      if (c.closed) return send(409, { error: "closed" });
       const name = String(b.name || "").replace(/[<>]/g, "").slice(0, 20).trim(); const img = String(b.img || "");
       if (!name || !/^data:image\/jpeg;base64,/.test(img) || img.length > 400000) return send(400, { error: "bad entry" });
       let n = 0; for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'chentries' and RowKey ge '${id}_' and RowKey lt '${id}~'` } })) { n++; if (n >= 60) return send(429, { error: "full" }); }
@@ -106,8 +111,37 @@ module.exports = async function (context, req) {
       const id = String(req.query.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
       const c = await readDoc("challenges", id); if (!c) return send(404, { error: "not found" });
       if (!isOwner(req) && c.by !== deviceOf(req)) return send(403, { error: "forbidden" });
-      const out = []; for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'chentries' and RowKey ge '${id}_' and RowKey lt '${id}~'` } })) out.push(fromEntity(e));
-      return send(200, { task: c.task, entries: out.sort((a, b) => b.at - a.at) });
+      const out = []; for await (const e of client().listEntities({ queryOptions: { filter: `PartitionKey eq 'chentries' and RowKey ge '${id}_' and RowKey lt '${id}~'` } })) out.push({ rid: e.rowKey, ...fromEntity(e) });
+      const counts = c.closed ? await voteCounts(id) : {};
+      return send(200, { task: c.task, closed: !!c.closed, fin: c.fin || [], counts, entries: out.sort((a, b) => b.at - a.at) });
+    }
+    // challenge voting: the creator picks the finalists and shares one vote link; one vote per device (can change it)
+    if (op === "chclose" && req.method === "POST") {
+      const b = req.body || {}; const id = String(b.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
+      const c = await readDoc("challenges", id); if (!c) return send(404, { error: "not found" });
+      if (!isOwner(req) && c.by !== deviceOf(req)) return send(403, { error: "forbidden" });
+      const fin = (Array.isArray(b.fin) ? b.fin : []).map(String).filter(r => r.startsWith(id + "_")).slice(0, 30);
+      if (fin.length < 2) return send(400, { error: "pick two" });
+      c.closed = true; c.fin = fin; c.closedAt = Date.now();
+      await client().upsertEntity(toEntity("challenges", id, c), "Replace");
+      return send(200, { ok: true });
+    }
+    if (op === "chballot" && req.method === "GET") {
+      const id = String(req.query.id || ""); if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
+      const c = await readDoc("challenges", id); if (!c || !c.closed) return send(404, { error: "not open" });
+      const out = []; for (const rid of c.fin || []) { const e = await readDoc("chentries", rid); if (e) out.push({ rid, name: e.name, img: e.img }); }
+      const dev = deviceOf(req); let mine = null;
+      if (dev.length >= 16) { const v = await readDoc("chvotes", id + "_" + dev); if (v) mine = v.rid; }
+      return send(200, { task: c.task, kid: c.kid, entries: out, counts: await voteCounts(id), mine });
+    }
+    if (op === "chvote" && req.method === "POST") {
+      const b = req.body || {}; const id = String(b.id || ""); const rid = String(b.rid || "");
+      if (!/^[a-f0-9]{12}$/.test(id)) return send(400, { error: "bad id" });
+      const dev = deviceOf(req); if (dev.length < 16) return send(400, { error: "no device" });
+      const c = await readDoc("challenges", id); if (!c || !c.closed) return send(404, { error: "not open" });
+      if (!(c.fin || []).includes(rid)) return send(400, { error: "bad choice" });
+      await client().upsertEntity(toEntity("chvotes", id + "_" + dev, { rid, at: Date.now() }), "Replace");
+      return send(200, { ok: true, counts: await voteCounts(id), mine: rid });
     }
     // chain stories: one shared link; each friend adds the next line to what they see.
     // If someone added a line first, the save is refused with the latest story (409) so they continue from it.
