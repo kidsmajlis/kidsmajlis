@@ -1215,7 +1215,7 @@ nav a.kmsoonl{opacity:.6}nav a.kmsoonl::after{content:" · قريبا";font-size
 </div></section>
 
 <footer style="background:#121838;color:#fffc;padding:30px 0;text-align:center"><div class="wrap">
-مجلس الصغار · حكايات من الخليج إلى المحيط<br><span style="font-size:13px;opacity:.7"><a href="/owner-login" rel="nofollow" style="color:inherit">دخول المالك والفريق</a> · نحسب عدد الزيارات والأقسام الأكثر استخداما لنحسن الموقع، دون أسماء الأطفال أو تواريخ ميلادهم.</span></div></footer>
+مجلس الصغار · حكايات من الخليج إلى المحيط<br><span style="font-size:13px;opacity:.7"><a href="/owner-login" rel="nofollow" style="color:inherit">دخول المالك والفريق</a> · نحسب عدد الزيارات ومشاهدات الفيديو والأقسام الأكثر استخداما لنحسن الموقع، دون أسماء الأطفال أو تواريخ ميلادهم.</span></div></footer>
 
 <script>
 {
@@ -2786,6 +2786,7 @@ async function certPng(){const c=document.createElement('canvas');c.width=1600;c
 }
 </style>
 <style id="phone-fix">
+header nav{scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}
 /* ترتيب أفضل على الهاتف */
 img,video,canvas{max-width:100%}
 @media(max-width:600px){
@@ -2866,10 +2867,15 @@ h2{font-size:clamp(24px,7vw,30px);line-height:1.35}
   P.innerHTML=L.length?`<div class="vgrid">${L.map(card).join('')}</div>`:'<div class="vsoonbig"><div class="e">🎬</div><p>قريبا.</p></div>'}
  $('vtabs')&&$('vtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;cur=b.dataset.c;
   document.querySelectorAll('#vtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ /* count plays (no names): one per opening, one when nearly finished. The owner's own views are not counted. */
+ let nowV=null,half=false;
+ const dev=()=>{let d='';try{d=localStorage.getItem('hk-device')||''}catch(_){}return d};
+ const hit=(v,ev)=>{try{if(window.__admin||window.__kmAll||!/^https?:$/.test(location.protocol))return;fetch('/api/db/vplay',{method:'POST',keepalive:true,headers:{'content-type':'application/json','x-hk-device':dev()},body:JSON.stringify({id:String(v.id).replace(/[^a-zA-Z0-9]/g,'').slice(0,24),t:v.title,ev})}).catch(()=>{})}catch(_){}};
  const M=$('vmodal'),V=$('vplayer');
+ V&&V.addEventListener('timeupdate',()=>{if(nowV&&!half&&V.duration>0&&V.currentTime/V.duration>.9){half=true;hit(nowV,'done')}});
  const close=()=>{M.classList.remove('on');try{V.pause()}catch(_){}V.removeAttribute('src');V.load()};
  document.addEventListener('click',e=>{const c=e.target.closest('.vcard[data-vid]');if(c){const v=ITEMS.find(x=>x.id===c.dataset.vid);if(!v)return;
-   V.src=v.video;if(okU(v.poster))V.poster=v.poster;else V.removeAttribute('poster');$('vcap').textContent=v.title;M.classList.add('on');V.play().catch(()=>{});return}
+   V.src=v.video;if(okU(v.poster))V.poster=v.poster;else V.removeAttribute('poster');$('vcap').textContent=v.title;M.classList.add('on');nowV=v;half=false;hit(v,'play');V.play().catch(()=>{});return}
   if(e.target===M||e.target.closest('#vmodal .x'))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))close()});
  V&&V.addEventListener('contextmenu',e=>e.preventDefault());

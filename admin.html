@@ -26,7 +26,8 @@ textarea{min-height:90px}
 .btn.alt{background:#fff;border:1px solid var(--line)}.btn.red{background:var(--red);color:#fff}.btn.sm{padding:6px 10px;min-height:36px;font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.stat{background:var(--sand);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:24px}
+.stat{background:var(--sand);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:24px}button.stat{border:1px solid transparent;font:inherit;color:inherit;cursor:pointer}button.stat:hover,button.stat:focus-visible{border-color:var(--gold);background:#fff1d2}
+.kv{display:flex;flex-wrap:wrap;gap:4px 14px}.kv span{color:var(--mut)}.pic{width:110px;height:110px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
 .note{color:var(--mut);font-size:14px}.msg{min-height:22px;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl{overflow-x:auto}
@@ -73,7 +74,8 @@ progress{width:100%;height:14px}
 <p class="msg" id="msg" role="status"></p>
 
 <section id="t-home">
- <div class="card"><h2>نظرة عامة</h2><div class="grid" id="stats"></div><p class="note">الأعداد من قاعدة البيانات الآن.</p></div>
+ <div class="card"><h2>نظرة عامة</h2><div class="grid" id="stats"></div><p class="note">الأعداد من قاعدة البيانات الآن. اضغط على أي مربع لترى ما فيه.</p></div>
+ <div class="card"><h2>مشاهدات الفيديو</h2><p class="note" id="pnote"></p><div class="tbl"><table><thead><tr><th>الفيديو</th><th>المشاهدات</th><th>أجهزة مختلفة</th><th>أكملوه</th><th class="h">آخر مشاهدة</th></tr></thead><tbody id="plist"></tbody></table></div></div>
 </section>
 
 <section id="t-users" hidden>
@@ -176,8 +178,15 @@ $('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;ta
 async function start(){try{const m=await api('me');$('who').textContent=m.user;$('login').hidden=true;$('app').hidden=false;load()}catch(e){signOut()}}
 function load(){({home:loadStats,users:loadUsers,videos:loadContent,books:loadContent,gallery:loadContent,site:loadContent,files:loadFiles,data:loadColls})[tab]().catch(e=>say(e.message))}
 
-const CN={accounts:'الحسابات',udata:'بيانات الحسابات',friends:'الأصدقاء',frreq:'طلبات الصداقة',inbox:'رسائل الأطفال',public:'بيانات عامة',orders:'الطلبات',schools:'المدارس',creators:'المبدعون',penpals:'رسائل الأصدقاء',founders:'المؤسسون',reviews:'المراجعات',proofreaders:'المدققون',analytics:'الإحصاءات',challenges:'تحديات الرسم',chentries:'رسومات التحديات',chvotes:'أصوات التحديات',chains:'القصص المتسلسلة',media:'الملفات'};
-async function loadStats(){const {counts}=await api('stats');$('stats').innerHTML=Object.entries(counts).map(([k,v])=>`<div class="stat"><b>${v}</b>${esc(CN[k]||k)}</div>`).join('')}
+const CN={accounts:'الحسابات',udata:'بيانات الحسابات',friends:'الأصدقاء',frreq:'طلبات الصداقة',inbox:'رسائل الأطفال',public:'بيانات عامة',orders:'الطلبات',schools:'المدارس',creators:'المبدعون',penpals:'رسائل الأصدقاء',founders:'المؤسسون',reviews:'المراجعات',proofreaders:'المدققون',analytics:'الزوار',plays:'مشاهدات الفيديو',challenges:'تحديات الرسم',chentries:'رسومات التحديات',chvotes:'أصوات التحديات',chains:'القصص المتسلسلة',media:'الملفات'};
+async function loadStats(){const {counts}=await api('stats');$('stats').innerHTML=Object.entries(counts).map(([k,v])=>`<button type="button" class="stat" data-open="${esc(k)}"><b>${v}</b>${esc(CN[k]||k)}</button>`).join('');
+ const p=await api('plays');const pb=$('stats').querySelector('[data-open=plays] b');if(pb)pb.textContent=p.videos.reduce((s,v)=>s+v.plays,0);$('pnote').textContent=p.videos.length?`شاهدها ${p.devices} جهازا مختلفا. مشاهداتك كمالك لا تحسب.`:'';
+ $('plist').innerHTML=p.videos.map(v=>`<tr><td>${esc(v.title||v.id)}</td><td>${v.plays}</td><td>${v.devices}</td><td>${v.done}</td><td class="h">${day(v.last)}</td></tr>`).join('')||'<tr><td colspan="5" class="note">لا توجد مشاهدات بعد. العد بدأ اليوم.</td></tr>'}
+$('stats').onclick=async e=>{const b=e.target.closest('[data-open]');if(!b)return;const k=b.dataset.open;
+ if(k==='plays'){$('plist').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const go=t=>document.querySelector(`#tabs [data-t="${t}"]`).click();
+ if(k==='accounts')return go('users');if(k==='media')return go('files');
+ go('data');try{await loadColls();$('dc').value=k;$('dgo').click();scrollTo({top:0})}catch(x){say(x.message)}};
 
 let USERS=[];
 async function loadUsers(){USERS=(await api('users')).users;drawUsers()}
@@ -270,9 +279,13 @@ $('flist').onclick=async e=>{const c=e.target.closest('[data-copy]'),d=e.target.
 // ---- all data ----
 let RO=[],DOCS=[];
 async function loadColls(){if($('dc').options.length)return;const j=await api('colls');RO=j.readonly;$('dc').innerHTML=j.known.map(c=>`<option value="${c}">${esc(CN[c]||c)} (${c})${RO.includes(c)?' - للعرض':''}</option>`).join('')}
+const FN={visits:'الزيارات',first:'أول مرة',last:'آخر مرة',at:'التاريخ',days:'أيام الزيارة',sections:'الأقسام',name:'الاسم',kid:'الطفل',task:'التحدي',email:'البريد',e:'البريد',n:'العدد',t:'العنوان',done:'أكمله',country:'البلد',note:'ملاحظة',opening:'البداية',closed:'مغلق',text:'النص',title:'العنوان'};
+const isPic=v=>typeof v==='string'&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(v);
+function pretty(d){const val=(k,v)=>Array.isArray(v)?(k==='days'?v.length:v.length+' عناصر'):v&&typeof v==='object'?Object.keys(v).length:['first','last','at','closedAt'].includes(k)&&v>1e12?day(v):String(v).slice(0,80);
+ return Object.entries(d||{}).filter(([k,v])=>isPic(v)).map(([k,v])=>`<img class="pic" src="${v}" alt="">`).join('')+`<div class="kv">${Object.entries(d||{}).filter(([k,v])=>!isPic(v)&&!['by','vid','salt'].includes(k)&&v!==''&&v!=null).slice(0,10).map(([k,v])=>`<div><span>${esc(FN[k]||k)}:</span> ${esc(val(k,v))}</div>`).join('')}</div>`}
 const summ=d=>{const s=JSON.stringify(d);return s.length>90?s.slice(0,90)+'…':s};
 $('dgo').onclick=async()=>{try{const c=$('dc').value;const j=await api('list','GET',null,{name:c});DOCS=j.docs;$('dro').textContent=j.readonly?'بيانات خاصة بالمستخدمين: للعرض فقط.':'';$('dnew').hidden=!!j.readonly;
- $('dlist').innerHTML=DOCS.map((d,i)=>`<tr><td dir="ltr" style="word-break:break-all;font-size:12px">${esc(d.id.slice(0,24))}</td><td class="h">${day(d.at)}</td><td style="word-break:break-all;font-size:12px">${esc(summ(d.data))}</td><td><button class="btn alt sm" data-d="${i}">${j.readonly?'عرض':'تعديل'}</button></td></tr>`).join('')||'<tr><td colspan="4" class="note">لا يوجد</td></tr>'}catch(e){say(e.message)}};
+ $('dlist').innerHTML=DOCS.map((d,i)=>`<tr><td dir="ltr" style="word-break:break-all;font-size:12px">${esc(d.id.slice(0,24))}</td><td class="h">${day(d.at)}</td><td>${pretty(d.data)}</td><td><button class="btn alt sm" data-d="${i}">${j.readonly?'عرض':'تعديل'}</button></td></tr>`).join('')||'<tr><td colspan="4" class="note">لا يوجد</td></tr>'}catch(e){say(e.message)}};
 function openDoc(d){const ro=RO.includes($('dc').value);$('ded').hidden=false;$('dedt').textContent=d?'سجل '+d.id.slice(0,24):'سجل جديد';$('did').value=d?d.id:'';$('did').readOnly=!!d;$('djs').value=JSON.stringify(d?d.data:{},null,2);$('djs').readOnly=ro;$('dsave').hidden=ro;$('ddel').hidden=ro||!d;$('ded').scrollIntoView({behavior:'smooth'})}
 $('dlist').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openDoc(DOCS[+b.dataset.d])};
 $('dnew').onclick=()=>openDoc(null);$('dclose').onclick=()=>$('ded').hidden=true;
