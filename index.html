@@ -348,8 +348,8 @@ nav{display:flex;gap:4px;overflow-x:auto;flex:1}
 nav a{flex:none;color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;font-weight:600}
 nav a:hover,nav a[aria-current=page]{background:var(--night2)}
 </style>
-<header><div class="wrap">
-<a class="logo" href="#top">مجلس الصغار</a><select id="viewsw" aria-label="عرض الموقع كـ"><option value="admin">أنا: المالك (كل شيء)</option><option value="p:month">كأني: مشترك يدفع شهريا</option><option value="p:free">كأني: مسجل مجانا</option><option value="p:writer">كأني: كاتب أو مبدع</option><option value="p:teen">كأني: شاب ١٣+ (مجاني)</option><option value="visitor">كأني: زائر غير مسجل</option><option value="kid">كأني: طفل</option></select>
+<header><div id="ownbar"><b>عرض الموقع</b><select id="viewsw" aria-label="عرض الموقع كـ"><option value="admin">كخالد (المالك)</option><option value="p:month">كأني: مشترك يدفع شهريا</option><option value="p:free">كأني: مسجل مجانا</option><option value="p:writer">كأني: كاتب أو مبدع</option><option value="p:teen">كأني: شاب ١٣+ (مجاني)</option><option value="visitor">كأني: زائر غير مسجل</option><option value="kid">كأني: طفل</option></select><a href="#owner">لوحة المالك</a><a href="/admin">لوحة الإدارة</a></div><div class="wrap">
+<a class="logo" href="#top">مجلس الصغار</a>
 <button type="button" id="menuBtn" class="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
 <button type="button" id="signBtn" class="signBtn"><span class="av" id="signAv">👤</span><span id="signTx">دخول</span></button>
 <nav>
@@ -461,7 +461,14 @@ section.kmsoon>*:not(.kmsoonb){filter:grayscale(1);opacity:.28;pointer-events:no
 nav a.kmsoonl{opacity:.6}nav a.kmsoonl::after{content:" · قريبا";font-size:12px}
 .tile.kmsoont{filter:grayscale(.7);opacity:.6;position:relative}.tile.kmsoont::after{content:"قريبا";position:absolute;top:8px;inset-inline-start:8px;background:#f2c46b;color:#3a2400;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px}
 </style>
-<script>window.__kmAll=/[?&]all=1\b/.test(location.search);window.__kmLock=window.__kmAll?{}:{library:'المكتبة',story:'الحكاية التفاعلية',colour:'لون',pals:'أصدقائي',friends:'تحدى أصدقاءك',contests:'المسابقات',quiz:'اختبر نفسك',games:'الألعاب',challenge:'لؤلؤتي',phrases:'حبايبنا',kitchen:'المطبخ',vote:'معرض المسابقة',penpal:'رسالة لصديق',mybook:'كتابي أنا',activities:'فعاليات الحكاية',join:'الاشتراك',creators:'قدم إبداعك',schools:'عروض للمدارس'};</script>
+<script>/* __kmSoon: sections marked «قريبا». Visitors: marked and closed. Owner (?all=1): marked but open. ?as=... previews the site as a kind of user (from /admin). */
+window.__kmAs=(/[?&]as=(paid|free|visitor)\b/.exec(location.search)||[])[1]||'';window.__kmAll=!window.__kmAs&&/[?&]all=1\b/.test(location.search);
+window.__kmSoon={library:'المكتبة',story:'الحكاية التفاعلية',colour:'لون',pals:'أصدقائي',friends:'تحدى أصدقاءك',contests:'المسابقات',quiz:'اختبر نفسك',games:'الألعاب',challenge:'لؤلؤتي',phrases:'حبايبنا',kitchen:'المطبخ',vote:'معرض المسابقة',penpal:'رسالة لصديق',mybook:'كتابي أنا',activities:'فعاليات الحكاية',join:'الاشتراك',creators:'قدم إبداعك',schools:'عروض للمدارس'};window.__kmLock=window.__kmAll?{}:window.__kmSoon;
+(()=>{try{const L=localStorage,KS=['hk-parent','hk-creator','hk-token','hk-account'],as=window.__kmAs,put=(k,v)=>{if(v)L.setItem(k,v);else L.removeItem(k)};
+ if(window.top!==window)document.documentElement.classList.add('inframe');
+ if(as){if(L.getItem('hk-pv-on')!=='1'){KS.forEach(k=>L.setItem('hk-pv-'+k,L.getItem(k)||''));L.setItem('hk-pv-on','1')}KS.forEach(k=>L.removeItem(k));
+  if(as!=='visitor')L.setItem('hk-parent',JSON.stringify({n:'تجربة',e:'demo@kidsmajlis.com',plan:as==='paid'?'month':'free',demo:1}))}
+ else if(L.getItem('hk-pv-on')==='1'){KS.forEach(k=>{put(k,L.getItem('hk-pv-'+k));L.removeItem('hk-pv-'+k)});L.removeItem('hk-pv-on')}}catch(_){}})();</script>
 <section id="videos"><div class="wrap">
 <h2>شاهد مع مجلس الصغار</h2>
 <p class="note" style="margin:0">حكايات كاملة، ودروس قصيرة، وكلمة جديدة كل أسبوع.</p>
@@ -1944,7 +1951,7 @@ badge();
 
 /* usage stats: each visitor keeps one record of visits and sections opened */
 const SEC={story:'الحكاية',library:'المكتبة',colour:'التلوين',quiz:'الاختبار',challenge:'لؤلؤتي',phrases:'حبايبنا',kitchen:'المطبخ',penpal:'رسالة لصديق',mybook:'كتابي أنا',join:'الاشتراك',schools:'المدارس',proof:'المدققون',creators:'قدم قصتك'};
-(async()=>{try{const db=await dbP,u=await userP;if(!db||!u)return;const id=await u.id();const ref=db.doc('analytics/'+id);
+(async()=>{try{if(window.__kmAll||window.__kmAs)return;const db=await dbP,u=await userP;if(!db||!u)return;const id=await u.id();const ref=db.doc('analytics/'+id);
  const snap=await ref.get();const d=snap.exists?{...snap.data()}:{visits:0,first:Date.now(),sections:{}};
  d.sections={...(d.sections||{})};d.visits=(d.visits||0)+1;d.last=Date.now();
  const days=[...(d.days||[])];const today=new Date().toLocaleDateString('en-CA');if(!days.includes(today))days.push(today);d.days=days.slice(-60);
@@ -2378,7 +2385,7 @@ async function cloudPull(){const c=await acApi('acget','GET',{key:'core'});if(!c
 setInterval(()=>{if(localStorage.getItem('hk-token'))cloudPush()},30000);document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()});
 $('paf').addEventListener('submit',async()=>{const e=$('pae').value.trim(),pw=$('pap').value,u=$('pau').value.trim();setTimeout(async()=>{const A=store.get('hk-account',null);if(!A||A.e!==e)return;A.u=u||A.u||'';if(pw)A.ph=await pwHash(pw,e);store.set('hk-account',A);const P=store.get('hk-parent',null);if(P&&P.e===e){P.u=A.u;P.ph=A.ph;store.set('hk-parent',P)}
  if(onWeb&&pw){try{const age=new Date().getFullYear()-(+$('pay').value||0);const r=await acApi('acsignup','POST',{email:e,user:u,ph:await netPh(pw),plan:planPick,kind:planPick==='teen'?'teen':planPick==='writer'?'writer':'parent',age});localStorage.setItem('hk-token',r.token);cloudPush()}catch(x){try{$('pamsg').textContent=x.status===409?'هذا البريد أو اسم المستخدم مسجل من قبل. استخدم «دخول».':'تم التسجيل على هذا الجهاز، وسنحفظه عندنا عند عودة الاتصال.'}catch(_){}}}},50)});
-document.querySelector('header nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||view!=='kid')return;kscreen=null;view=PAR?'parent':'visitor';if(a.getAttribute('href')===location.hash){e.preventDefault();show();scrollTo({top:0})}});
+document.querySelector('header nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||view!=='kid')return;kscreen=null;view=window.__admin?'admin':PAR?'parent':'visitor';if(a.getAttribute('href')===location.hash){e.preventDefault();show();scrollTo({top:0})}});
 
 $('pOut').onclick=()=>{try{if(localStorage.getItem('hk-token')){cloudPush().finally(()=>{acApi('acout','POST').catch(()=>{});localStorage.removeItem('hk-token')})}}catch(_){}const P=store.get('hk-parent',null);if(P)store.set('hk-account',P);try{$('paout').click()}catch(_){localStorage.removeItem('hk-parent')}PAR=null;view=view==='admin'?'admin':'visitor';show();$('signbox').hidden=true;signUI()};
 $('avwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;avWho=b.dataset.w;avUI()};
@@ -2488,14 +2495,14 @@ memStart();
 const VIEWS={visitor:['top','videos','library','vote','contests','schools','creators','proof','parent'],parent:['parent','videos','library','mybook','creators','schools','contests','vote'],kid:['kidhome','videos','story','colour','quiz','games','challenge','kitchen','phrases','penpal','vote','friends','pals'],admin:[]};
 const NAV={visitor:[['#top','الرئيسية'],['#videos','الحكايات والعبر'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#vote','صوت معنا'],['#contests','المسابقات'],['#creators','قدم إبداعك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
  parent:[['#parent','حسابي وأطفالي'],['#videos','الحكايات والعبر'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#mybook','كتابي أنا'],['#creators','قدم إبداعك'],['#schools','عروض للمدارس']],kid:[],
- admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#videos','الحكايات والعبر'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
+ admin:[]};NAV.admin=NAV.visitor;
 const TILES=[['videos','🎬','الحكايات والعبر','#ffd23f'],['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3'],['pals','👫','أصدقائي','#ffe0e6']];
 {const TD={videos:'قصص ودروس قصيرة',story:'شاهد واستمع واقرأ',colour:'لون وارسم وأبدع',quiz:'هل فهمت الحكاية؟',games:'ألعاب ممتعة',challenge:'عمل طيب كل يوم',kitchen:'وصفات من الحكاية',phrases:'كلمات وردود حلوة',penpal:'اكتب لصديق بعيد',vote:'صوت لأجمل عمل',friends:'تحد ورابط للأصدقاء',pals:'رسائل ورسومات لأصدقائك'};
 const TGS={'3-6':[['',['videos','story','colour','games','phrases']]],'7-10':[['📖 الحكاية',['videos','story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['✉️ شارك',['pals','penpal']]],'11+':[['📖 الحكاية',['videos','story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['pals','friends','vote','penpal']]]};
 const TM=Object.fromEntries(TILES.map(t=>[t[0],t]));
 window.renderTiles=()=>{const g=TGS[ageSel]||TGS['7-10'];const small=ageSel==='3-6';const kh=$('kidhome');kh.classList.toggle('kh36',small);kh.classList.toggle('kh11',ageSel==='11+');
  try{$('khsub').textContent=small?'اضغط على صورة':'ماذا تريد أن تفعل اليوم؟';document.querySelector('#kidhome .khlead').textContent=small?'اضغط على الصورة لتبدأ.':ageSel==='11+'?'الحكاية، والمرسم، وتحديات الأصدقاء، والمسابقات: كله لك.':'اختر الحكاية، ثم شاهد واقرأ، والعب، ولون.'}catch(_){}
- $('tiles').innerHTML=g.map(([h,ks])=>(h?`<h3 class="khg">${h}</h3>`:'')+`<div class="tiles">`+ks.filter(k=>TM[k]).map(k=>{const[,i,l,c]=TM[k];return `<button class="tile${(window.__kmLock||{})[k]?' kmsoont':''}" data-go="${k}" style="--tc:${c}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${l}</span>${small?'':`<small>${TD[k]||''}</small>`}</button>`}).join('')+'</div>').join('')+`<div class="khages"><span>أنشطة الأعمار الأخرى:</span>${[['3-6','٣–٦'],['7-10','٧–١٠'],['11+','١١+']].map(([k,l])=>`<button type="button" data-kha="${k}" aria-pressed="${k===ageSel}">${l}</button>`).join('')}</div>`};
+ $('tiles').innerHTML=g.map(([h,ks])=>(h?`<h3 class="khg">${h}</h3>`:'')+`<div class="tiles">`+ks.filter(k=>TM[k]).map(k=>{const[,i,l,c]=TM[k];return `<button class="tile${(window.__kmSoon||{})[k]?' kmsoont':''}" data-go="${k}" style="--tc:${c}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${l}</span>${small?'':`<small>${TD[k]||''}</small>`}</button>`}).join('')+'</div>').join('')+`<div class="khages"><span>أنشطة الأعمار الأخرى:</span>${[['3-6','٣–٦'],['7-10','٧–١٠'],['11+','١١+']].map(([k,l])=>`<button type="button" data-kha="${k}" aria-pressed="${k===ageSel}">${l}</button>`).join('')}</div>`};
 renderTiles();document.addEventListener('click',e=>{const b=e.target.closest('[data-kha]');if(!b)return;ageSel=b.dataset.kha;renderTiles()})}
 let view='visitor',kscreen=null,isAdmin=false;
 const allSecs=[...document.querySelectorAll('section[id],div.hero#top')];
@@ -2503,16 +2510,16 @@ allSecs.forEach(el=>el.dataset.v='1');
 function show(){document.body.className='v-'+view;
  const h=location.hash.slice(1).split('/')[0];
  if(h==='friends'){history.replaceState(null,'','#');goFriends();return}
- if(h==='activities'&&view!=='kid'&&view!=='admin'){history.replaceState(null,'','#');goKid(null);return}
+ if(h==='activities'&&view!=='kid'){history.replaceState(null,'','#');goKid(null);return}
  let list;
  if(view==='kid')list=kscreen?[kscreen]:['kidhome'];
  else{const pages=view==='admin'?allSecs.map(x=>x.id):VIEWS[view];
-  if(view==='admin'&&(!h||h==='admin'))list=pages;
-  else{list=[pages.includes(h)?h:pages[0]];if(list[0]==='top'&&view==='visitor')list.push('videos')}}
+  if(view==='admin'&&h==='admin')list=pages;
+  else{list=[pages.includes(h)?h:view==='admin'?'top':pages[0]];if(list[0]==='top'&&(view==='visitor'||view==='admin'))list.push('videos')}}
  allSecs.forEach(el=>el.classList.toggle('show',list.includes(el.id)));
- document.body.classList.toggle('v-admin',view==='admin'&&list.length>1);
- const nav=document.querySelector('header nav');const cur=list.length===1?list[0]:'';
- nav.innerHTML=(NAV[view==='kid'?(window.__admin?'visitor':(PAR?'parent':'visitor')):view]||[]).map((x,i)=>[x,i]).sort((a,b)=>{const k=x=>(window.__kmLock||{})[x[0][0].slice(1)]?1:0;return k(a)-k(b)||a[1]-b[1]}).map(x=>x[0]).map(([hh,l])=>`<a href="${hh}"${(window.__kmLock||{})[hh.slice(1)]?' class="kmsoonl"':''}${hh==='#'+cur?' aria-current="page"':''}>${l}</a>`).join('');
+ document.body.classList.toggle('v-admin',view==='admin'&&list.length>2);
+ const nav=document.querySelector('header nav');const cur=list.length===1||list[0]==='top'?list[0]:'';
+ nav.innerHTML=(NAV[view==='kid'?(window.__admin?'visitor':(PAR?'parent':'visitor')):view]||[]).map((x,i)=>[x,i]).sort((a,b)=>{const k=x=>(window.__kmSoon||{})[x[0][0].slice(1)]?1:0;return k(a)-k(b)||a[1]-b[1]}).map(x=>x[0]).map(([hh,l])=>`<a href="${hh}"${(window.__kmSoon||{})[hh.slice(1)]?' class="kmsoonl"':''}${hh==='#'+cur?' aria-current="page"':''}>${l}</a>`).join('');
  if(view==='kid'){$('kbmenu').hidden=!kscreen;const n=st.kid||'يا بطل';$('kbname').textContent='👋 '+n;$('khhi').textContent='أهلا '+n+'!';$('kbback').style.display=PAR?'none':'';$('kbback').textContent='✍️ سجل هنا'}
  $('tryBtn').style.display=PAR?'none':'';try{shelf()}catch(_){}
  if(view==='admin'){try{compUI();oreqUI()}catch(_){}}
@@ -2600,7 +2607,7 @@ function setPersona(v){persona=v;const L=localStorage;
 $('viewsw').onchange=()=>setPersona($('viewsw').value);
 let ownerOK=false;
 try{if(sessionStorage.getItem('hk-owner')==='1')setTimeout(()=>{enableAdmin();if(view!=='kid'){view='admin';show()}},0)}catch(_){}
-function enableAdmin(){isAdmin=true;window.__admin=true;$('viewsw').classList.add('on');try{chUI()}catch(e){}}
+function enableAdmin(){if(window.__kmAs)return;isAdmin=true;window.__admin=true;$('viewsw').classList.add('on');try{chUI()}catch(e){}}
 if(location.hash==='#admin'){enableAdmin();view='admin'}
 show();
 (async()=>{try{const db=await dbP;if(!db)return;await db.collection('analytics').get();ownerOK=true;enableAdmin();show()}catch(e){}})();
@@ -2786,6 +2793,7 @@ async function certPng(){const c=document.createElement('canvas');c.width=1600;c
 }
 </style>
 <style id="phone-fix">
+#ownbar{display:none}html:not(.inframe) #ownbar:has(#viewsw.on){display:flex;align-items:center;gap:12px;background:#1c2550;color:#fff;padding:6px 26px;font-size:15px}#ownbar b{flex:1}#ownbar a{color:#ffd23f;font-weight:800}#ownbar #viewsw{margin:0}
 /* computer menu: fills the whole width, everything visible, no scrolling; open pages first, then the coming ones */
 @media(min-width:861px){header>.wrap{max-width:none!important;padding:0 26px!important;flex-wrap:nowrap!important;gap:12px}
 header nav{display:flex!important;flex:1;flex-wrap:wrap!important;overflow:visible!important;gap:0!important;align-items:center;justify-content:space-around;min-width:0}
@@ -2876,7 +2884,7 @@ h2{font-size:clamp(24px,7vw,30px);line-height:1.35}
  /* count plays (no names): one per opening, one when nearly finished. The owner's own views are not counted. */
  let nowV=null,half=false;
  const dev=()=>{let d='';try{d=localStorage.getItem('hk-device')||''}catch(_){}return d};
- const hit=(v,ev)=>{try{if(window.__admin||window.__kmAll||!/^https?:$/.test(location.protocol))return;fetch('/api/db/vplay',{method:'POST',keepalive:true,headers:{'content-type':'application/json','x-hk-device':dev()},body:JSON.stringify({id:String(v.id).replace(/[^a-zA-Z0-9]/g,'').slice(0,24),t:v.title,ev})}).catch(()=>{})}catch(_){}};
+ const hit=(v,ev)=>{try{if(window.__admin||window.__kmAll||window.__kmAs||!/^https?:$/.test(location.protocol))return;fetch('/api/db/vplay',{method:'POST',keepalive:true,headers:{'content-type':'application/json','x-hk-device':dev()},body:JSON.stringify({id:String(v.id).replace(/[^a-zA-Z0-9]/g,'').slice(0,24),t:v.title,ev})}).catch(()=>{})}catch(_){}};
  const M=$('vmodal'),V=$('vplayer');
  V&&V.addEventListener('timeupdate',()=>{if(nowV&&!half&&V.duration>0&&V.currentTime/V.duration>.9){half=true;hit(nowV,'done')}});
  const close=()=>{M.classList.remove('on');try{V.pause()}catch(_){}V.removeAttribute('src');V.load()};

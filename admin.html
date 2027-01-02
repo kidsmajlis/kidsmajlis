@@ -59,7 +59,7 @@ progress{width:100%;height:14px}
 </div>
 
 <div id="app" hidden>
-<header><b>مجلس الصغار - الإدارة</b><span id="who" class="note" style="color:#fff9"></span><select id="asw" aria-label="عرض كـ"><option value="admin">كأدمن (Claude)</option><option value="me">كخالد (المالك)</option></select><button id="out">خروج</button></header>
+<header><b>مجلس الصغار - الإدارة</b><span id="who" class="note" style="color:#fff9"></span><select id="asw" aria-label="عرض كـ"><option value="admin">كأدمن (Claude)</option><option value="me">كخالد (المالك)</option><option value="paid">كمشترك يدفع</option><option value="free">كمسجل مجانا</option><option value="visitor">كزائر غير مسجل</option></select><button id="out">خروج</button></header>
 <nav id="tabs">
  <button data-t="home" aria-pressed="true">الرئيسية</button>
  <button data-t="users" aria-pressed="false">المستخدمون</button>
@@ -159,7 +159,7 @@ progress{width:100%;height:14px}
 </section>
 </main>
 </div>
-<div id="asme" hidden><div id="asbar"><b>مجلس الصغار كما يراه خالد</b><a id="asms" href="/.auth/login/aad?post_login_redirect_uri=/admin" hidden>ادخل بحساب مايكروسوفت لترى كل بيانات المالك</a><select id="asw2" aria-label="عرض كـ" style="width:auto;max-width:190px;padding:6px 10px"><option value="admin">كأدمن (Claude)</option><option value="me">كخالد (المالك)</option></select></div></div>
+<div id="asme" hidden><div id="asbar"><b>مجلس الصغار كما يراه خالد</b><button type="button" class="btn sm" id="asown" hidden>لوحة المالك</button><a id="asms" href="/.auth/login/aad?post_login_redirect_uri=/admin" hidden>ادخل بحساب مايكروسوفت لترى كل بيانات المالك</a><select id="asw2" aria-label="عرض كـ" style="width:auto;max-width:190px;padding:6px 10px"><option value="admin">كأدمن (Claude)</option><option value="me">كخالد (المالك)</option><option value="paid">كمشترك يدفع</option><option value="free">كمسجل مجانا</option><option value="visitor">كزائر غير مسجل</option></select></div></div>
 <input type="file" id="hidup" hidden>
 <script>
 const $=id=>document.getElementById(id);
@@ -312,10 +312,15 @@ $('dsave').onclick=async()=>{let data;try{data=JSON.parse($('djs').value)}catch(
 $('ddel').onclick=async()=>{if(!confirm('حذف هذا السجل نهائيا؟'))return;try{await api('del','POST',{coll:$('dc').value,id:$('did').value});say('حذفنا',true);$('ded').hidden=true;$('dgo').click()}catch(e){say(e.message)}};
 
 // ---- view as: admin panel, or the whole site as the owner (Khalid) ----
-async function viewAs(v){const me=v==='me',box=$('asme');$('asw').value=$('asw2').value=v;box.querySelector('iframe')?.remove();box.hidden=!me;document.body.style.overflow=me?'hidden':'';
- if(!me){sessionStorage.removeItem('hk-owner');load();return}
- sessionStorage.setItem('hk-owner','1');const f=document.createElement('iframe');f.title='الموقع كمالك';f.allow='fullscreen';f.src='/?all=1';box.appendChild(f);
- try{const w=await (await fetch('/api/db/whoami',{cache:'no-store'})).json();$('asms').hidden=!!w.owner}catch(_){$('asms').hidden=false}}
+// put this browser's own sign-in back after a preview (the site keeps it aside while previewing)
+function pvOff(){try{const L=localStorage;if(L.getItem('hk-pv-on')!=='1')return;['hk-parent','hk-creator','hk-token','hk-account'].forEach(k=>{const v=L.getItem('hk-pv-'+k);if(v)L.setItem(k,v);else L.removeItem(k);L.removeItem('hk-pv-'+k)});L.removeItem('hk-pv-on')}catch(_){}}
+pvOff();
+async function viewAs(v){const me=v!=='admin',box=$('asme');$('asw').value=$('asw2').value=v;box.querySelector('iframe')?.remove();box.hidden=!me;document.body.style.overflow=me?'hidden':'';
+ pvOff();if(!me){sessionStorage.removeItem('hk-owner');load();return}
+ box.querySelector('b').textContent={me:'الموقع كما يراه خالد: كل شيء مفتوح',paid:'الموقع كما يراه مشترك يدفع',free:'الموقع كما يراه مسجل مجانا',visitor:'الموقع كما يراه زائر غير مسجل'}[v];
+ if(v==='me')sessionStorage.setItem('hk-owner','1');else sessionStorage.removeItem('hk-owner');$('asown').hidden=v!=='me';const f=document.createElement('iframe');f.title='الموقع كمالك';f.allow='fullscreen';f.src=v==='me'?'/?all=1':'/?as='+v;box.appendChild(f);
+ try{const w=await (await fetch('/api/db/whoami',{cache:'no-store'})).json();$('asms').hidden=v!=='me'||!!w.owner}catch(_){$('asms').hidden=v!=='me'}}
+$('asown').onclick=()=>{const f=$('asme').querySelector('iframe');if(f)f.contentWindow.location.hash='#owner'};
 $('asw').onchange=e=>viewAs(e.target.value);$('asw2').onchange=e=>viewAs(e.target.value);
 
 if(TOK)start();
