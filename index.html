@@ -461,7 +461,7 @@ section.kmsoon>*:not(.kmsoonb){filter:grayscale(1);opacity:.28;pointer-events:no
 nav a.kmsoonl{opacity:.6}nav a.kmsoonl::after{content:" · قريبا";font-size:12px}
 .tile.kmsoont{filter:grayscale(.7);opacity:.6;position:relative}.tile.kmsoont::after{content:"قريبا";position:absolute;top:8px;inset-inline-start:8px;background:#f2c46b;color:#3a2400;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px}
 </style>
-<script>window.__kmAll=/[?&]all=1\b/.test(location.search);window.__kmLock=window.__kmAll?{}:{library:'المكتبة',story:'الحكاية التفاعلية',colour:'لون',pals:'أصدقائي',friends:'تحدى أصدقاءك',contests:'المسابقات',quiz:'اختبر نفسك',games:'الألعاب',challenge:'لؤلؤتي',phrases:'حبايبنا',kitchen:'المطبخ',vote:'معرض المسابقة',penpal:'رسالة لصديق',mybook:'كتابي أنا',activities:'فعاليات الحكاية',join:'الاشتراك',creators:'قدم إبداعك'};</script>
+<script>window.__kmAll=/[?&]all=1\b/.test(location.search);window.__kmLock=window.__kmAll?{}:{library:'المكتبة',story:'الحكاية التفاعلية',colour:'لون',pals:'أصدقائي',friends:'تحدى أصدقاءك',contests:'المسابقات',quiz:'اختبر نفسك',games:'الألعاب',challenge:'لؤلؤتي',phrases:'حبايبنا',kitchen:'المطبخ',vote:'معرض المسابقة',penpal:'رسالة لصديق',mybook:'كتابي أنا',activities:'فعاليات الحكاية',join:'الاشتراك',creators:'قدم إبداعك',schools:'عروض للمدارس'};</script>
 <section id="videos"><div class="wrap">
 <h2>شاهد مع مجلس الصغار</h2>
 <p class="note" style="margin:0">حكايات كاملة، ودروس قصيرة، وكلمة جديدة كل أسبوع.</p>
@@ -2512,7 +2512,7 @@ function show(){document.body.className='v-'+view;
  allSecs.forEach(el=>el.classList.toggle('show',list.includes(el.id)));
  document.body.classList.toggle('v-admin',view==='admin'&&list.length>1);
  const nav=document.querySelector('header nav');const cur=list.length===1?list[0]:'';
- nav.innerHTML=(NAV[view==='kid'?(window.__admin?'visitor':(PAR?'parent':'visitor')):view]||[]).map(([hh,l])=>`<a href="${hh}"${(window.__kmLock||{})[hh.slice(1)]?' class="kmsoonl"':''}${hh==='#'+cur?' aria-current="page"':''}>${l}</a>`).join('');
+ nav.innerHTML=(NAV[view==='kid'?(window.__admin?'visitor':(PAR?'parent':'visitor')):view]||[]).map((x,i)=>[x,i]).sort((a,b)=>{const k=x=>(window.__kmLock||{})[x[0][0].slice(1)]?1:0;return k(a)-k(b)||a[1]-b[1]}).map(x=>x[0]).map(([hh,l])=>`<a href="${hh}"${(window.__kmLock||{})[hh.slice(1)]?' class="kmsoonl"':''}${hh==='#'+cur?' aria-current="page"':''}>${l}</a>`).join('');
  if(view==='kid'){$('kbmenu').hidden=!kscreen;const n=st.kid||'يا بطل';$('kbname').textContent='👋 '+n;$('khhi').textContent='أهلا '+n+'!';$('kbback').style.display=PAR?'none':'';$('kbback').textContent='✍️ سجل هنا'}
  $('tryBtn').style.display=PAR?'none':'';try{shelf()}catch(_){}
  if(view==='admin'){try{compUI();oreqUI()}catch(_){}}
@@ -2786,7 +2786,13 @@ async function certPng(){const c=document.createElement('canvas');c.width=1600;c
 }
 </style>
 <style id="phone-fix">
-header nav{scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}
+/* computer menu: fills the whole width, everything visible, no scrolling; open pages first, then the coming ones */
+@media(min-width:861px){header>.wrap{max-width:none!important;padding:0 26px!important;flex-wrap:nowrap!important;gap:12px}
+header nav{display:flex!important;flex:1;flex-wrap:wrap!important;overflow:visible!important;gap:0!important;align-items:center;justify-content:space-around;min-width:0}
+header nav a{white-space:nowrap;padding:8px 5px!important;font-size:clamp(16px,1.05vw,20px)!important;font-weight:800}
+header nav a.kmsoonl{font-size:clamp(14px,.92vw,17px)!important;font-weight:600;padding:8px 3px!important}
+header .logo,.signBtn{flex:none}.signBtn{margin-inline-start:0}}
+nav a.kmsoonl{opacity:.8!important}nav a.kmsoonl::after{content:"قريبا"!important;display:inline-block;line-height:1.5;font-size:10.5px!important;background:#ffffff2b;border-radius:99px;padding:1px 6px;margin-inline-start:4px;vertical-align:2px}
 /* ترتيب أفضل على الهاتف */
 img,video,canvas{max-width:100%}
 @media(max-width:600px){
@@ -2883,7 +2889,7 @@ h2{font-size:clamp(24px,7vw,30px);line-height:1.35}
    if(L.length){const cats=new Set(L.map(v=>v.cat));ITEMS=[...L,...DEF.filter(v=>!cats.has(v.cat))];draw()}}};
  draw();if(window.__kmVidData)window.__kmVid(window.__kmVidData);
  /* lock everything except the video area, account and school info, for now. ?all=1 shows the full site (owner preview). */
-const KMD={library:'مكتبة حكايات السنع كلها في مكان واحد، حكاية جديدة كل فترة.',story:'اقرأ الحكاية واسمعها صفحة صفحة، وشارك فيها بنفسك.',colour:'لون شخصيات الحكاية وأرسل رسمتك لأصدقائك.',pals:'أصدقاؤك في مجلس الصغار بأمان، بإشراف الأهل.',friends:'تحد أصدقاءك في أسئلة وأنشطة الحكاية.',contests:'مسابقات رسم وكتابة بجوائز للصغار.',quiz:'أسئلة خفيفة بعد كل حكاية لتعرف كم فهمت.',games:'ألعاب ممتعة تعلم السنع والكلمات الحلوة.',challenge:'اجمع اللؤلؤ كلما طبقت سنعا جديدا في البيت.',phrases:'كلمات السنع وردودها الصحيحة، بصوت أهل المجلس.',kitchen:'وصفات من بلاد العرب يطبخها الصغار مع أهلهم.',vote:'معرض رسومات الأطفال، صوتوا لأحلاها بالبريد.',penpal:'اكتب رسالة لصديق من بلد عربي آخر.',mybook:'اصنع كتابك الخاص باسمك وصورتك داخل الحكاية.',activities:'أنشطة وبطاقات تطبعونها بعد كل حكاية.',join:'اشتراك العائلة لفتح كل الحكايات والأنشطة.',creators:'للكتاب والرسامين والمبدعين: شاركونا حكاياتكم وأعمالكم لتنشر في مجلس الصغار.'};
+const KMD={library:'مكتبة حكايات السنع كلها في مكان واحد، حكاية جديدة كل فترة.',story:'اقرأ الحكاية واسمعها صفحة صفحة، وشارك فيها بنفسك.',colour:'لون شخصيات الحكاية وأرسل رسمتك لأصدقائك.',pals:'أصدقاؤك في مجلس الصغار بأمان، بإشراف الأهل.',friends:'تحد أصدقاءك في أسئلة وأنشطة الحكاية.',contests:'مسابقات رسم وكتابة بجوائز للصغار.',quiz:'أسئلة خفيفة بعد كل حكاية لتعرف كم فهمت.',games:'ألعاب ممتعة تعلم السنع والكلمات الحلوة.',challenge:'اجمع اللؤلؤ كلما طبقت سنعا جديدا في البيت.',phrases:'كلمات السنع وردودها الصحيحة، بصوت أهل المجلس.',kitchen:'وصفات من بلاد العرب يطبخها الصغار مع أهلهم.',vote:'معرض رسومات الأطفال، صوتوا لأحلاها بالبريد.',penpal:'اكتب رسالة لصديق من بلد عربي آخر.',mybook:'اصنع كتابك الخاص باسمك وصورتك داخل الحكاية.',activities:'أنشطة وبطاقات تطبعونها بعد كل حكاية.',join:'اشتراك العائلة لفتح كل الحكايات والأنشطة.',schools:'رخصة للمدارس ومعاهد العربية، مع دليل المعلم لكل حكاية.',creators:'للكتاب والرسامين والمبدعين: شاركونا حكاياتكم وأعمالكم لتنشر في مجلس الصغار.'};
  const ALL=window.__kmAll,LOCK=window.__kmLock||{};
  if(!ALL){for(const [id,name] of Object.entries(LOCK)){const s=document.getElementById(id);if(!s)continue;s.classList.add('kmsoon');s.setAttribute('aria-disabled','true');
    const b=document.createElement('div');b.className='kmsoonb';b.innerHTML=`<b>${esc(name)}</b><span>قريبا</span><small>${esc(KMD[id]||'نجهزها لكم. شاهدوا الحكايات والعبر الآن.')}</small>`;

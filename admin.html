@@ -63,6 +63,7 @@ progress{width:100%;height:14px}
 <nav id="tabs">
  <button data-t="home" aria-pressed="true">الرئيسية</button>
  <button data-t="users" aria-pressed="false">المستخدمون</button>
+ <button data-t="visitors" aria-pressed="false">الزوار</button>
  <button data-t="videos" aria-pressed="false">الفيديوهات</button>
  <button data-t="books" aria-pressed="false">المكتبة</button>
  <button data-t="gallery" aria-pressed="false">المعرض</button>
@@ -85,6 +86,12 @@ progress{width:100%;height:14px}
   <div class="tbl"><table><thead><tr><th>البريد</th><th>النوع</th><th class="h">الخطة</th><th class="h">الأصدقاء</th><th class="h">التاريخ</th><th></th></tr></thead><tbody id="ulist"></tbody></table></div>
  </div>
  <div class="card" id="udet" hidden></div>
+</section>
+
+<section id="t-visitors" hidden>
+ <div class="card"><h2>زوار الموقع</h2><div class="grid" id="visum"></div>
+  <p class="note">كل جهاز أو متصفح يحسب زائرا واحدا. الجهاز الذي تفتح منه هذه اللوحة يسجل أنه لك. إذا عرفت جهازا آخر لك (هاتفك مثلا) اضغط «هذا أنا»، فلا يحسب مع الزوار.</p>
+  <div class="tbl"><table><thead><tr><th>الزائر</th><th>عدد الزيارات</th><th class="h">أيام مختلفة</th><th>أول زيارة</th><th>آخر زيارة</th><th></th></tr></thead><tbody id="vilist"></tbody></table></div></div>
 </section>
 
 <section id="t-videos" hidden>
@@ -176,7 +183,7 @@ $('out').onclick=()=>{sessionStorage.removeItem('hk-owner');signOut()};
 let tab='home';
 $('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);say('');load()};
 async function start(){try{const m=await api('me');$('who').textContent=m.user;$('login').hidden=true;$('app').hidden=false;load()}catch(e){signOut()}}
-function load(){({home:loadStats,users:loadUsers,videos:loadContent,books:loadContent,gallery:loadContent,site:loadContent,files:loadFiles,data:loadColls})[tab]().catch(e=>say(e.message))}
+function load(){({home:loadStats,users:loadUsers,visitors:loadVisitors,videos:loadContent,books:loadContent,gallery:loadContent,site:loadContent,files:loadFiles,data:loadColls})[tab]().catch(e=>say(e.message))}
 
 const CN={accounts:'الحسابات',udata:'بيانات الحسابات',friends:'الأصدقاء',frreq:'طلبات الصداقة',inbox:'رسائل الأطفال',public:'بيانات عامة',orders:'الطلبات',schools:'المدارس',creators:'المبدعون',penpals:'رسائل الأصدقاء',founders:'المؤسسون',reviews:'المراجعات',proofreaders:'المدققون',analytics:'الزوار',plays:'مشاهدات الفيديو',challenges:'تحديات الرسم',chentries:'رسومات التحديات',chvotes:'أصوات التحديات',chains:'القصص المتسلسلة',media:'الملفات'};
 async function loadStats(){const {counts}=await api('stats');$('stats').innerHTML=Object.entries(counts).map(([k,v])=>`<button type="button" class="stat" data-open="${esc(k)}"><b>${v}</b>${esc(CN[k]||k)}</button>`).join('');
@@ -185,8 +192,19 @@ async function loadStats(){const {counts}=await api('stats');$('stats').innerHTM
 $('stats').onclick=async e=>{const b=e.target.closest('[data-open]');if(!b)return;const k=b.dataset.open;
  if(k==='plays'){$('plist').scrollIntoView({behavior:'smooth',block:'center'});return}
  const go=t=>document.querySelector(`#tabs [data-t="${t}"]`).click();
- if(k==='accounts')return go('users');if(k==='media')return go('files');
+ if(k==='accounts')return go('users');if(k==='analytics')return go('visitors');if(k==='media')return go('files');
  go('data');try{await loadColls();$('dc').value=k;$('dgo').click();scrollTo({top:0})}catch(x){say(x.message)}};
+
+// ---- visitors: one record per device; the owner's own devices are marked and left out of the totals ----
+const MYDEV=(()=>{try{return localStorage.getItem('hk-device')||''}catch(_){return ''}})();
+async function loadVisitors(){const [a,m]=await Promise.all([api('list','GET',null,{name:'analytics'}),api('list','GET',null,{name:'minedev'})]);
+ const mine=new Set(m.docs.filter(d=>d.data.on).map(d=>d.id)),off=new Set(m.docs.filter(d=>!d.data.on).map(d=>d.id));
+ if(/^[a-zA-Z0-9-]{16,64}$/.test(MYDEV)&&!mine.has(MYDEV)&&!off.has(MYDEV)){await api('doc','POST',{coll:'minedev',id:MYDEV,data:{on:1,at:Date.now()}});mine.add(MYDEV)}
+ const L=a.docs.map(d=>({id:d.id,v:d.data.visits||1,days:(d.data.days||[]).length||1,first:d.data.first||d.at,last:d.data.last||d.at,me:mine.has(d.id)})).sort((x,y)=>y.me-x.me||y.v-x.v||y.last-x.last);
+ const O=L.filter(x=>!x.me),sum=l=>l.reduce((s,x)=>s+x.v,0);
+ $('visum').innerHTML=[[O.length,'زوار مختلفون (بدونك)'],[sum(O),'زياراتهم'],[O.filter(x=>x.v>1).length,'رجعوا مرة ثانية'],[sum(L)-sum(O),'زياراتك أنت']].map(([n,t])=>`<div class="stat"><b>${n}</b>${t}</div>`).join('');
+ let n=0;$('vilist').innerHTML=L.map(x=>`<tr${x.me?' style="background:#fff1d2"':''}><td>${x.me?`<b>أنت (خالد)</b>${x.id===MYDEV?' · هذا الجهاز':''}`:`زائر ${++n}${x.v>=5&&!off.has(x.id)?' · <span class="note">غالبا أنت</span>':''}`}</td><td><b>${x.v}</b></td><td class="h">${x.days}</td><td>${day(x.first)}</td><td>${day(x.last)}</td><td><button class="btn alt sm" data-me="${esc(x.id)}" data-on="${x.me?0:1}">${x.me?'ليس أنا':'هذا أنا'}</button></td></tr>`).join('')||'<tr><td colspan="6" class="note">لا يوجد</td></tr>'}
+$('vilist').onclick=async e=>{const b=e.target.closest('[data-me]');if(!b)return;b.disabled=true;try{await api('doc','POST',{coll:'minedev',id:b.dataset.me,data:{on:+b.dataset.on,at:Date.now()}});await loadVisitors()}catch(x){say(x.message);b.disabled=false}};
 
 let USERS=[];
 async function loadUsers(){USERS=(await api('users')).users;drawUsers()}
