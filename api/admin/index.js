@@ -35,8 +35,8 @@ async function listColl(coll, max = 2000) {
 // Never shown: tokens (login sessions), unames (username index).
 const HIDDEN = ["tokens", "unames"];
 // Read-only (people's private data): accounts, udata, friends, frreq, inbox, chvotes.
-const READONLY = ["accounts", "udata", "friends", "frreq", "inbox", "chvotes"];
-const KNOWN = ["public", "proofreaders", "reviews", "orders", "schools", "creators", "penpals", "founders", "analytics",
+const READONLY = ["plays", "accounts", "udata", "friends", "frreq", "inbox", "chvotes"];
+const KNOWN = ["public", "proofreaders", "reviews", "orders", "schools", "creators", "penpals", "founders", "analytics", "plays",
   "challenges", "chentries", "chains", "media", "accounts", "udata", "friends", "frreq", "inbox", "chvotes"];
 const okColl = c => /^[a-z]{2,20}$/.test(c) && !HIDDEN.includes(c);
 const okId = id => /^[a-zA-Z0-9_-]{1,100}$/.test(id);
@@ -131,6 +131,15 @@ module.exports = async function (context, req) {
       return send(200, { account: clean("accounts", a), data, friends });
     }
 
+    // video plays, added up per video
+    if (op === "plays" && req.method === "GET") {
+      const by = {}, devs = new Set();
+      for (const { id, data: d } of await listColl("plays", 50000)) { const v = d.vid || id.split("_")[0]; devs.add(id.slice(id.indexOf("_") + 1));
+        const o = by[v] || (by[v] = { id: v, title: "", plays: 0, devices: 0, done: 0, last: 0 });
+        o.plays += d.n || 0; o.devices++; o.done += d.done || 0; if ((d.last || 0) >= o.last) { o.last = d.last || 0; o.title = d.t || o.title; } }
+      return send(200, { videos: Object.values(by).sort((a, b) => b.plays - a.plays), devices: devs.size });
+    }
+
     // site content shown to everyone: books, gallery, announcement, story media
     if (op === "content" && req.method === "GET") return send(200, { data: (await readDoc("public", "content")) || {} });
     if (op === "content" && req.method === "POST") {
@@ -142,7 +151,7 @@ module.exports = async function (context, req) {
       if (Array.isArray(d.gallery)) keep.gallery = d.gallery.slice(0, 120).map((g, i) => ({ id: "a" + String(g.id || i).replace(/[^a-zA-Z0-9]/g, "").slice(0, 20),
         type: ["رسمة", "حكاية", "قصيدة"].includes(g.type) ? g.type : "رسمة", title: String(g.title || "").slice(0, 80), kid: String(g.kid || "").slice(0, 20),
         age: String(g.age || "").slice(0, 20), ag: ["3-6", "7-10", "11+"].includes(g.ag) ? g.ag : "7-10", img: String(g.img || "").slice(0, 600) || undefined, text: String(g.text || "").slice(0, 3000) || undefined }));
-      if (Array.isArray(d.videos)) keep.videos = d.videos.slice(0, 200).map((v, i) => ({ id: "v" + String(v.id || i).replace(/[^a-zA-Z0-9]/g, "").slice(0, 20),
+      if (Array.isArray(d.videos)) keep.videos = d.videos.slice(0, 200).map((v, i) => ({ id: "v" + String(v.id || i).replace(/[^a-zA-Z0-9]/g, "").replace(/^v+/, "").slice(0, 20),
         cat: ["story", "short", "word", "song"].includes(v.cat) ? v.cat : "short", title: String(v.title || "").slice(0, 100), desc: String(v.desc || "").slice(0, 300) || undefined,
         video: String(v.video || "").slice(0, 600) || undefined, poster: String(v.poster || "").slice(0, 600) || undefined,
         phrase: String(v.phrase || "").slice(0, 120) || undefined, reply: String(v.reply || "").slice(0, 120) || undefined, tip: String(v.tip || "").slice(0, 400) || undefined,
