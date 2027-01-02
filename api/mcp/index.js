@@ -1,5 +1,5 @@
 // Kids Majlis connector for Claude (MCP, Streamable HTTP, stateless): /api/mcp
-// Every request needs the header x-km-key. The key is made in /admin ("موصل Claude"); only its hash is stored, and turning it off there stops access at once.
+// Every request needs the header X-API-Key (Claude only allows known header names; x-km-key also works). The key is made in /admin ("موصل Claude"); only its hash is stored, and turning it off there stops access at once.
 // No delete tools here, and no access to children's private data (udata, friends, messages): those stay in /admin.
 const C = require("crypto");
 const admin = require("../admin/index.js");
@@ -73,7 +73,7 @@ async function visitors(ctx) {
 module.exports = async function (context, req) {
   const send = (status, body) => { context.res = { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex" }, body }; };
   try {
-    const k = await keyDoc(), given = String(req.headers["x-km-key"] || "");
+    const k = await keyDoc(), given = String(req.headers["x-api-key"] || req.headers["x-km-key"] || "").trim();
     const h = C.createHash("sha256").update(given).digest("hex");
     if (!k || !k.h || given.length < 40 || !C.timingSafeEqual(Buffer.from(h), Buffer.from(k.h))) return send(403, { error: "key needed" });
     if (req.method !== "POST") return send(405, { error: "use POST" });
