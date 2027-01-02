@@ -38,9 +38,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;
 .file .u{flex:1;min-width:0;word-break:break-all;font-size:13px}
 progress{width:100%;height:14px}
 .chk{display:flex;gap:6px;align-items:center;font-weight:400;margin:0}.chk input{width:auto}
+#asw{width:auto;max-width:190px;padding:6px 10px;border-radius:10px;border:1px solid var(--gold);background:#fff;color:var(--ink);font-weight:700}
+#asme{position:fixed;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column}
+#asme iframe{flex:1;width:100%;border:0}
+#asbar{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 14px}
+#asbar b{flex:1;min-width:0}#asms{color:var(--gold);font-size:14px;font-weight:700}
 #login{max-width:380px;margin:60px auto}
 [hidden]{display:none!important}
-@media(max-width:560px){main{padding:10px}.card{padding:12px}th.h,td.h{display:none}}
+@media(max-width:560px){header b{font-size:15px}#who{display:none}#asbar b{display:none}#asms{flex:1}main{padding:10px}.card{padding:12px}th.h,td.h{display:none}}
 </style>
 </head>
 <body>
@@ -53,7 +58,7 @@ progress{width:100%;height:14px}
 </div>
 
 <div id="app" hidden>
-<header><b>مجلس الصغار - الإدارة</b><span id="who" class="note" style="color:#fff9"></span><button id="out">خروج</button></header>
+<header><b>مجلس الصغار - الإدارة</b><span id="who" class="note" style="color:#fff9"></span><select id="asw" aria-label="عرض كـ"><option value="admin">كأدمن (Claude)</option><option value="me">كخالد (المالك)</option></select><button id="out">خروج</button></header>
 <nav id="tabs">
  <button data-t="home" aria-pressed="true">الرئيسية</button>
  <button data-t="users" aria-pressed="false">المستخدمون</button>
@@ -145,6 +150,7 @@ progress{width:100%;height:14px}
 </section>
 </main>
 </div>
+<div id="asme" hidden><div id="asbar"><b>مجلس الصغار كما يراه خالد</b><a id="asms" href="/.auth/login/aad?post_login_redirect_uri=/admin" hidden>ادخل بحساب مايكروسوفت لترى كل بيانات المالك</a><select id="asw2" aria-label="عرض كـ" style="width:auto;max-width:190px;padding:6px 10px"><option value="admin">كأدمن (Claude)</option><option value="me">كخالد (المالك)</option></select></div></div>
 <input type="file" id="hidup" hidden>
 <script>
 const $=id=>document.getElementById(id);
@@ -163,7 +169,7 @@ async function api(op,method='GET',body,q){
 function signOut(){TOK='';sessionStorage.removeItem('km-admin');$('app').hidden=true;$('login').hidden=false}
 $('lgo').onclick=async()=>{$('lmsg').textContent='';try{const j=await api('login','POST',{user:$('lu').value,pass:$('lp').value});TOK=j.token;sessionStorage.setItem('km-admin',TOK);$('lp').value='';start()}catch(e){$('lmsg').textContent=e.message}};
 $('lp').onkeydown=e=>{if(e.key==='Enter')$('lgo').click()};
-$('out').onclick=signOut;
+$('out').onclick=()=>{sessionStorage.removeItem('hk-owner');signOut()};
 
 let tab='home';
 $('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);say('');load()};
@@ -273,6 +279,13 @@ $('dnew').onclick=()=>openDoc(null);$('dclose').onclick=()=>$('ded').hidden=true
 $('dsave').onclick=async()=>{let data;try{data=JSON.parse($('djs').value)}catch(_){say('صيغة JSON غير صحيحة');return}
  try{await api('doc','POST',{coll:$('dc').value,id:$('did').value.trim(),data});say('حفظنا',true);$('ded').hidden=true;$('dgo').click()}catch(e){say(e.message)}};
 $('ddel').onclick=async()=>{if(!confirm('حذف هذا السجل نهائيا؟'))return;try{await api('del','POST',{coll:$('dc').value,id:$('did').value});say('حذفنا',true);$('ded').hidden=true;$('dgo').click()}catch(e){say(e.message)}};
+
+// ---- view as: admin panel, or the whole site as the owner (Khalid) ----
+async function viewAs(v){const me=v==='me',box=$('asme');$('asw').value=$('asw2').value=v;box.querySelector('iframe')?.remove();box.hidden=!me;document.body.style.overflow=me?'hidden':'';
+ if(!me){sessionStorage.removeItem('hk-owner');load();return}
+ sessionStorage.setItem('hk-owner','1');const f=document.createElement('iframe');f.title='الموقع كمالك';f.allow='fullscreen';f.src='/?all=1';box.appendChild(f);
+ try{const w=await (await fetch('/api/db/whoami',{cache:'no-store'})).json();$('asms').hidden=!!w.owner}catch(_){$('asms').hidden=false}}
+$('asw').onchange=e=>viewAs(e.target.value);$('asw2').onchange=e=>viewAs(e.target.value);
 
 if(TOK)start();
 </script>
