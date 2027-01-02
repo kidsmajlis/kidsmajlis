@@ -2426,7 +2426,7 @@ $('crtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=
  if(t==='pro'){($('crgo').hidden?$('crf'):$('crgo')).scrollIntoView({behavior:'smooth'});return}
  $('kck').value=t==='poem'?'قصيدة':'حكاية';$('kck').dispatchEvent(new Event('change'));$('kcf').scrollIntoView({behavior:'smooth'})};
 
-document.querySelector('header .logo').addEventListener('click',e=>{e.preventDefault();kscreen=null;if(view==='kid'){const P=store.get('hk-parent',null);view=window.__admin?'admin':P?'parent':'visitor'}history.replaceState(null,'',location.pathname+(view==='parent'?'#parent':view==='admin'?'#top':'#top'));show();scrollTo({top:0,behavior:'smooth'})});
+document.querySelector('header .logo').addEventListener('click',e=>{e.preventDefault();kscreen=null;if(view==='kid'){const P=store.get('hk-parent',null);view=window.__admin?'admin':P?'parent':'visitor'}history.replaceState(null,'',location.pathname+location.search+(view==='parent'?'#parent':view==='admin'?'#top':'#top'));show();scrollTo({top:0,behavior:'smooth'})});
 
 /* games */
 const MEMI=['🐪','🌴','🏮','🧳','🗺️','🐚','⛵','🌙'];
@@ -2599,7 +2599,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
  if(view==='admin'){location.hash=g;return}
  goKid(g)});
 $('kbmenu').onclick=()=>goKid(null);
-$('kbhome').onclick=()=>{view='visitor';kscreen=null;history.replaceState(null,'',location.pathname+'#top');show();scrollTo({top:0})};
+$('kbhome').onclick=()=>{view='visitor';kscreen=null;history.replaceState(null,'',location.pathname+location.search+'#top');show();scrollTo({top:0})};
 $('kbback').onclick=()=>{kscreen=null;goSignup()};
 $('tryBtn').onclick=()=>goKid('story');
 $('stgo').onclick=()=>goSignup();
@@ -2615,7 +2615,7 @@ function setPersona(v){persona=v;const L=localStorage;
  PAR=store.get('hk-parent',null);window.__admin=(v==='admin');
  view=v==='admin'?'admin':v==='kid'?'kid':v==='visitor'?'visitor':'parent';kscreen=null;
  try{kidsUI();crUI();shelf();voteUI()}catch(_){}
- history.replaceState(null,'',location.pathname+(view==='admin'?'#owner':view==='parent'?(v==='p:writer'?'#creators':'#parent'):''));show();scrollTo({top:0})}
+ history.replaceState(null,'',location.pathname+location.search+(view==='admin'?'#owner':view==='parent'?(v==='p:writer'?'#creators':'#parent'):''));show();scrollTo({top:0})}
 $('viewsw').onchange=()=>setPersona($('viewsw').value);
 let ownerOK=false;
 try{if(sessionStorage.getItem('hk-owner')==='1')setTimeout(()=>{enableAdmin();if(view!=='kid'){view='admin';show()}},0)}catch(_){}
@@ -2623,7 +2623,7 @@ function enableAdmin(){if(window.__kmAs)return;isAdmin=true;window.__admin=true;
 if(location.hash==='#admin'){enableAdmin();view='admin'}
 /* refresh keeps the same page: remembered for this tab only, and used only after a refresh */
 (()=>{const KEY='hk-page'+location.search;
- const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({v:view,k:kscreen,a:ageSel,h:location.hash,y:Math.round(scrollY),t:document.querySelector('#vtabs [aria-pressed=true]')?.dataset.c||''}))}catch(_){}};
+ const save=()=>{try{sessionStorage.setItem('hk-page'+location.search,JSON.stringify({v:view,k:kscreen,a:ageSel,h:location.hash,y:Math.round(scrollY),t:document.querySelector('#vtabs [aria-pressed=true]')?.dataset.c||''}))}catch(_){}};
  addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
  try{const again=sessionStorage.getItem('hk-page-again')==='1';sessionStorage.removeItem('hk-page-again');
   const nav=performance.getEntriesByType('navigation')[0];if(!again&&!(nav&&nav.type==='reload'))return;
