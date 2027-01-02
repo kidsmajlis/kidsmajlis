@@ -33,7 +33,7 @@ async function listColl(coll, max = 2000) {
 
 // ---- collections the admin may see / change ----
 // Never shown: tokens (login sessions), unames (username index).
-const HIDDEN = ["tokens", "unames"];
+const HIDDEN = ["tokens", "unames", "mcpkeys"];
 // Read-only (people's private data): accounts, udata, friends, frreq, inbox, chvotes.
 const READONLY = ["plays", "accounts", "udata", "friends", "frreq", "inbox", "chvotes"];
 const KNOWN = ["public", "proofreaders", "reviews", "orders", "schools", "creators", "penpals", "founders", "analytics", "plays",
@@ -80,6 +80,7 @@ function blobBits() {
   const svc = new B.BlobServiceClient(base, cred);
   return { B, cred, base, svc, cont: svc.getContainerClient(CONTAINER()) };
 }
+const FILE_TYPES = /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime)|audio\/(mpeg|mp4|aac|wav|x-m4a)|application\/pdf)$/;
 // label + group for the private library
 const LABELS = ["final", "draft", "original", ""];
 const libMeta = b => ({ label: LABELS.includes(b.label) ? b.label : "", group: String(b.group || "").replace(/[<>]/g, "").slice(0, 80) });
@@ -220,7 +221,7 @@ module.exports = async function (context, req) {
     }
     if (op === "upload" && req.method === "POST") {
       const b = req.body || {}; const type = String(b.type || "");
-      if (!/^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime)|audio\/(mpeg|mp4|aac|wav|x-m4a)|application\/pdf)$/.test(type)) return send(400, { error: "file type not allowed" });
+      if (!FILE_TYPES.test(type)) return send(400, { error: "file type not allowed" });
       const { B, cred, base } = blobBits();
       const folder = type.split("/")[0] === "application" ? "docs" : type.split("/")[0] + "s";
       const name = `${folder}/${new Date().toISOString().slice(0, 10)}-${C.randomBytes(3).toString("hex")}-${safeName(b.name)}`;
@@ -235,6 +236,27 @@ module.exports = async function (context, req) {
       const docs = (await listColl("media", 2000)).map(d => ({ id: d.id, ...d.data }));
       if (docs.length) { const bits = blobBits(); for (const f of docs) if (f.name) { f.view = viewUrl(bits, f.name); f.dl = viewUrl(bits, f.name, f.name.split("/").pop()); } }
       return send(200, { files: docs.sort((a, b) => b.at - a.at) });
+    }
+    // copy a file from a public https link (Azure Storage does the fetching, not this server)
+    if (op === "importurl" && req.method === "POST") {
+      const b = req.body || {}; const type = String(b.type || ""), src = String(b.url || "");
+      if (!FILE_TYPES.test(type)) return send(400, { error: "file type not allowed" });
+      if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(src) || src.length > 4000) return send(400, { error: "needs a public https link" });
+      const { cont } = blobBits(); const folder = type.split("/")[0] === "application" ? "docs" : type.split("/")[0] + "s";
+      const name = `${folder}/${new Date().toISOString().slice(0, 10)}-${C.randomBytes(3).toString("hex")}-${safeName(b.title)}.${type.split("/")[1].replace("jpeg", "jpg").replace("mpeg", "mp3").replace("quicktime", "mov").replace("x-", "")}`;
+      const bl = cont.getBlockBlobClient(name);
+      try { await bl.syncCopyFromURL(src); await bl.setHTTPHeaders({ blobContentType: type }); } catch (e) { context.log.error(e); return send(400, { error: "could not copy from that link (" + String(e.code || e.statusCode || "failed") + ")" }); }
+      const size = (await bl.getProperties()).contentLength || 0, id = C.createHash("sha256").update(name).digest("hex").slice(0, 40);
+      await client().upsertEntity(toEntity("media", id, { name, url: bl.url.split("?")[0], type, size, title: String(b.title || name).slice(0, 120), ...libMeta(b), at: Date.now(), by: me.u }), "Replace");
+      return send(200, { ok: true, id, size });
+    }
+    // ---- Claude connector key: shown once when made; only its hash is kept ----
+    if (op === "connector" && req.method === "GET") { const k = await readDoc("mcpkeys", "main"), u = await readDoc("mcpkeys", "used"); return send(200, { on: !!(k && k.h), at: k && k.at, last: k && u && u.h === k.h ? u.last : undefined }); }
+    if (op === "connector" && req.method === "POST" && me.u !== "claude-connector") {
+      if ((req.body || {}).off) { try { await client().deleteEntity("mcpkeys", "main"); } catch (e) { if (e.statusCode !== 404) throw e; } return send(200, { on: false }); }
+      const key = "km_" + C.randomBytes(32).toString("hex");
+      await client().upsertEntity(toEntity("mcpkeys", "main", { h: C.createHash("sha256").update(key).digest("hex"), at: Date.now() }), "Replace");
+      return send(200, { on: true, key });
     }
     if (op === "mediaedit" && req.method === "POST") {
       const b = req.body || {}; const id = String(b.id || ""); if (!/^[a-f0-9]{40}$/.test(id)) return send(400, { error: "bad id" });
@@ -255,4 +277,14 @@ module.exports = async function (context, req) {
     context.log.error(e);
     return send(e.status || 500, { error: e.status ? e.message : "server error", code: String(e.code || e.statusCode || "").slice(0, 40) });
   }
+};
+
+let lastTouch = 0;
+// used by api/mcp (the Claude connector)
+module.exports.lib = {
+  readDoc,
+  adminToken: u => sign({ u, exp: Date.now() + 60 * 1000 }),
+  keyDoc: () => readDoc("mcpkeys", "main"),
+  // last-used time sits in its own record, so it can never bring back a key that was turned off
+  touchKey: async k => { const t = Date.now(); if (t - lastTouch > 60 * 1000) { lastTouch = t; try { await client().upsertEntity(toEntity("mcpkeys", "used", { h: k.h, last: t }), "Replace"); } catch (e) { /* only a last-used time */ } } },
 };
