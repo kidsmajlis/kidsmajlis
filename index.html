@@ -416,6 +416,62 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 </style>
 
 <style>
+#videos{background:var(--cream,#fff8ea);padding:34px 0 40px;border-bottom:4px solid var(--gold,#e9b04a)}
+#videos h2{margin:0 0 6px}
+#videos .vtabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
+#videos .vtabs button{min-height:46px;padding:6px 18px;border-radius:999px;border:2px solid var(--night,#1c2550);background:#fff;color:var(--night,#1c2550);font:inherit;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+#videos .vtabs button[aria-pressed=true]{background:var(--night,#1c2550);color:#fff}
+#videos .vtabs .pill{font-size:12px;background:#f2c46b;color:#3a2400;border-radius:999px;padding:1px 8px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.vcard{border:0;padding:0;text-align:inherit;font:inherit;color:inherit;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px #0001;display:flex;flex-direction:column;cursor:pointer}
+.vcard .th{position:relative;aspect-ratio:16/9;background:var(--night,#1c2550) center/cover no-repeat;display:grid;place-items:center}
+.vcard .th .play{width:58px;height:58px;border-radius:50%;background:#fffd;color:var(--night,#1c2550);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 14px #0004}
+.vcard .t{padding:12px 14px 14px}.vcard b{display:block;font-size:18px}.vcard small{opacity:.75;font-size:14px}
+.vcard.soon{cursor:default;opacity:.8}.vcard.soon .th{filter:grayscale(.6)}
+.vcard.soon .th .play{display:none}
+.vbadge{position:absolute;top:10px;inset-inline-start:10px;background:#f2c46b;color:#3a2400;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px}
+.wordbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.wordcard{background:#fff;border-radius:22px;padding:20px;box-shadow:0 4px 14px #0001;text-align:center}
+.wordcard .say{font-size:clamp(26px,6vw,38px);font-weight:800;color:var(--night,#1c2550)}
+.wordcard .arrow{font-size:22px;opacity:.6;margin:4px 0}
+.wordcard .rep{font-size:clamp(22px,5vw,32px);font-weight:800;color:#b5651d}
+.dinner{background:#fff3d6;border:2px dashed #e9b04a;border-radius:20px;padding:16px 18px;margin-top:14px;text-align:start}
+.dinner h3{margin:0 0 6px;font-size:18px}
+.vsoonbig{background:#fff;border-radius:22px;padding:30px 20px;text-align:center;box-shadow:0 4px 14px #0001}
+.vsoonbig .e{font-size:44px}
+#vmodal{position:fixed;inset:0;z-index:9999;background:#000c;display:none;align-items:center;justify-content:center;padding:14px}
+#vmodal.on{display:flex}
+#vmodal .in{width:min(960px,100%);position:relative}
+#vmodal video{width:100%;max-height:80vh;border-radius:16px;background:#000;display:block}
+#vmodal .x{position:absolute;top:-46px;inset-inline-end:0;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+#vmodal .cap{color:#fff;font-weight:800;margin-top:10px;font-size:18px}
+@media(max-width:700px){.wordbox{grid-template-columns:1fr}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vcard b{font-size:15px}.vcard .t{padding:8px 10px 10px}.vcard small{font-size:12px}.vcard .th .play{width:44px;height:44px;font-size:18px}#videos .vtabs button{min-height:42px;padding:4px 12px;font-size:15px}}
+/* coming-soon lock for the other sections */
+section.kmsoon{position:relative;max-height:340px;overflow:hidden}
+section.kmsoon>*:not(.kmsoonb){filter:grayscale(1);opacity:.28;pointer-events:none;user-select:none}
+.kmsoonb{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffffff55,#ffffffcc 70%);text-align:center;padding:16px}
+.kmsoonb b{font-size:clamp(22px,5vw,30px);color:var(--night,#1c2550)}
+.kmsoonb span{background:#f2c46b;color:#3a2400;font-weight:800;border-radius:999px;padding:6px 20px;font-size:18px;box-shadow:0 4px 14px #0002}
+.kmsoonb small{opacity:.8;font-size:15px}
+@media(max-width:700px){section.kmsoon{max-height:200px}}
+nav a.kmsoonl{opacity:.6}nav a.kmsoonl::after{content:" · قريبا";font-size:12px}
+.tile.kmsoont{filter:grayscale(.7);opacity:.6;position:relative}.tile.kmsoont::after{content:"قريبا";position:absolute;top:8px;inset-inline-start:8px;background:#f2c46b;color:#3a2400;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px}
+</style>
+<script>window.__kmAll=/[?&]all=1\b/.test(location.search);window.__kmLock=window.__kmAll?{}:{library:'المكتبة',story:'الحكاية التفاعلية',colour:'لون',pals:'أصدقائي',friends:'تحدى أصدقاءك',contests:'المسابقات',quiz:'اختبر نفسك',games:'الألعاب',challenge:'لؤلؤتي',phrases:'حبايبنا',kitchen:'المطبخ',vote:'معرض المسابقة',penpal:'رسالة لصديق',mybook:'كتابي أنا',activities:'فعاليات الحكاية',join:'الاشتراك'};</script>
+<section id="videos"><div class="wrap">
+<h2>شاهد مع مجلس الصغار</h2>
+<p class="note" style="margin:0">حكايات كاملة، ودروس قصيرة، وكلمة جديدة كل أسبوع.</p>
+<div class="vtabs" id="vtabs">
+<button type="button" data-c="story" aria-pressed="true">📖 قصص</button>
+<button type="button" data-c="short" aria-pressed="false">⚡ قصار ودروس</button>
+<button type="button" data-c="word" aria-pressed="false">🌟 كلمة الأسبوع</button>
+<button type="button" data-c="song" aria-pressed="false">🎵 أناشيد <span class="pill">قريبا</span></button>
+</div>
+<div id="vpane"></div>
+</div></section>
+<div id="vmodal" role="dialog" aria-modal="true" aria-label="مشاهدة"><div class="in"><button class="x" type="button" aria-label="إغلاق">✕</button><div id="watchv" class="wm"><video id="vplayer" controls playsinline controlslist="nodownload" preload="metadata"></video></div><div class="cap" id="vcap"></div></div></div>
+
+<style>
 #parent{background:#fff;padding:34px 0;border-bottom:4px solid var(--sun)}
 .pa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .kidtabs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
@@ -545,7 +601,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <button role="tab" aria-selected="false" data-p="read">📖 اقرأ</button>
 <div class="daynight" id="bedStory" role="group" aria-label="نهارا أو وقت النوم"><button data-n="0" aria-pressed="true">☀️ نهارا</button><button data-n="1" aria-pressed="false">🌙 وقت النوم</button></div></div>
 <div class="panel" id="watch" style="position:relative"><button type="button" id="bigplay" aria-label="شغل الفيديو" style="position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;border:0;background:rgba(242,196,107,.95);color:#1c2550;font-size:48px;z-index:2;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer">▶</button><video controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="metadata" poster="p01.jpg" src="story1.mp4"></video></div>
-<div class="panel" id="listen" hidden><div class="audio"><img src="p05.jpg" alt=""><div><h3>نسخة صوتية للسيارة أو للبيت</h3><audio controls controlslist="nodownload" preload="none" src="story1.mp3"></audio></div></div></div>
+<div class="panel" id="listen" hidden><div class="audio"><img loading="lazy" decoding="async" src="p05.jpg" alt=""><div><h3>نسخة صوتية للسيارة أو للبيت</h3><audio controls controlslist="nodownload" preload="none" src="story1.mp3"></audio></div></div></div>
 <div class="panel" id="read" hidden>
 <div class="flipbar" id="flipbar2" style="margin:0 0 10px"><button class="round" id="prev2" aria-label="الصفحة السابقة"><span dir="ltr">→</span></button><span id="rdpg2">١ / ١٠</span><button class="round" id="next2" aria-label="الصفحة التالية"><span dir="ltr">←</span></button></div>
 <div class="flip" id="flip"></div>
@@ -880,7 +936,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}.flip,.pic,.audio{us
 <h2>كتابي أنا: طفلك داخل الحكاية</h2>
 <p>نسخة مطبوعة بغلاف مقوى من «شنطة الحبايب»، يظهر فيها طفلك باسمه وصورته جالسا مع دانة وعبد الله حول الفانوس. هدية جميلة للعيد ولأعياد الميلاد.</p>
 <div class="mb">
-<div class="prev"><img src="mybook.jpg" alt="معاينة صفحة يظهر فيها الطفل"><div class="face" id="face">صورة طفلك هنا</div><div class="cap" id="mbcap">وجلس البطل مع دانة وعبد الله حول الفانوس...</div></div>
+<div class="prev"><img loading="lazy" decoding="async" src="mybook.jpg" alt="معاينة صفحة يظهر فيها الطفل"><div class="face" id="face">صورة طفلك هنا</div><div class="cap" id="mbcap">وجلس البطل مع دانة وعبد الله حول الفانوس...</div></div>
 <form class="box" id="mbf">
 <h3>اطلب كتابك</h3>
 <div class="pr" style="font-size:34px;font-weight:800;color:var(--red)">٢٥ د.ب <span class="note" style="font-size:15px">سعر مقترح، شامل التوصيل داخل البحرين</span></div>
@@ -1616,15 +1672,15 @@ let vage='';
 const agOf=e=>e.ag||(/^(3-6|7-10|11\+)$/.test(e.age||'')?e.age:(()=>{const n=parseInt(String(e.age||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return isNaN(n)?'':n<=6?'3-6':n<=10?'7-10':'11+'})());
 const AGN={'3-6':'٣–٦ سنوات','7-10':'٧–١٠ سنوات','11+':'١١ سنة فأكثر'};
 function vList(){const real=comps().map((e,i)=>({...e,_i:i,id:'e'+e.at})).filter(e=>e.shown&&!e.won&&e.type===vcat);
- const out=[...real];['3-6','7-10','11+'].forEach(g=>{if(!real.some(e=>agOf(e)===g))out.push(...VSAMPLES.filter(x=>x.type===vcat&&x.ag===g))});return out}
+ const out=[...real,...(window.__adminGal||[]).filter(x=>x.type===vcat)];['3-6','7-10','11+'].forEach(g=>{if(!real.some(e=>agOf(e)===g))out.push(...VSAMPLES.filter(x=>x.type===vcat&&x.ag===g))});return out}
 function myVotes(){return JSON.parse(localStorage.getItem(voteKey())||'{}')}
 const vKey=e=>vcat+'|'+(agOf(e)||'all');
 const voted=(e,my)=>my[vKey(e)]===e.id||(!e.sample&&my[vcat]===e.at);
 function voteUI(){const el=document.getElementById('vgroups');if(!el)return;const my=myVotes(),L=vList();
  const groups=(vage?[vage]:['3-6','7-10','11+']);
- el.innerHTML=groups.map(g=>{const G=L.filter(e=>agOf(e)===g);return `<h3 class="vgh">${AGN[g]}</h3>`+(G.length?`<div class="vgrid">${G.map(e=>`<figure class="vcard" data-id="${e.id}">${e.img?`<img src="${e.img}" alt="" data-open="${e.id}">`:`<div class="vtext" data-open="${e.id}"></div>`}<figcaption><b></b>${e.sample?'<span class="vtag">مثال</span>':''}<small></small></figcaption><div style="display:flex;gap:6px">${e.sample?`<span class="note" style="flex:1;align-self:center;font-size:13px">مثال للعرض فقط، لا يمكن التصويت عليه</span>`:`<button type="button" class="btn ${voted(e,my)?'':'alt'}" data-vid="${e.id}" style="flex:1">${voted(e,my)?'❤️ صوتك هنا':'🤍 صوت'}</button>`}<button type="button" class="btn alt" data-open="${e.id}" aria-label="افتح وشارك">🔗</button></div></figure>`).join('')}</div>`:'<p class="note">لا توجد أعمال معروضة في هذه الفئة بعد.</p>')}).join('');
+ el.innerHTML=groups.map(g=>{const G=L.filter(e=>agOf(e)===g);return `<h3 class="vgh">${AGN[g]}</h3>`+(G.length?`<div class="vgrid">${G.map(e=>`<figure class="vcard" data-id="${e.id}">${e.img?`<img src="${e.img}" alt="" data-open="${e.id}">`:`<div class="vtext" data-open="${e.id}"></div>`}<figcaption><b></b>${e.sample?'<span class="vtag">'+(e.feat?'مختار':'مثال')+'</span>':''}<small></small></figcaption><div style="display:flex;gap:6px">${e.sample?`<span class="note" style="flex:1;align-self:center;font-size:13px">${e.feat?'من مختارات الفريق، للعرض فقط':'مثال للعرض فقط، لا يمكن التصويت عليه'}</span>`:`<button type="button" class="btn ${voted(e,my)?'':'alt'}" data-vid="${e.id}" style="flex:1">${voted(e,my)?'❤️ صوتك هنا':'🤍 صوت'}</button>`}<button type="button" class="btn alt" data-open="${e.id}" aria-label="افتح وشارك">🔗</button></div></figure>`).join('')}</div>`:'<p class="note">لا توجد أعمال معروضة في هذه الفئة بعد.</p>')}).join('');
  el.querySelectorAll('.vcard').forEach(f=>{const e=L.find(x=>x.id===f.dataset.id);f.querySelector('b').textContent=e.title||'';f.querySelector('small').textContent=(e.kid||'')+(e.age?' · '+e.age:'');const t=f.querySelector('.vtext');if(t)t.textContent=(e.text||'').slice(0,400)});
- if(L.some(e=>e.sample))el.insertAdjacentHTML('beforeend','<p class="note">الأعمال المعلّمة «مثال» توضيحية فقط، لا يمكن التصويت عليها، وتختفي عندما تصل أعمال الأطفال الحقيقية.</p>')}
+ if(L.some(e=>e.sample&&!e.feat))el.insertAdjacentHTML('beforeend','<p class="note">الأعمال المعلّمة «مثال» توضيحية فقط، لا يمكن التصويت عليها، وتختفي عندما تصل أعمال الأطفال الحقيقية.</p>')}
 function doVote(id){const L=vList(),e=L.find(x=>x.id===id);if(!e)return;if(e.sample){const m=document.getElementById('vbmsg');if(m)m.textContent='هذا مثال للعرض فقط، لا يمكن التصويت عليه.';return}if(!voterMail()){pendingVote=id;document.getElementById('vmail').hidden=false;document.getElementById('vbox').hidden=true;document.getElementById('vemail').focus();return}
  const my=myVotes(),k=vKey(e);if(my[k]===id){document.getElementById('vmsg').textContent='صوتك موجود لهذا العمل.';return}
  const C=comps();const old=my[k]&&!String(my[k]).startsWith('s')?C.find(x=>'e'+x.at===my[k]):null;if(old)old.votes=Math.max(0,(old.votes||0)-1);
@@ -1633,8 +1689,8 @@ function doVote(id){const L=vList(),e=L.find(x=>x.id===id);if(!e)return;if(e.sam
 const vLink=id=>location.origin+location.pathname+'#vote/'+id;
 function vOpen(id){const e=vList().find(x=>x.id===id);if(!e)return;const box=document.getElementById('vbox');box.hidden=false;box.dataset.id=id;
  const im=document.getElementById('vbimg'),tx=document.getElementById('vbtext');im.hidden=!e.img;if(e.img)im.src=e.img;tx.hidden=!!e.img;tx.textContent=e.text||'';
- document.getElementById('vbt').textContent=(e.title||'')+(e.sample?' (مثال)':'');document.getElementById('vbk').textContent=(e.kid||'')+(e.age?' · '+e.age:'')+' · '+(AGN[agOf(e)]||'');
- const my=myVotes(),b=document.getElementById('vbvote');b.textContent=voted(e,my)?'❤️ صوتك هنا':'🤍 صوت لهذا العمل';b.style.display=e.sample?'none':'';document.getElementById('vbmsg').textContent=e.sample?'مثال للعرض فقط، لا يمكن التصويت عليه.':'';
+ document.getElementById('vbt').textContent=(e.title||'')+(e.sample?(e.feat?' (مختار)':' (مثال)'):'');document.getElementById('vbk').textContent=(e.kid||'')+(e.age?' · '+e.age:'')+' · '+(AGN[agOf(e)]||'');
+ const my=myVotes(),b=document.getElementById('vbvote');b.textContent=voted(e,my)?'❤️ صوتك هنا':'🤍 صوت لهذا العمل';b.style.display=e.sample?'none':'';document.getElementById('vbmsg').textContent=e.sample?(e.feat?'من مختارات الفريق، للعرض فقط.':'مثال للعرض فقط، لا يمكن التصويت عليه.'):'';
  document.getElementById('vbshare').hidden=!navigator.share;try{if(location.hash!=='#vote/'+id)history.replaceState(null,'','#vote/'+id)}catch(_){}document.getElementById('vx').focus()}
 function vClose(){document.getElementById('vbox').hidden=true;try{history.replaceState(null,'','#vote')}catch(_){}}
 document.getElementById('vx').onclick=vClose;document.getElementById('vbox').onclick=e=>{if(e.target.id==='vbox')vClose()};
@@ -1644,7 +1700,7 @@ document.getElementById('vbcopy').onclick=async()=>{const u=vLink(document.getEl
 document.getElementById('vbshare').onclick=async()=>{const id=document.getElementById('vbox').dataset.id,e=vList().find(x=>x.id===id);try{await navigator.share({title:'صوت معنا في مجلس الصغار',text:'شاهد هذا العمل في معرض مجلس الصغار وصوت له: '+(e?.title||''),url:vLink(id)})}catch(_){}};
 document.getElementById('vage').onclick=e=>{const b=e.target.closest('button');if(!b)return;vage=b.dataset.a;document.querySelectorAll('#vage button').forEach(x=>x.setAttribute('aria-pressed',x===b));voteUI()};
 document.getElementById('vgroups').onclick=e=>{const o=e.target.closest('[data-open]'),v=e.target.closest('[data-vid]');if(v){doVote(v.dataset.vid);return}if(o)vOpen(o.dataset.open)};
-const vDeep=()=>{const m=location.hash.match(/^#vote\/(\w+)/);if(m){if(view==='kid'){view='visitor';show()}const e=VSAMPLES.find(x=>x.id===m[1])||comps().map(x=>({...x,id:'e'+x.at})).find(x=>x.id===m[1]);if(e&&e.type&&e.type!==vcat){vcat=e.type;document.querySelectorAll('#vcat button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===vcat))}voteUI();setTimeout(()=>vOpen(m[1]),80)}};
+const vDeep=()=>{const m=location.hash.match(/^#vote\/(\w+)/);if(m){if(view==='kid'){view='visitor';show()}const e=VSAMPLES.find(x=>x.id===m[1])||(window.__adminGal||[]).find(x=>x.id===m[1])||comps().map(x=>({...x,id:'e'+x.at})).find(x=>x.id===m[1]);if(e&&e.type&&e.type!==vcat){vcat=e.type;document.querySelectorAll('#vcat button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===vcat))}voteUI();setTimeout(()=>vOpen(m[1]),80)}};
 addEventListener('hashchange',vDeep);setTimeout(vDeep,400);
 document.getElementById('vcat').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;vcat=b.dataset.c;document.querySelectorAll('#vcat button').forEach(x=>x.setAttribute('aria-pressed',x===b));voteUI()};
 let pendingVote=null;
@@ -1736,6 +1792,7 @@ const BOOKS=[
  {t:'من مبدعينا',d:'أعمال يرسلها الكتاب والرسامون',a:['3-6','7-10','11+'],soon:1}
 ];
 let ageSel=store.get('hk-age','7-10');
+window.__km={BOOKS,shelf:()=>shelf(),voteUI:()=>voteUI()};
 const STORIES=BOOKS.filter(b=>b.href==='#story'||(/أبطال|حكاية/.test(b.d)&&b.soon));
 (()=>{const sel=document.getElementById('cssel');sel.innerHTML=STORIES.map((b,i)=>`<option value="${i}" ${b.soon?'disabled':''}>${b.t}${b.soon?' (قريبا)':''}</option>`).join('');
  sel.onchange=()=>{const b=STORIES[+sel.value];if(b.img){document.getElementById('csimg').src=b.img;const kc=document.getElementById('khcover');if(kc)kc.src=b.img}}})();
@@ -2424,17 +2481,17 @@ function gamesForAge(){const little=ageSel==='3-6';
 memStart();
 
 /* views: visitor / parent / kid / admin */
-const VIEWS={visitor:['top','library','vote','contests','schools','creators','proof','parent'],parent:['parent','library','mybook','creators','schools','contests','vote'],kid:['kidhome','story','colour','quiz','games','challenge','kitchen','phrases','penpal','vote','friends','pals'],admin:[]};
-const NAV={visitor:[['#top','الرئيسية'],['#library','الحكايات'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#vote','صوت معنا'],['#contests','المسابقات'],['#creators','قدم إبداعك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
- parent:[['#parent','حسابي وأطفالي'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#mybook','كتابي أنا'],['#creators','قدم إبداعك'],['#schools','عروض للمدارس']],kid:[],
- admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
-const TILES=[['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3'],['pals','👫','أصدقائي','#ffe0e6']];
-{const TD={story:'شاهد واستمع واقرأ',colour:'لون وارسم وأبدع',quiz:'هل فهمت الحكاية؟',games:'ألعاب ممتعة',challenge:'عمل طيب كل يوم',kitchen:'وصفات من الحكاية',phrases:'كلمات وردود حلوة',penpal:'اكتب لصديق بعيد',vote:'صوت لأجمل عمل',friends:'تحد ورابط للأصدقاء',pals:'رسائل ورسومات لأصدقائك'};
-const TGS={'3-6':[['',['story','colour','games','phrases']]],'7-10':[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['✉️ شارك',['pals','penpal']]],'11+':[['📖 الحكاية',['story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['pals','friends','vote','penpal']]]};
+const VIEWS={visitor:['top','videos','library','vote','contests','schools','creators','proof','parent'],parent:['parent','videos','library','mybook','creators','schools','contests','vote'],kid:['kidhome','videos','story','colour','quiz','games','challenge','kitchen','phrases','penpal','vote','friends','pals'],admin:[]};
+const NAV={visitor:[['#top','الرئيسية'],['#videos','الفيديوهات'],['#library','الحكايات'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#vote','صوت معنا'],['#contests','المسابقات'],['#creators','قدم إبداعك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
+ parent:[['#parent','حسابي وأطفالي'],['#videos','الفيديوهات'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#mybook','كتابي أنا'],['#creators','قدم إبداعك'],['#schools','عروض للمدارس']],kid:[],
+ admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#videos','الفيديوهات'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
+const TILES=[['videos','🎬','الفيديوهات','#ffd23f'],['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3'],['pals','👫','أصدقائي','#ffe0e6']];
+{const TD={videos:'قصص ودروس قصيرة',story:'شاهد واستمع واقرأ',colour:'لون وارسم وأبدع',quiz:'هل فهمت الحكاية؟',games:'ألعاب ممتعة',challenge:'عمل طيب كل يوم',kitchen:'وصفات من الحكاية',phrases:'كلمات وردود حلوة',penpal:'اكتب لصديق بعيد',vote:'صوت لأجمل عمل',friends:'تحد ورابط للأصدقاء',pals:'رسائل ورسومات لأصدقائك'};
+const TGS={'3-6':[['',['videos','story','colour','games','phrases']]],'7-10':[['📖 الحكاية',['videos','story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['✉️ شارك',['pals','penpal']]],'11+':[['📖 الحكاية',['videos','story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['pals','friends','vote','penpal']]]};
 const TM=Object.fromEntries(TILES.map(t=>[t[0],t]));
 window.renderTiles=()=>{const g=TGS[ageSel]||TGS['7-10'];const small=ageSel==='3-6';const kh=$('kidhome');kh.classList.toggle('kh36',small);kh.classList.toggle('kh11',ageSel==='11+');
  try{$('khsub').textContent=small?'اضغط على صورة':'ماذا تريد أن تفعل اليوم؟';document.querySelector('#kidhome .khlead').textContent=small?'اضغط على الصورة لتبدأ.':ageSel==='11+'?'الحكاية، والمرسم، وتحديات الأصدقاء، والمسابقات: كله لك.':'اختر الحكاية، ثم شاهد واقرأ، والعب، ولون.'}catch(_){}
- $('tiles').innerHTML=g.map(([h,ks])=>(h?`<h3 class="khg">${h}</h3>`:'')+`<div class="tiles">`+ks.filter(k=>TM[k]).map(k=>{const[,i,l,c]=TM[k];return `<button class="tile" data-go="${k}" style="--tc:${c}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${l}</span>${small?'':`<small>${TD[k]||''}</small>`}</button>`}).join('')+'</div>').join('')+`<div class="khages"><span>أنشطة الأعمار الأخرى:</span>${[['3-6','٣–٦'],['7-10','٧–١٠'],['11+','١١+']].map(([k,l])=>`<button type="button" data-kha="${k}" aria-pressed="${k===ageSel}">${l}</button>`).join('')}</div>`};
+ $('tiles').innerHTML=g.map(([h,ks])=>(h?`<h3 class="khg">${h}</h3>`:'')+`<div class="tiles">`+ks.filter(k=>TM[k]).map(k=>{const[,i,l,c]=TM[k];return `<button class="tile${(window.__kmLock||{})[k]?' kmsoont':''}" data-go="${k}" style="--tc:${c}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${l}</span>${small?'':`<small>${TD[k]||''}</small>`}</button>`}).join('')+'</div>').join('')+`<div class="khages"><span>أنشطة الأعمار الأخرى:</span>${[['3-6','٣–٦'],['7-10','٧–١٠'],['11+','١١+']].map(([k,l])=>`<button type="button" data-kha="${k}" aria-pressed="${k===ageSel}">${l}</button>`).join('')}</div>`};
 renderTiles();document.addEventListener('click',e=>{const b=e.target.closest('[data-kha]');if(!b)return;ageSel=b.dataset.kha;renderTiles()})}
 let view='visitor',kscreen=null,isAdmin=false;
 const allSecs=[...document.querySelectorAll('section[id],div.hero#top')];
@@ -2447,11 +2504,11 @@ function show(){document.body.className='v-'+view;
  if(view==='kid')list=kscreen?[kscreen]:['kidhome'];
  else{const pages=view==='admin'?allSecs.map(x=>x.id):VIEWS[view];
   if(view==='admin'&&(!h||h==='admin'))list=pages;
-  else list=[pages.includes(h)?h:pages[0]]}
+  else{list=[pages.includes(h)?h:pages[0]];if(list[0]==='top'&&view==='visitor')list.push('videos')}}
  allSecs.forEach(el=>el.classList.toggle('show',list.includes(el.id)));
  document.body.classList.toggle('v-admin',view==='admin'&&list.length>1);
  const nav=document.querySelector('header nav');const cur=list.length===1?list[0]:'';
- nav.innerHTML=(NAV[view==='kid'?(window.__admin?'visitor':(PAR?'parent':'visitor')):view]||[]).map(([hh,l])=>`<a href="${hh}"${hh==='#'+cur?' aria-current="page"':''}>${l}</a>`).join('');
+ nav.innerHTML=(NAV[view==='kid'?(window.__admin?'visitor':(PAR?'parent':'visitor')):view]||[]).map(([hh,l])=>`<a href="${hh}"${(window.__kmLock||{})[hh.slice(1)]?' class="kmsoonl"':''}${hh==='#'+cur?' aria-current="page"':''}>${l}</a>`).join('');
  if(view==='kid'){$('kbmenu').hidden=!kscreen;const n=st.kid||'يا بطل';$('kbname').textContent='👋 '+n;$('khhi').textContent='أهلا '+n+'!';$('kbback').style.display=PAR?'none':'';$('kbback').textContent='✍️ سجل هنا'}
  $('tryBtn').style.display=PAR?'none':'';try{shelf()}catch(_){}
  if(view==='admin'){try{compUI();oreqUI()}catch(_){}}
@@ -2724,5 +2781,107 @@ async function certPng(){const c=document.createElement('canvas');c.width=1600;c
  #colour.m-free #astamps button{flex:0 0 40px;border:1px solid #d6d8de!important;background:#fff!important;font-size:18px!important}
 }
 </style>
+<style id="phone-fix">
+/* ترتيب أفضل على الهاتف */
+img,video,canvas{max-width:100%}
+@media(max-width:600px){
+.wrap{padding-inline:14px}
+h2{font-size:clamp(24px,7vw,30px);line-height:1.35}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{min-height:112px;font-size:18px;border-radius:22px;padding:8px}
+.tile span{font-size:38px}
+.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bk{border-radius:16px;border-width:2px}
+.bk .cv{aspect-ratio:4/3;font-size:15px;padding:6px}
+.bk div.t{padding:8px 10px 10px;font-size:14px;line-height:1.5}
+.bk b{font-size:16px;line-height:1.4}
+.bk .tag{font-size:12px;padding:0 8px}
+.bk.locked .cv::after{font-size:30px}
+.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vcard{padding:7px;border-radius:14px;gap:4px;min-width:0}
+.vcard img{aspect-ratio:1;object-fit:contain;background:#fafafa;height:auto;border-radius:10px}
+.vcard .vtext{max-height:130px;font-size:13px}
+.vcard figcaption{font-size:14px;line-height:1.4}
+.vcard .note{font-size:11px!important;line-height:1.4}
+.vcard .btn{min-height:40px;padding:4px 8px;font-size:14px}
+.vgh{margin:14px 0 2px;font-size:18px}
+.mb{grid-template-columns:minmax(0,1fr);gap:16px}
+.prev .face{font-size:10px;border-width:3px;padding:3px}
+.prev .cap{font-size:15px;padding:10px 12px}
+.box{padding:16px;border-radius:20px}
+.box input[type=file]{font-size:14px;min-height:0;padding:8px}
+.mb .pr .note{display:block;margin-top:2px}
+#mybook .prev>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pa,.pr2{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<script>
+/* Site content managed from /admin (public/content). If nothing is saved there, the page stays exactly as written above. */
+(async()=>{try{if(!/^https?:$/.test(location.protocol))return;
+ const r=await fetch('/api/db/doc?path=public/content',{cache:'no-store'});if(!r.ok)return;const d=((await r.json())||{}).data||{};
+ const okU=u=>typeof u==='string'&&/^(https:\/\/|#|[a-zA-Z0-9_.\/-]+$)/.test(u);
+ if(Array.isArray(d.books)&&d.books.length){const L=d.books.filter(b=>b&&b.t).map(b=>({t:b.t,d:b.d||'',a:Array.isArray(b.a)&&b.a.length?b.a:['3-6','7-10','11+'],img:okU(b.img)?b.img:undefined,href:okU(b.href)?b.href:undefined,soon:b.soon?1:undefined}));
+  if(L.length){const K=window.__km;if(K){K.BOOKS.splice(0,K.BOOKS.length,...L);try{K.shelf()}catch(_){}}}}
+ window.__kmVidData=d.videos;try{window.__kmVid&&window.__kmVid(d.videos)}catch(_){}
+ if(Array.isArray(d.gallery)&&d.gallery.length){window.__adminGal=d.gallery.filter(g=>g&&g.title&&(okU(g.img)||g.text)).map(g=>({...g,img:okU(g.img)?g.img:undefined,sample:true,feat:true}));try{window.__km&&window.__km.voteUI()}catch(_){}}
+ const st=d.story||{};
+ if(okU(st.video))document.querySelectorAll('video[src="story1.mp4"]').forEach(v=>{v.src=st.video});
+ if(okU(st.audio))document.querySelectorAll('audio[src="story1.mp3"]').forEach(a=>{a.src=st.audio});
+ if(okU(st.poster))document.querySelectorAll('video[poster="p01.jpg"]').forEach(v=>{v.poster=st.poster});
+ const an=d.announce||{};
+ if(an.on&&an.text){const b=document.createElement(okU(an.link)?'a':'div');b.id='kmAnnounce';b.textContent=an.text;if(okU(an.link))b.href=an.link;
+  b.style.cssText='display:block;background:#1c2550;color:#fff;text-align:center;padding:10px 14px;font-weight:700;text-decoration:none;font-size:15px;line-height:1.5';
+  document.body.insertBefore(b,document.body.firstChild)}
+}catch(_){}})();
+</script>
+<script>
+/* Video area: the only open part of the site for now. Items come from /admin (public/content.videos); these are the defaults. */
+(()=>{const $=id=>document.getElementById(id);
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const okU=u=>typeof u==='string'&&/^(https:\/\/|[a-zA-Z0-9_.\/-]+$)/.test(u);
+ const DEF=[
+  {id:'s1',cat:'story',title:'شنطة الحبايب · الجزء ١',desc:'ليلة ممطرة، وشنطة قديمة، ومفتاح صغير',video:'story1.mp4',poster:'p01.jpg'},
+  {id:'s2',cat:'story',title:'شنطة الحبايب · الجزء ٢',desc:'صورة قديمة ومعلمون من بلاد بعيدة',soon:1,poster:'p01.jpg'},
+  {id:'s3',cat:'story',title:'شنطة الحبايب · الجزء ٣',desc:'صديقات من السودان والمغرب',soon:1,poster:'p01.jpg'},
+  {id:'s4',cat:'story',title:'شنطة الحبايب · الجزء ٤',desc:'اتصال من لبنان',soon:1,poster:'p01.jpg'},
+  {id:'h1',cat:'short',title:'السلام عليكم ورد السلام',desc:'درس قصير',soon:1},
+  {id:'h2',cat:'short',title:'إذا جاء الضيف',desc:'درس قصير',soon:1},
+  {id:'h3',cat:'short',title:'صحتين وعافية',desc:'درس قصير',soon:1},
+  {id:'w1',cat:'word',title:'كلمة الأسبوع',phrase:'تصبح على خير',reply:'وانت من اهله',tip:'الليلة قبل النوم: واحد يقول «تصبح على خير» والثاني يرد «وانت من اهله». جربوها كل ليلة هذا الأسبوع.',soon:1}
+ ];
+ let ITEMS=DEF,cur='story';
+ const card=v=>{const can=!v.soon&&okU(v.video);const bg=okU(v.poster)?`style="background-image:url('${esc(v.poster)}')"`:'';
+  return `<button type="button" class="vcard${can?'':' soon'}" ${can?`data-vid="${esc(v.id)}"`:'aria-disabled="true"'}><div class="th" ${bg}>${can?'<span class="play">▶</span>':'<span class="vbadge">قريبا</span>'}</div><div class="t"><b>${esc(v.title)}</b>${v.desc?`<small>${esc(v.desc)}</small>`:''}</div></button>`};
+ function draw(){const L=ITEMS.filter(v=>v.cat===cur),P=$('vpane');if(!P)return;
+  if(cur==='song'&&!L.some(v=>!v.soon&&okU(v.video))){P.innerHTML='<div class="vsoonbig"><div class="e">🎵</div><h3>أناشيد مجلس الصغار</h3><p>قريبا. أناشيد قصيرة تعلم السنع بلحن جميل.</p></div>';return}
+  if(cur==='word'){const w=L[0];if(!w){P.innerHTML='<div class="vsoonbig"><div class="e">🌟</div><h3>كلمة الأسبوع</h3><p>قريبا.</p></div>';return}
+   const can=!w.soon&&okU(w.video);
+   P.innerHTML=`<div class="wordbox"><div>${card({...w,title:w.title||'كلمة الأسبوع',desc:can?'شاهد الفيديو القصير':'الفيديو القصير قريبا'})}</div>
+   <div class="wordcard"><div class="say">«${esc(w.phrase||'')}»</div><div class="arrow">⬇</div><div class="rep">«${esc(w.reply||'')}»</div>
+   ${w.tip?`<div class="dinner"><h3>🍽 بطاقة الأهل: نتدرب على العشاء</h3><p style="margin:0">${esc(w.tip)}</p></div>`:''}</div></div>`;return}
+  P.innerHTML=L.length?`<div class="vgrid">${L.map(card).join('')}</div>`:'<div class="vsoonbig"><div class="e">🎬</div><p>قريبا.</p></div>'}
+ $('vtabs')&&$('vtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;cur=b.dataset.c;
+  document.querySelectorAll('#vtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ const M=$('vmodal'),V=$('vplayer');
+ const close=()=>{M.classList.remove('on');try{V.pause()}catch(_){}V.removeAttribute('src');V.load()};
+ document.addEventListener('click',e=>{const c=e.target.closest('.vcard[data-vid]');if(c){const v=ITEMS.find(x=>x.id===c.dataset.vid);if(!v)return;
+   V.src=v.video;if(okU(v.poster))V.poster=v.poster;else V.removeAttribute('poster');$('vcap').textContent=v.title;M.classList.add('on');V.play().catch(()=>{});return}
+  if(e.target===M||e.target.closest('#vmodal .x'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))close()});
+ V&&V.addEventListener('contextmenu',e=>e.preventDefault());
+ window.__kmVid=list=>{if(Array.isArray(list)&&list.length){const L=list.filter(v=>v&&v.title&&['story','short','word','song'].includes(v.cat));
+   if(L.length){const cats=new Set(L.map(v=>v.cat));ITEMS=[...L,...DEF.filter(v=>!cats.has(v.cat))];draw()}}};
+ draw();if(window.__kmVidData)window.__kmVid(window.__kmVidData);
+ /* lock everything except the video area, account and school info, for now. ?all=1 shows the full site (owner preview). */
+ const ALL=window.__kmAll,LOCK=window.__kmLock||{};
+ if(!ALL){for(const [id,name] of Object.entries(LOCK)){const s=document.getElementById(id);if(!s)continue;s.classList.add('kmsoon');s.setAttribute('aria-disabled','true');
+   const b=document.createElement('div');b.className='kmsoonb';b.innerHTML=`<b>${esc(name)}</b><span>قريبا</span><small>نجهزها لكم. شاهدوا الفيديوهات الآن.</small>`;
+   b.addEventListener('click',()=>{const t=document.getElementById('videos');t&&t.scrollIntoView({behavior:'smooth'})});s.appendChild(b);
+   s.querySelectorAll('a,button,input,select,textarea,video,audio').forEach(el=>{if(!b.contains(el)){el.tabIndex=-1;try{if(el.pause)el.pause()}catch(_){}}})}
+  const tb=document.getElementById('tryBtn');if(tb){tb.textContent='شاهد الحكاية الأولى';tb.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();const t=document.getElementById('videos');t&&t.scrollIntoView({behavior:'smooth'})},true)}
+ }
+})();
+</script>
+
 </body>
 </html>
