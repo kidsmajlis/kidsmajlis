@@ -2621,6 +2621,19 @@ let ownerOK=false;
 try{if(sessionStorage.getItem('hk-owner')==='1')setTimeout(()=>{enableAdmin();if(view!=='kid'){view='admin';show()}},0)}catch(_){}
 function enableAdmin(){if(window.__kmAs)return;isAdmin=true;window.__admin=true;$('viewsw').classList.add('on');try{chUI()}catch(e){}}
 if(location.hash==='#admin'){enableAdmin();view='admin'}
+/* refresh keeps the same page: remembered for this tab only, and used only after a refresh */
+(()=>{const KEY='hk-page'+location.search;
+ const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({v:view,k:kscreen,a:ageSel,h:location.hash,y:Math.round(scrollY),t:document.querySelector('#vtabs [aria-pressed=true]')?.dataset.c||''}))}catch(_){}};
+ addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+ try{const again=sessionStorage.getItem('hk-page-again')==='1';sessionStorage.removeItem('hk-page-again');
+  const nav=performance.getEntriesByType('navigation')[0];if(!again&&!(nav&&nav.type==='reload'))return;
+  const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(!s||/\//.test(location.hash))return;
+  if(again&&s.h&&!/\//.test(s.h))history.replaceState(null,'',s.h);
+  if(s.v==='kid'&&view!=='admin'){if(['3-6','7-10','11+'].includes(s.a)){ageSel=s.a;renderTiles()}view='kid';kscreen=VIEWS.kid.includes(s.k)&&s.k!=='kidhome'?s.k:null;
+   setTimeout(()=>{try{if(kscreen==='pals')palsUI();if(kscreen==='games')gamesForAge();if(kscreen==='colour')setMode(modeFor(ageSel));if(kscreen==='kitchen')drawKitchen();if(kscreen==='friends'&&window.fcUI)window.fcUI()}catch(_){}},50)}
+  else if(s.v==='parent'&&PAR&&view!=='admin')view='parent';
+  let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{moved=true},{once:true,passive:true}));
+  addEventListener('load',()=>setTimeout(()=>{if(moved)return;const b=s.t&&document.querySelector(`#vtabs [data-c="${s.t}"]`);if(b&&b.getAttribute('aria-pressed')!=='true')b.click();scrollTo({top:s.y||0,behavior:'instant'})},150))}catch(_){}})();
 show();
 (async()=>{try{const db=await dbP;if(!db)return;await db.collection('analytics').get();ownerOK=true;enableAdmin();show()}catch(e){}})();
 (async()=>{try{if(!onWeb)return;const w=await (await fetch('/api/db/whoami')).json();if(w.viewer&&!w.owner){window.__viewer=true;const cur=store.get('hk-parent',null);if(!cur||cur.plan!=='viewer'){store.set('hk-parent',{n:(w.name||'فريق مجلس الصغار').split('@')[0],e:w.name||'',plan:'viewer'})}PAR=store.get('hk-parent',null);if(view==='visitor'){view='parent'}try{kidsUI();shelf()}catch(_){}show()}}catch(_){}})();

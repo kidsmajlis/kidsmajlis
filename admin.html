@@ -191,11 +191,12 @@ async function api(op,method='GET',body,q){
 function signOut(){TOK='';sessionStorage.removeItem('km-admin');$('app').hidden=true;$('login').hidden=false}
 $('lgo').onclick=async()=>{$('lmsg').textContent='';try{const j=await api('login','POST',{user:$('lu').value,pass:$('lp').value});TOK=j.token;sessionStorage.setItem('km-admin',TOK);$('lp').value='';start()}catch(e){$('lmsg').textContent=e.message}};
 $('lp').onkeydown=e=>{if(e.key==='Enter')$('lgo').click()};
-$('out').onclick=()=>{sessionStorage.removeItem('hk-owner');signOut()};
+$('out').onclick=()=>{sessionStorage.removeItem('hk-owner');keep('km-tab','');keep('km-as','');signOut()};
 
 let tab='home';
-$('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);say('');load()};
-async function start(){try{const m=await api('me');$('who').textContent=m.user;$('login').hidden=true;$('app').hidden=false;load()}catch(e){signOut()}}
+const keep=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k)||'';if(v)sessionStorage.setItem(k,v);else sessionStorage.removeItem(k)}catch(_){return ''}}; // this tab only, so a refresh stays on the same page
+$('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;keep('km-tab',tab);document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);say('');load()};
+async function start(){try{const m=await api('me');$('who').textContent=m.user;$('login').hidden=true;$('app').hidden=false;const t=keep('km-tab'),v=keep('km-as');const b=[...document.querySelectorAll('#tabs [data-t]')].find(x=>x.dataset.t===t);if(b)b.click();else load();if(['me','paid','free','visitor'].includes(v)){keep('hk-page-again','1');viewAs(v)}}catch(e){signOut()}}
 function load(){({home:loadStats,users:loadUsers,visitors:loadVisitors,videos:loadContent,books:loadContent,gallery:loadContent,site:loadContent,files:loadFiles,claude:loadConn,data:loadColls})[tab]().catch(e=>say(e.message))}
 
 const CN={accounts:'الحسابات',udata:'بيانات الحسابات',friends:'الأصدقاء',frreq:'طلبات الصداقة',inbox:'رسائل الأطفال',public:'بيانات عامة',orders:'الطلبات',schools:'المدارس',creators:'المبدعون',penpals:'رسائل الأصدقاء',founders:'المؤسسون',reviews:'المراجعات',proofreaders:'المدققون',analytics:'الزوار',plays:'مشاهدات الفيديو',challenges:'تحديات الرسم',chentries:'رسومات التحديات',chvotes:'أصوات التحديات',chains:'القصص المتسلسلة',media:'الملفات'};
@@ -351,7 +352,7 @@ $('ddel').onclick=async()=>{if(!confirm('حذف هذا السجل نهائيا؟
 // put this browser's own sign-in back after a preview (the site keeps it aside while previewing)
 function pvOff(){try{const L=localStorage;if(L.getItem('hk-pv-on')!=='1')return;['hk-parent','hk-creator','hk-token','hk-account'].forEach(k=>{const v=L.getItem('hk-pv-'+k);if(v)L.setItem(k,v);else L.removeItem(k);L.removeItem('hk-pv-'+k)});L.removeItem('hk-pv-on')}catch(_){}}
 pvOff();
-async function viewAs(v){const me=v!=='admin',box=$('asme');$('asw').value=$('asw2').value=v;box.querySelector('iframe')?.remove();box.hidden=!me;document.body.style.overflow=me?'hidden':'';
+async function viewAs(v){keep('km-as',v==='admin'?'':v);const me=v!=='admin',box=$('asme');$('asw').value=$('asw2').value=v;box.querySelector('iframe')?.remove();box.hidden=!me;document.body.style.overflow=me?'hidden':'';
  pvOff();if(!me){sessionStorage.removeItem('hk-owner');load();return}
  box.querySelector('b').textContent={me:'الموقع كما يراه خالد: كل شيء مفتوح',paid:'الموقع كما يراه مشترك يدفع',free:'الموقع كما يراه مسجل مجانا',visitor:'الموقع كما يراه زائر غير مسجل'}[v];
  if(v==='me')sessionStorage.setItem('hk-owner','1');else sessionStorage.removeItem('hk-owner');$('asown').hidden=v!=='me';const f=document.createElement('iframe');f.title='الموقع كمالك';f.allow='fullscreen';f.src=v==='me'?'/?all=1':'/?as='+v;box.appendChild(f);
