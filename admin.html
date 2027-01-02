@@ -70,6 +70,7 @@ progress{width:100%;height:14px}
  <button data-t="site" aria-pressed="false">الإعلان والحكاية</button>
  <button data-t="files" aria-pressed="false">الملفات</button>
  <button data-t="data" aria-pressed="false">كل البيانات</button>
+ <button data-t="claude" aria-pressed="false">موصل Claude</button>
 </nav>
 <main>
 <p class="msg" id="msg" role="status"></p>
@@ -77,6 +78,17 @@ progress{width:100%;height:14px}
 <section id="t-home">
  <div class="card"><h2>نظرة عامة</h2><div class="grid" id="stats"></div><p class="note">الأعداد من قاعدة البيانات الآن. اضغط على أي مربع لترى ما فيه.</p></div>
  <div class="card"><h2>مشاهدات الفيديو</h2><p class="note" id="pnote"></p><div class="tbl"><table><thead><tr><th>الفيديو</th><th>المشاهدات</th><th>أجهزة مختلفة</th><th>أكملوه</th><th class="h">آخر مشاهدة</th></tr></thead><tbody id="plist"></tbody></table></div></div>
+</section>
+
+<section id="t-claude" hidden>
+ <div class="card"><h2>موصل Claude</h2>
+  <p class="note">مفتاح يسمح لـ Claude أن يرى الزوار والمستخدمين، ويحدث صفحة الفيديوهات، ويحفظ ملفاتك، بدون أن يكون جهازك مفتوحا. لا يستطيع حذف شيء، ولا يرى بيانات الأطفال الخاصة. يمكنك إيقافه في أي وقت.</p>
+  <p id="cst" style="font-weight:700"></p>
+  <div id="ckey" hidden><label>العنوان (URL)</label><div class="row"><input id="curl" dir="ltr" readonly style="flex:1"><button class="btn alt sm" data-cc="curl">نسخ</button></div>
+   <label>اسم الترويسة (Header name)</label><div class="row"><input id="chn" dir="ltr" readonly value="x-km-key" style="flex:1"><button class="btn alt sm" data-cc="chn">نسخ</button></div>
+   <label>المفتاح (Header value)</label><div class="row"><input id="ckv" dir="ltr" readonly style="flex:1"><button class="btn alt sm" data-cc="ckv">نسخ</button></div>
+   <p class="note">المفتاح يظهر مرة واحدة فقط. ضعه في إعدادات الموصل في Claude، ولا ترسله لأحد.</p></div>
+  <div class="row"><button class="btn" id="cmake">اصنع مفتاحا جديدا</button><button class="btn red" id="coff">أوقف الموصل</button></div></div>
 </section>
 
 <section id="t-users" hidden>
@@ -184,7 +196,7 @@ $('out').onclick=()=>{sessionStorage.removeItem('hk-owner');signOut()};
 let tab='home';
 $('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);say('');load()};
 async function start(){try{const m=await api('me');$('who').textContent=m.user;$('login').hidden=true;$('app').hidden=false;load()}catch(e){signOut()}}
-function load(){({home:loadStats,users:loadUsers,visitors:loadVisitors,videos:loadContent,books:loadContent,gallery:loadContent,site:loadContent,files:loadFiles,data:loadColls})[tab]().catch(e=>say(e.message))}
+function load(){({home:loadStats,users:loadUsers,visitors:loadVisitors,videos:loadContent,books:loadContent,gallery:loadContent,site:loadContent,files:loadFiles,claude:loadConn,data:loadColls})[tab]().catch(e=>say(e.message))}
 
 const CN={accounts:'الحسابات',udata:'بيانات الحسابات',friends:'الأصدقاء',frreq:'طلبات الصداقة',inbox:'رسائل الأطفال',public:'بيانات عامة',orders:'الطلبات',schools:'المدارس',creators:'المبدعون',penpals:'رسائل الأصدقاء',founders:'المؤسسون',reviews:'المراجعات',proofreaders:'المدققون',analytics:'الزوار',plays:'مشاهدات الفيديو',challenges:'تحديات الرسم',chentries:'رسومات التحديات',chvotes:'أصوات التحديات',chains:'القصص المتسلسلة',media:'الملفات'};
 async function loadStats(){const {counts}=await api('stats');$('stats').innerHTML=Object.entries(counts).map(([k,v])=>`<button type="button" class="stat" data-open="${esc(k)}"><b>${v}</b>${esc(CN[k]||k)}</button>`).join('');
@@ -206,6 +218,12 @@ async function loadVisitors(){const [a,m]=await Promise.all([api('list','GET',nu
  $('visum').innerHTML=[[O.length,'زوار مختلفون (بدونك)'],[sum(O),'زياراتهم'],[O.filter(x=>x.v>1).length,'رجعوا مرة ثانية'],[sum(L)-sum(O),'زياراتك أنت']].map(([n,t])=>`<div class="stat"><b>${n}</b>${t}</div>`).join('');
  let n=0;$('vilist').innerHTML=L.map(x=>`<tr${x.me?' style="background:#fff1d2"':''}><td>${x.me?`<b>أنت (خالد)</b>${x.id===MYDEV?' · هذا الجهاز':''}`:`زائر ${++n}${x.v>=5&&!off.has(x.id)?' · <span class="note">غالبا أنت</span>':''}`}</td><td><b>${x.v}</b></td><td class="h">${x.days}</td><td>${day(x.first)}</td><td>${day(x.last)}</td><td><button class="btn alt sm" data-me="${esc(x.id)}" data-on="${x.me?0:1}">${x.me?'ليس أنا':'هذا أنا'}</button></td></tr>`).join('')||'<tr><td colspan="6" class="note">لا يوجد</td></tr>'}
 $('vilist').onclick=async e=>{const b=e.target.closest('[data-me]');if(!b)return;b.disabled=true;try{await api('doc','POST',{coll:'minedev',id:b.dataset.me,data:{on:+b.dataset.on,at:Date.now()}});await loadVisitors()}catch(x){say(x.message);b.disabled=false}};
+
+// ---- Claude connector ----
+async function loadConn(){const c=await api('connector');$('cst').textContent=c.on?'الموصل يعمل.'+(c.last?' آخر استعمال: '+new Date(c.last).toLocaleString('ar'):' لم يستعمل بعد.'):'الموصل متوقف.';$('coff').hidden=!c.on}
+$('cmake').onclick=async()=>{try{const c=await api('connector');if(c.on&&!confirm('المفتاح القديم سيتوقف. هل تريد مفتاحا جديدا؟'))return;const k=await api('connector','POST',{});$('curl').value=location.origin+'/api/mcp';$('ckv').value=k.key;$('ckey').hidden=false;loadConn()}catch(e){say(e.message)}};
+$('coff').onclick=async()=>{if(!confirm('إيقاف الموصل الآن؟'))return;try{await api('connector','POST',{off:1});$('ckey').hidden=true;$('ckv').value='';loadConn();say('أوقفنا الموصل',true)}catch(e){say(e.message)}};
+$('t-claude').addEventListener('click',async e=>{const b=e.target.closest('[data-cc]');if(!b)return;try{await navigator.clipboard.writeText($(b.dataset.cc).value);say('نسخنا',true)}catch(_){$(b.dataset.cc).select()}});
 
 let USERS=[];
 async function loadUsers(){USERS=(await api('users')).users;drawUsers()}
