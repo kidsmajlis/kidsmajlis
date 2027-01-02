@@ -21,6 +21,16 @@ function principal(req) {
 const isOwner = req => !!(principal(req)?.userRoles || []).includes("owner");
 const deviceOf = req => String(req.headers["x-hk-device"] || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 64);
 
+// visitor's country, from the internet connection. Looked up here in a small built-in list (IP2Location LITE); the address itself is never saved or sent anywhere
+let ipc; // undefined: not loaded yet, null: not available
+function countryOf(req) {
+  try {
+    if (ipc === undefined) { try { ipc = require("ip3country"); ipc.init(); } catch (e) { ipc = null; } }
+    const m = /^(?:::ffff:)?(\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?$/i.exec(String(req.headers["x-forwarded-for"] || "").split(",")[0].trim());
+    const c = ipc && m ? ipc.lookupStr(m[1]) : null;
+    return /^[A-Z]{2}$/.test(c || "") ? c : "";
+  } catch (e) { return ""; }
+}
 function split(path) {
   const m = /^([a-z]+)\/([a-zA-Z0-9-]{1,64})$/.exec(String(path || ""));
   return m ? { coll: m[1], id: m[2] } : null;
@@ -72,6 +82,7 @@ module.exports = async function (context, req) {
       if (!canWrite(req, p)) return send(403, { error: "forbidden" });
       let data = b.data || {};
       if (b.merge) data = Object.assign({}, (await readDoc(p.coll, p.id)) || {}, data);
+      if (p.coll === "analytics" && data && typeof data === "object") { const c = countryOf(req); if (c) data.cc = c; else delete data.cc; }
       await client().upsertEntity(toEntity(p.coll, p.id, data), "Replace");
       return send(200, { ok: true });
     }
