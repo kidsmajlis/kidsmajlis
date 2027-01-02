@@ -23,7 +23,7 @@ const TOOLS = [
     run: async ctx => { const [s, p, v] = [await run(ctx, "stats", "GET"), await run(ctx, "plays", "GET"), await visitors(ctx)];
       return { records: s.counts, visitors: v.summary, video_plays: p.videos.map(x => ({ ...x, last: day(x.last) })), devices_that_watched: p.devices }; } },
   { name: "list_visitors", title: "List visitors", annotations: RO, inputSchema: S({ limit: { type: "integer", minimum: 1, maximum: 500 } }),
-    description: "Visitors to the site, one per device, with visits and first and last dates. No names. Khalid's own devices are marked.",
+    description: "Visitors to the site, one per device, with visits, first and last visit (UTC), device type, language, time zone (gives the rough country) and where they came from. No names. Khalid's own devices are marked.",
     run: async (ctx, a) => { const v = await visitors(ctx); return { summary: v.summary, visitors: v.list.slice(0, a.limit || 100) }; } },
   { name: "list_users", title: "List registered users", annotations: RO, inputSchema: S({ limit: { type: "integer", minimum: 1, maximum: 1000 } }),
     description: "Registered adults' accounts: email, type, plan, sign-up date. Personal data: show it to Khalid only. Children's data is not available here.",
@@ -65,7 +65,7 @@ const TOOLS = [
 async function visitors(ctx) {
   const [a, m] = [(await run(ctx, "list", "GET", null, { name: "analytics" })).docs, (await run(ctx, "list", "GET", null, { name: "minedev" })).docs];
   const mine = new Set(m.filter(d => d.data.on).map(d => d.id));
-  const list = a.map(d => ({ visitor: C.createHash("sha256").update(d.id).digest("hex").slice(0, 8), khalid: mine.has(d.id), visits: d.data.visits || 1, first: day(d.data.first || d.at), last: day(d.data.last || d.at) })).sort((x, y) => y.visits - x.visits);
+  const list = a.map(d => ({ visitor: C.createHash("sha256").update(d.id).digest("hex").slice(0, 8), khalid: mine.has(d.id), visits: d.data.visits || 1, first: day(d.data.first || d.at), last: day(d.data.last || d.at), time_zone: d.data.tz, device: d.data.dev, language: d.data.lang, came_from: d.data.src, minutes_on_site: Math.round((Number(d.data.secs) || 0) / 60) })).sort((x, y) => y.visits - x.visits);
   const o = list.filter(x => !x.khalid), sum = l => l.reduce((s, x) => s + x.visits, 0);
   return { list, summary: { different_visitors: o.length, their_visits: sum(o), came_back: o.filter(x => x.visits > 1).length, khalid_visits: sum(list) - sum(o) } };
 }
