@@ -218,7 +218,10 @@ body:not(.v-kid):not(.v-admin) .kidonly{display:none}
  .menuBtn{display:block;background:none;border:2px solid #fff6;color:#fff;font-size:24px;border-radius:12px;width:48px;height:44px;cursor:pointer}
  header nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--night);flex-direction:column;padding:8px 12px 14px;box-shadow:0 10px 20px #0004}
  header.menu-open nav{display:flex}
+ body:has(header.menu-open){overflow:hidden}
  header nav a{padding:12px 14px;font-size:18px}
+ header nav{max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;align-items:flex-start;-webkit-overflow-scrolling:touch}
+ header nav a{width:auto;align-self:flex-start;display:inline-block}
  .kidbar{top:56px;padding:6px 0}.kidbar .wrap{gap:6px;flex-wrap:nowrap;overflow-x:auto}
  .kidbar b{display:none}
  #pal button{width:40px;height:40px}
@@ -451,13 +454,14 @@ section.kmsoon{position:relative;max-height:340px;overflow:hidden}
 section.kmsoon>*:not(.kmsoonb){filter:grayscale(1);opacity:.28;pointer-events:none;user-select:none}
 .kmsoonb{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffffff55,#ffffffcc 70%);text-align:center;padding:16px}
 .kmsoonb b{font-size:clamp(22px,5vw,30px);color:var(--night,#1c2550)}
+.kmsoonb small{display:block;max-width:520px;background:#fffdf7;color:#3a2a10;font-size:16px;line-height:1.7;font-weight:600;padding:10px 16px;border-radius:14px;box-shadow:0 4px 14px #0002}
 .kmsoonb span{background:#f2c46b;color:#3a2400;font-weight:800;border-radius:999px;padding:6px 20px;font-size:18px;box-shadow:0 4px 14px #0002}
 .kmsoonb small{opacity:.8;font-size:15px}
 @media(max-width:700px){section.kmsoon{max-height:200px}}
 nav a.kmsoonl{opacity:.6}nav a.kmsoonl::after{content:" · قريبا";font-size:12px}
 .tile.kmsoont{filter:grayscale(.7);opacity:.6;position:relative}.tile.kmsoont::after{content:"قريبا";position:absolute;top:8px;inset-inline-start:8px;background:#f2c46b;color:#3a2400;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px}
 </style>
-<script>window.__kmAll=/[?&]all=1\b/.test(location.search);window.__kmLock=window.__kmAll?{}:{library:'المكتبة',story:'الحكاية التفاعلية',colour:'لون',pals:'أصدقائي',friends:'تحدى أصدقاءك',contests:'المسابقات',quiz:'اختبر نفسك',games:'الألعاب',challenge:'لؤلؤتي',phrases:'حبايبنا',kitchen:'المطبخ',vote:'معرض المسابقة',penpal:'رسالة لصديق',mybook:'كتابي أنا',activities:'فعاليات الحكاية',join:'الاشتراك'};</script>
+<script>window.__kmAll=/[?&]all=1\b/.test(location.search);window.__kmLock=window.__kmAll?{}:{library:'المكتبة',story:'الحكاية التفاعلية',colour:'لون',pals:'أصدقائي',friends:'تحدى أصدقاءك',contests:'المسابقات',quiz:'اختبر نفسك',games:'الألعاب',challenge:'لؤلؤتي',phrases:'حبايبنا',kitchen:'المطبخ',vote:'معرض المسابقة',penpal:'رسالة لصديق',mybook:'كتابي أنا',activities:'فعاليات الحكاية',join:'الاشتراك',creators:'قدم إبداعك'};</script>
 <section id="videos"><div class="wrap">
 <h2>شاهد مع مجلس الصغار</h2>
 <p class="note" style="margin:0">حكايات كاملة، ودروس قصيرة، وكلمة جديدة كل أسبوع.</p>
@@ -2482,10 +2486,10 @@ memStart();
 
 /* views: visitor / parent / kid / admin */
 const VIEWS={visitor:['top','videos','library','vote','contests','schools','creators','proof','parent'],parent:['parent','videos','library','mybook','creators','schools','contests','vote'],kid:['kidhome','videos','story','colour','quiz','games','challenge','kitchen','phrases','penpal','vote','friends','pals'],admin:[]};
-const NAV={visitor:[['#top','الرئيسية'],['#videos','الفيديوهات'],['#library','الحكايات'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#vote','صوت معنا'],['#contests','المسابقات'],['#creators','قدم إبداعك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
- parent:[['#parent','حسابي وأطفالي'],['#videos','الفيديوهات'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#mybook','كتابي أنا'],['#creators','قدم إبداعك'],['#schools','عروض للمدارس']],kid:[],
- admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#videos','الفيديوهات'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
-const TILES=[['videos','🎬','الفيديوهات','#ffd23f'],['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3'],['pals','👫','أصدقائي','#ffe0e6']];
+const NAV={visitor:[['#top','الرئيسية'],['#videos','الحكايات والعبر'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#vote','صوت معنا'],['#contests','المسابقات'],['#creators','قدم إبداعك'],['#parent','سجل هنا'],['#schools','عروض للمدارس']],
+ parent:[['#parent','حسابي وأطفالي'],['#videos','الحكايات والعبر'],['#library','المكتبة'],['#activities','فعاليات الحكاية'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#mybook','كتابي أنا'],['#creators','قدم إبداعك'],['#schools','عروض للمدارس']],kid:[],
+ admin:[['#owner','لوحة المالك'],['#top','الرئيسية'],['#videos','الحكايات والعبر'],['#parent','حساب الأهل'],['#kidhome','صفحة الطفل'],['#story','الحكاية'],['#colour','لون'],['#quiz','اختبر'],['#games','العب'],['#challenge','لؤلؤتي'],['#kitchen','المطبخ'],['#phrases','حبايبنا'],['#penpal','رسالة لصديق'],['#friends','تحدى أصدقاءك'],['#contests','المسابقات'],['#vote','معرض المسابقة'],['#library','المكتبة'],['#join','الاشتراك'],['#mybook','كتابي أنا'],['#schools','المدارس'],['#creators','قدم إبداعك'],['#proof','المدققون']]};
+const TILES=[['videos','🎬','الحكايات والعبر','#ffd23f'],['story','📖','الحكاية','#ffd23f'],['colour','🖍️','لون','#ffb4c2'],['quiz','❓','اختبر نفسك','#b8e7ff'],['games','🎲','العب','#c9f2d8'],['challenge','🦪','لؤلؤتي','#ffe3b3'],['kitchen','🍵','المطبخ','#e5d9ff'],['phrases','👋','حبايبنا','#ffd9c7'],['penpal','✉️','رسالة لصديق','#d9f0ff'],['vote','🏆','معرض المسابقة','#fff0b3'],['friends','🤝','تحدى أصدقاءك','#d6f5e3'],['pals','👫','أصدقائي','#ffe0e6']];
 {const TD={videos:'قصص ودروس قصيرة',story:'شاهد واستمع واقرأ',colour:'لون وارسم وأبدع',quiz:'هل فهمت الحكاية؟',games:'ألعاب ممتعة',challenge:'عمل طيب كل يوم',kitchen:'وصفات من الحكاية',phrases:'كلمات وردود حلوة',penpal:'اكتب لصديق بعيد',vote:'صوت لأجمل عمل',friends:'تحد ورابط للأصدقاء',pals:'رسائل ورسومات لأصدقائك'};
 const TGS={'3-6':[['',['videos','story','colour','games','phrases']]],'7-10':[['📖 الحكاية',['videos','story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['✉️ شارك',['pals','penpal']]],'11+':[['📖 الحكاية',['videos','story','quiz','colour']],['🎲 العب وتعلم',['games','phrases','kitchen','challenge']],['🤝 شارك وأبدع',['pals','friends','vote','penpal']]]};
 const TM=Object.fromEntries(TILES.map(t=>[t[0],t]));
@@ -2873,9 +2877,10 @@ h2{font-size:clamp(24px,7vw,30px);line-height:1.35}
    if(L.length){const cats=new Set(L.map(v=>v.cat));ITEMS=[...L,...DEF.filter(v=>!cats.has(v.cat))];draw()}}};
  draw();if(window.__kmVidData)window.__kmVid(window.__kmVidData);
  /* lock everything except the video area, account and school info, for now. ?all=1 shows the full site (owner preview). */
+const KMD={library:'مكتبة حكايات السنع كلها في مكان واحد، حكاية جديدة كل فترة.',story:'اقرأ الحكاية واسمعها صفحة صفحة، وشارك فيها بنفسك.',colour:'لون شخصيات الحكاية وأرسل رسمتك لأصدقائك.',pals:'أصدقاؤك في مجلس الصغار بأمان، بإشراف الأهل.',friends:'تحد أصدقاءك في أسئلة وأنشطة الحكاية.',contests:'مسابقات رسم وكتابة بجوائز للصغار.',quiz:'أسئلة خفيفة بعد كل حكاية لتعرف كم فهمت.',games:'ألعاب ممتعة تعلم السنع والكلمات الحلوة.',challenge:'اجمع اللؤلؤ كلما طبقت سنعا جديدا في البيت.',phrases:'كلمات السنع وردودها الصحيحة، بصوت أهل المجلس.',kitchen:'وصفات من بلاد العرب يطبخها الصغار مع أهلهم.',vote:'معرض رسومات الأطفال، صوتوا لأحلاها بالبريد.',penpal:'اكتب رسالة لصديق من بلد عربي آخر.',mybook:'اصنع كتابك الخاص باسمك وصورتك داخل الحكاية.',activities:'أنشطة وبطاقات تطبعونها بعد كل حكاية.',join:'اشتراك العائلة لفتح كل الحكايات والأنشطة.',creators:'للكتاب والرسامين والمبدعين: شاركونا حكاياتكم وأعمالكم لتنشر في مجلس الصغار.'};
  const ALL=window.__kmAll,LOCK=window.__kmLock||{};
  if(!ALL){for(const [id,name] of Object.entries(LOCK)){const s=document.getElementById(id);if(!s)continue;s.classList.add('kmsoon');s.setAttribute('aria-disabled','true');
-   const b=document.createElement('div');b.className='kmsoonb';b.innerHTML=`<b>${esc(name)}</b><span>قريبا</span><small>نجهزها لكم. شاهدوا الفيديوهات الآن.</small>`;
+   const b=document.createElement('div');b.className='kmsoonb';b.innerHTML=`<b>${esc(name)}</b><span>قريبا</span><small>${esc(KMD[id]||'نجهزها لكم. شاهدوا الحكايات والعبر الآن.')}</small>`;
    b.addEventListener('click',()=>{const t=document.getElementById('videos');t&&t.scrollIntoView({behavior:'smooth'})});s.appendChild(b);
    s.querySelectorAll('a,button,input,select,textarea,video,audio').forEach(el=>{if(!b.contains(el)){el.tabIndex=-1;try{if(el.pause)el.pause()}catch(_){}}})}
   const tb=document.getElementById('tryBtn');if(tb){tb.textContent='شاهد الحكاية الأولى';tb.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();const t=document.getElementById('videos');t&&t.scrollIntoView({behavior:'smooth'})},true)}
