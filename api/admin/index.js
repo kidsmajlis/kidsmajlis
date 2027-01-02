@@ -80,6 +80,16 @@ function blobBits() {
   const svc = new B.BlobServiceClient(base, cred);
   return { B, cred, base, svc, cont: svc.getContainerClient(CONTAINER()) };
 }
+// label + group for the private library
+const LABELS = ["final", "draft", "original", ""];
+const libMeta = b => ({ label: LABELS.includes(b.label) ? b.label : "", group: String(b.group || "").replace(/[<>]/g, "").slice(0, 80) });
+// signed link that opens a private file for a few hours (admin only)
+function viewUrl(bits, name, dl) {
+  const { B, cred, base } = bits;
+  const q = B.generateBlobSASQueryParameters({ containerName: CONTAINER(), blobName: name, permissions: B.BlobSASPermissions.parse("r"), startsOn: new Date(Date.now() - 5 * 60 * 1000),
+    expiresOn: new Date(Date.now() + 12 * 60 * 60 * 1000), protocol: B.SASProtocol.Https, contentDisposition: dl ? `attachment; filename="${safeName(dl)}"` : undefined }, cred).toString();
+  return `${base}/${CONTAINER()}/${name.split("/").map(encodeURIComponent).join("/")}?${q}`;
+}
 const safeName = n => String(n || "file").normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "file";
 
 module.exports = async function (context, req) {
@@ -217,13 +227,21 @@ module.exports = async function (context, req) {
       const sas = B.generateBlobSASQueryParameters({ containerName: CONTAINER(), blobName: name, permissions: B.BlobSASPermissions.parse("cw"),
         startsOn: new Date(Date.now() - 5 * 60 * 1000), expiresOn: new Date(Date.now() + 3 * 60 * 60 * 1000), contentType: type, protocol: B.SASProtocol.Https }, cred).toString();
       const url = `${base}/${CONTAINER()}/${name.split("/").map(encodeURIComponent).join("/")}`;
-      const meta = { name, url, type, size: +b.size || 0, title: String(b.title || b.name || "").slice(0, 120), at: Date.now(), by: me.u };
+      const meta = { name, url, type, size: +b.size || 0, title: String(b.title || b.name || "").slice(0, 120), ...libMeta(b), at: Date.now(), by: me.u };
       await client().upsertEntity(toEntity("media", C.createHash("sha256").update(name).digest("hex").slice(0, 40), meta), "Replace");
       return send(200, { uploadUrl: url + "?" + sas, url, name });
     }
     if (op === "media" && req.method === "GET") {
       const docs = (await listColl("media", 2000)).map(d => ({ id: d.id, ...d.data }));
+      if (docs.length) { const bits = blobBits(); for (const f of docs) if (f.name) { f.view = viewUrl(bits, f.name); f.dl = viewUrl(bits, f.name, f.name.split("/").pop()); } }
       return send(200, { files: docs.sort((a, b) => b.at - a.at) });
+    }
+    if (op === "mediaedit" && req.method === "POST") {
+      const b = req.body || {}; const id = String(b.id || ""); if (!/^[a-f0-9]{40}$/.test(id)) return send(400, { error: "bad id" });
+      const m = await readDoc("media", id); if (!m) return send(404, { error: "not found" });
+      Object.assign(m, libMeta(b)); if (b.title) m.title = String(b.title).slice(0, 120);
+      await client().upsertEntity(toEntity("media", id, m), "Replace");
+      return send(200, { ok: true });
     }
     if (op === "mediadel" && req.method === "POST") {
       const id = String((req.body || {}).id || ""); if (!/^[a-f0-9]{40}$/.test(id)) return send(400, { error: "bad id" });
