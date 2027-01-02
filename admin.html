@@ -137,11 +137,12 @@ progress{width:100%;height:14px}
  <div class="card"><h2>رفع ملف</h2>
   <p class="note">فيديو أو صوت أو صورة أو PDF. الملف يذهب مباشرة إلى التخزين، ويمكن أن يكون كبيرا.</p>
   <input type="file" id="ff" accept="video/*,audio/*,image/*,application/pdf">
-  <label for="ft">اسم للملف (اختياري)</label><input id="ft">
+  <label for="ft">اسم للملف</label><input id="ft" placeholder="الجزء ١ - النسخة النهائية">
+  <div class="row"><div style="flex:1 1 160px"><label for="fgr">العمل</label><input id="fgr" list="fgrl" placeholder="شنطة الحبايب"><datalist id="fgrl"></datalist></div><div style="flex:1 1 160px"><label for="flb">النوع</label><select id="flb"><option value="final">نهائي</option><option value="draft">مسودة</option><option value="original">أصل بجودة كاملة</option><option value="">بدون</option></select></div></div>
   <div class="row" style="margin-top:10px"><button class="btn" id="fgo">ارفع</button><button class="btn alt sm" id="fsetup">إعداد التخزين (مرة واحدة)</button></div>
   <progress id="fp" max="100" value="0" hidden></progress><p class="msg" id="fmsg"></p>
  </div>
- <div class="card"><h2>الملفات المرفوعة</h2><div id="flist"></div></div>
+ <div class="card"><h2>مكتبتي</h2><p class="note">ملفاتك محفوظة في حسابك في Azure، ولا يفتحها إلا من يدخل هذه اللوحة. الرابط المنسوخ يعمل ١٢ ساعة فقط.</p><div id="flist"></div></div>
 </section>
 
 <section id="t-data" hidden>
@@ -275,8 +276,8 @@ $('ssave').onclick=async()=>{try{CONTENT=(await api('content','POST',{data:{anno
 document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>pickUpload(b.dataset.acc,url=>{$(b.dataset.up).value=url}));
 
 // ---- files ----
-function putFile(file,title,onp){return new Promise(async(ok,no)=>{try{
- const j=await api('upload','POST',{name:file.name,type:file.type,size:file.size,title});
+function putFile(file,title,onp,lib){return new Promise(async(ok,no)=>{try{
+ const j=await api('upload','POST',{name:file.name,type:file.type,size:file.size,title,...(lib||{})});
  const x=new XMLHttpRequest();x.open('PUT',j.uploadUrl);x.setRequestHeader('x-ms-blob-type','BlockBlob');x.setRequestHeader('content-type',file.type);
  x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(Math.round(e.loaded*100/e.total))};
  x.onload=()=>x.status<300?ok(j.url):no(new Error('فشل الرفع ('+x.status+'). جرب «إعداد التخزين» مرة واحدة.'));
@@ -284,12 +285,18 @@ function putFile(file,title,onp){return new Promise(async(ok,no)=>{try{
 function pickUpload(acc,done){const h=$('hidup');h.accept=acc||'';h.value='';h.onchange=async()=>{const f=h.files[0];if(!f)return;say('جار الرفع... 0%',true);
  try{const url=await putFile(f,f.name,p=>say('جار الرفع... '+p+'%',true));done(url);say('رفعنا الملف. لا تنس الحفظ.',true)}catch(e){say(e.message)}};h.click()}
 $('fgo').onclick=async()=>{const f=$('ff').files[0];if(!f){$('fmsg').textContent='اختر ملفا أولا';return}const p=$('fp');p.hidden=false;p.value=0;$('fmsg').className='msg';$('fmsg').textContent='جار الرفع...';
- try{const url=await putFile(f,$('ft').value.trim(),v=>{p.value=v;$('fmsg').textContent='جار الرفع... '+v+'%'});$('fmsg').className='msg ok';$('fmsg').textContent='تم الرفع: '+url;$('ff').value='';$('ft').value='';loadFiles()}
+ try{const url=await putFile(f,$('ft').value.trim(),v=>{p.value=v;$('fmsg').textContent='جار الرفع... '+v+'%'},{label:$('flb').value,group:$('fgr').value.trim()});$('fmsg').className='msg ok';$('fmsg').textContent='حفظنا الملف في مكتبتك.';$('ff').value='';$('ft').value='';loadFiles()}
  catch(e){$('fmsg').className='msg err';$('fmsg').textContent=e.message}finally{p.hidden=true}};
 $('fsetup').onclick=async()=>{try{const r=await api('mediasetup','POST',{origin:location.origin});say(r.access==='blob'?'جاهز. الملفات المرفوعة يمكن عرضها في الموقع.':'جاهز، لكن العرض العام مغلق في حساب التخزين. فعّل «Allow Blob anonymous access» من إعدادات التخزين ثم اضغط مرة ثانية.',r.access==='blob')}catch(e){say(e.message)}};
-async function loadFiles(){const {files}=await api('media');$('flist').innerHTML=files.map(f=>`<div class="file">${/^image/.test(f.type)?`<img src="${esc(f.url)}" alt="" loading="lazy">`:/^video/.test(f.type)?`<video src="${esc(f.url)}" preload="none"></video>`:'<span style="width:72px;text-align:center">📄</span>'}
- <div class="u"><b>${esc(f.title||f.name)}</b><br><span dir="ltr">${esc(f.url)}</span><br><span class="note">${day(f.at)} · ${(f.size/1048576).toFixed(1)} MB</span></div>
- <div style="display:flex;flex-direction:column;gap:4px"><button class="btn alt sm" data-copy="${esc(f.url)}">نسخ الرابط</button><button class="btn red sm" data-fdel="${f.id}">حذف</button></div></div>`).join('')||'<p class="note">لا توجد ملفات بعد.</p>'}
+const LBL={final:['نهائي','#1f7a3a'],draft:['مسودة','#8a5a00'],original:['أصل','#1f55b3']};
+let FILES=[];
+async function loadFiles(){FILES=(await api('media')).files;const G={};FILES.forEach(f=>(G[f.group||'ملفات أخرى']||=[]).push(f));
+ $('fgrl').innerHTML=Object.keys(G).filter(g=>g!=='ملفات أخرى').map(g=>`<option value="${esc(g)}">`).join('');
+ const rank=f=>({final:0,original:1,draft:2})[f.label]??3;
+ $('flist').innerHTML=Object.entries(G).map(([g,L])=>`<h3>📁 ${esc(g)}</h3>`+L.sort((a,b)=>rank(a)-rank(b)||String(a.title).localeCompare(b.title,'ar')).map(f=>{const u=f.view||f.url,l=LBL[f.label];return `<div class="file">${/^image/.test(f.type)?`<img src="${esc(u)}" alt="" loading="lazy">`:/^video/.test(f.type)?`<video src="${esc(u)}#t=3" preload="metadata" muted></video>`:'<span style="width:72px;text-align:center">📄</span>'}
+ <div class="u"><b style="font-size:16px">${esc(f.title||f.name)}</b> ${l?`<span style="background:${l[1]};color:#fff;border-radius:99px;padding:1px 10px;font-size:12px">${l[0]}</span>`:''}<br><span class="note">${day(f.at)} · ${(f.size/1048576).toFixed(1)} MB</span></div>
+ <div class="row"><a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none">${/^(video|audio)/.test(f.type)?'شاهد':'افتح'}</a><a class="btn alt sm" href="${esc(f.dl||u)}" style="text-decoration:none">تنزيل</a><button class="btn alt sm" data-copy="${esc(u)}">نسخ الرابط</button><select data-lb="${f.id}" aria-label="النوع" style="width:auto;padding:6px 8px;font-size:14px">${[['final','نهائي'],['draft','مسودة'],['original','أصل'],['','بدون']].map(([v,t])=>`<option value="${v}" ${(f.label||'')===v?'selected':''}>${t}</option>`).join('')}</select><button class="btn red sm" data-fdel="${f.id}">حذف</button></div></div>`}).join('')).join('')||'<p class="note">لا توجد ملفات بعد.</p>'}
+$('flist').onchange=async e=>{const s=e.target.closest('[data-lb]');if(!s)return;const f=FILES.find(x=>x.id===s.dataset.lb);try{await api('mediaedit','POST',{id:f.id,label:s.value,group:f.group||''});await loadFiles();say('حفظنا النوع',true)}catch(x){say(x.message)}};
 $('flist').onclick=async e=>{const c=e.target.closest('[data-copy]'),d=e.target.closest('[data-fdel]');
  if(c){try{await navigator.clipboard.writeText(c.dataset.copy);say('نسخنا الرابط',true)}catch(_){prompt('انسخ الرابط:',c.dataset.copy)}}
  if(d&&confirm('حذف هذا الملف نهائيا من التخزين؟')){try{await api('mediadel','POST',{id:d.dataset.fdel});loadFiles();say('حذفنا الملف',true)}catch(x){say(x.message)}}};
