@@ -1955,7 +1955,19 @@ const SEC={story:'الحكاية',library:'المكتبة',colour:'التلوي�
  const snap=await ref.get();const d=snap.exists?{...snap.data()}:{visits:0,first:Date.now(),sections:{}};
  d.sections={...(d.sections||{})};d.visits=(d.visits||0)+1;d.last=Date.now();
  const days=[...(d.days||[])];const today=new Date().toLocaleDateString('en-CA');if(!days.includes(today))days.push(today);d.days=days.slice(-60);
+ /* where from and on what: taken from the browser's own settings. No internet address and no exact place is kept */
+ try{const U=navigator.userAgent||'',Q=new URLSearchParams(location.search),H=(()=>{try{return document.referrer?new URL(document.referrer).hostname:''}catch(_){return ''}})();
+  d.tz=String(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,40);d.lang=String(navigator.language||'').slice(0,12);
+  d.dev=/iPhone|iPod/.test(U)?'iphone':/iPad/.test(U)||(/Macintosh/.test(U)&&navigator.maxTouchPoints>1)?'ipad':/Android/.test(U)?(/Mobile/.test(U)?'android':'androidtab'):/Windows/.test(U)?'windows':/Macintosh/.test(U)?'mac':'other';
+  const tag=String(Q.get('utm_source')||Q.get('from')||'').toLowerCase(),all=tag+' '+H;
+  const src=/instagram/.test(all)||/Instagram/.test(U)?'instagram':/whatsapp|wa\.me/.test(all)?'whatsapp':/tiktok/.test(all)||/musical_ly|BytedanceWebview|TikTok/.test(U)?'tiktok':/snapchat/.test(all)||/Snapchat/.test(U)?'snapchat':/facebook|fb\.me/.test(all)||/FBAN|FBAV/.test(U)?'facebook':/youtube|youtu\.be/.test(all)?'youtube':/google\./.test(H)||tag==='google'?'google':/(^|\.)(twitter\.com|x\.com|t\.co)$/.test(H)?'x':H&&!/(^|\.)kidsmajlis\.com$/.test(H)?H.slice(0,60):'direct';
+  if(!d.src)d.src=src;d.lastSrc=src;
+  const P=store.get('hk-parent',null);if(P&&P.n&&!P.demo&&P.plan!=='teen')d.name=String(P.n).slice(0,40)}catch(_){}
  await ref.set(d);
+ /* time on the site: counted only while the page is in front */
+ {let unsaved=0,t0=Date.now();const save=()=>{if(unsaved<5)return;unsaved=0;try{fetch('/api/db/doc',{method:'PUT',keepalive:true,headers:{'content-type':'application/json','x-hk-device':HKDEV},body:JSON.stringify({path:'analytics/'+id,data:d})}).catch(()=>{})}catch(_){}};
+  const tick=()=>{const n=Date.now(),s=Math.min(15,Math.round((n-t0)/1000));t0=n;if(document.visibilityState==='visible'){d.secs=(d.secs||0)+s;unsaved+=s}};
+  setInterval(()=>{tick();if(unsaved>=60)save()},5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){d.secs=(d.secs||0)+Math.min(5,Math.round((Date.now()-t0)/1000));t0=Date.now();unsaved+=5;save()}else t0=Date.now()})}
  const seen=new Set();let timer;
  const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting&&!seen.has(x.target.id)){seen.add(x.target.id);d.sections[x.target.id]=(d.sections[x.target.id]||0)+1;clearTimeout(timer);timer=setTimeout(()=>ref.set(d).catch(()=>{}),3000)}})},{threshold:.4});
  Object.keys(SEC).forEach(k=>$(k)&&io.observe($(k)));
